@@ -41,7 +41,7 @@ function StarRow({ count, color }: { count: number; color: string }) {
 
 const TestimonialCard = ({ t }: { t: Testimonial }) => (
     <div
-        className="bg-white rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-7 border relative overflow-hidden group transition-all duration-300 w-[290px] md:w-[450px] flex-shrink-0 flex flex-col justify-between"
+        className="bg-white rounded-2xl md:rounded-[2rem] p-5 md:p-7 border relative overflow-hidden group transition-all duration-300 w-[82vw] max-w-[310px] md:w-[450px] md:max-w-none flex-shrink-0 flex flex-col justify-between"
         style={{ borderColor: `${t.color}30` }}
     >
         <div className="absolute top-0 left-0 right-0 h-1 rounded-t-[1.5rem] md:rounded-t-[2rem] transition-opacity duration-300" style={{ background: t.color }} />
@@ -134,22 +134,22 @@ export default function LocalTestimonials() {
     }, [isPaused, controls]);
 
     return (
-        <section className="py-28 bg-[#F7F8FA] overflow-hidden" id="testimonials">
-            <div className="container mx-auto px-6 mb-16 relative z-10">
+        <section className="py-16 md:py-28 bg-[#F7F8FA] overflow-hidden" id="testimonials">
+            <div className="container mx-auto px-4 sm:px-6 mb-10 md:mb-16 relative z-10">
                 <div className="text-center max-w-4xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 bg-[#FBBF24]/10 border border-[#FBBF24]/20 text-[#0A192F] px-5 py-2 rounded-full text-xs font-black uppercase tracking-[0.3em] mb-6"
+                        className="inline-flex items-center gap-2 bg-[#FBBF24]/10 border border-[#FBBF24]/20 text-[#0A192F] px-4 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-[0.16em] sm:tracking-[0.3em] mb-4 md:mb-6"
                     >
-                        <MapPin size={12} className="text-[#FBBF24]" /> Real Customers. Real Tamil Nadu.
+                        <MapPin size={12} className="text-[#FBBF24] shrink-0" /> Real Customers. Real Tamil Nadu.
                     </motion.div>
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="text-4xl md:text-6xl font-black text-[#0A192F] tracking-tight mb-4"
+                        className="text-3xl sm:text-4xl md:text-6xl font-black text-[#0A192F] tracking-tight mb-4"
                     >
                         Trusted Across <span className="text-[#FBBF24]">Tamil Nadu.</span>
                     </motion.h2>
@@ -158,7 +158,7 @@ export default function LocalTestimonials() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.1 }}
-                        className="text-[#0A192F]/50 text-lg max-w-2xl mx-auto font-medium"
+                        className="text-[#0A192F]/55 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-medium"
                     >
                         From textile towns to tech professionals — see why thousands of homes and businesses across Tamil Nadu rely on Airlink.
                     </motion.p>
@@ -166,7 +166,7 @@ export default function LocalTestimonials() {
             </div>
 
             <div 
-                className="relative w-full cursor-grab active:cursor-grabbing overflow-hidden flex flex-col py-4"
+                className="relative w-full cursor-grab active:cursor-grabbing overflow-hidden flex flex-col py-4 touch-pan-y"
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
             >

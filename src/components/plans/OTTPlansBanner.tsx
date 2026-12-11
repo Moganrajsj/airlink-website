@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Tv, Sparkles, Zap } from 'lucide-react';
+import Image from 'next/image';
 import OTTIcon from '../ui/OTTIcon';
 
 const allOTTs = [
@@ -29,7 +30,7 @@ const OTTPlansBanner = () => {
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.6 }}
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-[#FBBF24] text-xs font-black uppercase tracking-widest mb-6"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-[#FACC15] text-xs font-black uppercase tracking-widest mb-6"
                             >
                                 <Sparkles size={14} />
                                 <span>Entertainment Beyond Speed</span>
@@ -39,10 +40,10 @@ const OTTPlansBanner = () => {
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.6, delay: 0.1 }}
-                                className="text-4xl lg:text-5xl font-black text-white leading-[1.1] mb-6 tracking-tight"
+                                className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.1] mb-6 tracking-tight"
                             >
                                 15+ Premium OTTs <br />
-                                <span className="text-[#FBBF24]">Included with your Plan.</span>
+                                <span className="text-[#FACC15]">Included with your Plan.</span>
                             </motion.h2>
 
                             <motion.p
@@ -77,6 +78,36 @@ const OTTPlansBanner = () => {
                                         <div className="text-white font-black text-sm uppercase tracking-wider">No Lag 4K</div>
                                         <div className="text-white/40 text-[10px] uppercase font-bold tracking-widest">Optimized Routes</div>
                                     </div>
+                                </div>
+                            </motion.div>
+
+                            {/* 4K Smart OTT Box Hardware Callout */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 16 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5, delay: 0.35 }}
+                                className="mt-8 inline-flex items-center gap-4 bg-white rounded-2xl px-4 py-3 shadow-xl text-left max-w-md"
+                            >
+                                <div className="w-20 h-14 relative shrink-0 bg-white rounded-xl overflow-hidden">
+                                    <Image
+                                        src="/images/hero/hero-ott-box.webp"
+                                        alt="4K Smart OTT Set-Top Box and Voice Remote"
+                                        fill
+                                        sizes="80px"
+                                        className="object-contain mix-blend-multiply"
+                                    />
+                                </div>
+                                <div>
+                                    <span className="inline-block px-2 py-0.5 rounded bg-[#0A192F] text-[#FACC15] text-[9px] font-black uppercase tracking-wider mb-0.5">
+                                        4K Smart Box Ready
+                                    </span>
+                                    <p className="text-sm font-black text-[#0A192F] leading-tight">
+                                        Smart OTT Box & Voice Remote
+                                    </p>
+                                    <p className="text-xs font-medium text-[#0A192F]/65">
+                                        Watch Live TV & OTT apps directly on any TV
+                                    </p>
                                 </div>
                             </motion.div>
                         </div>

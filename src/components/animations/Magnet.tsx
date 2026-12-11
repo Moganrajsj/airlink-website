@@ -9,7 +9,8 @@ export default function Magnet({
     disabled = false,
     magnetStrength = 0.5,
     activeTransition = "transform 0.3s ease-out",
-    inactiveTransition = "transform 0.5s ease-in-out"
+    inactiveTransition = "transform 0.5s ease-in-out",
+    wrapperClassName = "",
 }: {
     children: React.ReactNode;
     padding?: number;
@@ -17,12 +18,14 @@ export default function Magnet({
     magnetStrength?: number;
     activeTransition?: string;
     inactiveTransition?: string;
+    wrapperClassName?: string;
 }) {
     const [isActive, setIsActive] = useState(false);
     const wrapperRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         if (disabled || !wrapperRef.current) return;
+        if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
 
         const el = wrapperRef.current;
 
@@ -69,8 +72,8 @@ export default function Magnet({
     return (
         <div
             ref={wrapperRef}
+            className={wrapperClassName || "inline-block"}
             style={{
-                display: "inline-block",
                 transition: isActive ? activeTransition : inactiveTransition,
             }}
         >

@@ -26,7 +26,7 @@ const LogoCard = ({ partner }: { partner: { name: string, logo: string } }) => {
     const [imgError, setImgError] = useState(false);
 
     return (
-        <div className="flex items-center justify-center min-w-[200px] h-24 mx-4 bg-white rounded-2xl border border-gray-100 grayscale hover:grayscale-0 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer group p-6">
+        <div className="flex items-center justify-center min-w-[145px] sm:min-w-[200px] h-20 sm:h-24 mx-2.5 sm:mx-4 bg-white rounded-2xl border border-gray-100 grayscale hover:grayscale-0 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer group p-4 sm:p-6">
             {!imgError ? (
                 <img
                     src={partner.logo}
@@ -46,9 +46,9 @@ const LogoCard = ({ partner }: { partner: { name: string, logo: string } }) => {
 
 const PartnersCarousel = () => {
     return (
-        <section className="py-24 bg-surface border-y border-gray-100 overflow-hidden" id="partners">
-            <div className="container mx-auto px-6 mb-16 text-center">
-                <h2 className="text-sm font-black tracking-[0.3em] text-gray-400 uppercase mb-4">
+        <section className="py-14 md:py-24 bg-surface border-y border-gray-100 overflow-hidden" id="partners">
+            <div className="container mx-auto px-4 sm:px-6 mb-10 md:mb-16 text-center">
+                <h2 className="text-xs sm:text-sm font-black tracking-[0.22em] sm:tracking-[0.3em] text-gray-400 uppercase mb-4">
                     Trusted Technology Partners
                 </h2>
                 <div className="w-24 h-1 bg-primary/20 mx-auto rounded-full"></div>
@@ -56,8 +56,8 @@ const PartnersCarousel = () => {
 
             <div className="relative flex w-full">
                 {/* Gradient Masks for smooth fading edges */}
-                <div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-surface to-transparent z-10 pointer-events-none"></div>
-                <div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-surface to-transparent z-10 pointer-events-none"></div>
+                <div className="absolute left-0 top-0 w-10 sm:w-32 h-full bg-gradient-to-r from-surface to-transparent z-10 pointer-events-none"></div>
+                <div className="absolute right-0 top-0 w-10 sm:w-32 h-full bg-gradient-to-l from-surface to-transparent z-10 pointer-events-none"></div>
 
                 <div className="flex animate-[shimmer_40s_linear_infinite] w-max select-none hover:[animation-play-state:paused]">
                     {/* Doubled for infinite scroll effect */}

@@ -63,7 +63,7 @@ const CoveragePage = () => {
     return (
         <div className="min-h-screen bg-[#020617] text-white font-inter overflow-hidden">
             {/* 1. 3D Hero Section */}
-            <section className="relative min-h-[90vh] flex items-center pt-24 pb-20 border-b border-white/5">
+            <section className="relative min-h-[70vh] sm:min-h-[85vh] flex items-center pt-28 sm:pt-32 pb-16 sm:pb-20 border-b border-white/5">
                 {/* React Bits Squares Background */}
                 <div className="absolute inset-0 z-0 opacity-40">
                     <Squares
@@ -79,14 +79,14 @@ const CoveragePage = () => {
                 <div className="absolute inset-0 bg-gradient-to-r from-[#020617] via-[#020617]/80 to-transparent z-10 pointer-events-none" />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#020617] z-10 pointer-events-none" />
 
-                <div className="container mx-auto px-6 relative z-20">
+                <div className="container mx-auto px-4 sm:px-6 relative z-20">
                     <div className="max-w-3xl">
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            <div className="inline-flex items-center gap-2 py-2 px-5 rounded-full bg-[#FBBF24]/10 text-[#FBBF24] border border-[#FBBF24]/20 mb-8 backdrop-blur-md">
+                            <div className="inline-flex items-center gap-2 py-2 px-4 sm:px-5 rounded-full bg-[#FBBF24]/10 text-[#FBBF24] border border-[#FBBF24]/20 mb-6 sm:mb-8 backdrop-blur-md">
                                 <span className="relative flex h-3 w-3">
                                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FBBF24] opacity-75"></span>
                                     <span className="relative inline-flex rounded-full h-3 w-3 bg-[#FBBF24]"></span>
@@ -94,16 +94,16 @@ const CoveragePage = () => {
                                 <span className="text-[10px] uppercase font-black tracking-[0.2em] leading-none mt-0.5">Live Network Status</span>
                             </div>
 
-                            <h1 className="text-6xl md:text-8xl font-black mb-8 tracking-tighter leading-[1.05]">
+                            <h1 className="text-4xl sm:text-6xl md:text-8xl font-black mb-5 sm:mb-8 tracking-tighter leading-[1.06]">
                                 Connecting the <br />
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FBBF24] to-yellow-200">State at Light Speed.</span>
                             </h1>
-                            <p className="text-xl md:text-2xl text-gray-400 max-w-2xl font-medium leading-relaxed mb-12">
+                            <p className="text-base sm:text-xl md:text-2xl text-gray-300 max-w-2xl font-medium leading-relaxed mb-8 sm:mb-12">
                                 Our robust, dark-fiber backbone is actively expanding across Tamil Nadu, delivering zero-latency enterprise connectivity.
                             </p>
 
                             <div className="flex flex-wrap gap-4">
-                                <a href="#checker" className="px-8 py-5 bg-[#FBBF24] text-[#0A192F] hover:bg-white rounded-2xl font-black uppercase tracking-widest text-sm transition-all duration-300 flex items-center gap-3">
+                                <a href="#checker" className="w-full sm:w-auto justify-center px-7 sm:px-8 py-4 sm:py-5 bg-[#FBBF24] text-[#0A192F] hover:bg-white rounded-2xl font-black uppercase tracking-widest text-xs sm:text-sm transition-all duration-300 flex items-center gap-3">
                                     <MapPin size={18} /> Check Your Area
                                 </a>
                             </div>
@@ -113,14 +113,14 @@ const CoveragePage = () => {
             </section>
 
             {/* Coverage Areas List - Premium Glassmorphism */}
-            <section className="py-24 relative z-20">
-                <div className="container mx-auto px-6 max-w-6xl">
-                    <div className="mb-16">
-                        <h2 className="text-4xl md:text-5xl font-black text-white mb-4 tracking-tight">Active Deployment Zones</h2>
-                        <p className="text-gray-400 text-lg">Direct peering and gigabit distribution active in the following regions.</p>
+            <section className="py-16 md:py-24 relative z-20">
+                <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
+                    <div className="mb-10 md:mb-16">
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-3 md:mb-4 tracking-tight">Active Deployment Zones</h2>
+                        <p className="text-gray-400 text-base sm:text-lg">Direct peering and gigabit distribution active in the following regions.</p>
                     </div>
 
-                    <div className="grid md:grid-cols-2 gap-8 mb-20">
+                    <div className="grid md:grid-cols-2 gap-5 sm:gap-8 mb-12 md:mb-20">
                         {currentAreas.map((area, idx) => (
                             <motion.div
                                 key={idx}
@@ -128,27 +128,27 @@ const CoveragePage = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.1 }}
-                                className="bg-white/[0.02] backdrop-blur-xl p-10 rounded-[2rem] border border-white/5 hover:border-[#FBBF24]/30 hover:bg-white/[0.04] transition-all group relative overflow-hidden"
+                                className="bg-white/[0.03] backdrop-blur-xl p-6 sm:p-10 rounded-3xl sm:rounded-[2rem] border border-white/10 hover:border-[#FBBF24]/30 hover:bg-white/[0.05] transition-all group relative overflow-hidden"
                             >
                                 <div className="absolute top-0 right-0 w-32 h-32 bg-[#FBBF24]/10 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                                <div className="text-gray-500 group-hover:text-[#FBBF24] transition-colors mb-8">
+                                <div className="text-gray-400 group-hover:text-[#FBBF24] transition-colors mb-5 sm:mb-8">
                                     {area.icon}
                                 </div>
-                                <h3 className="text-3xl font-black text-white mb-4">{area.district}</h3>
-                                <p className="text-gray-400 font-medium leading-relaxed">{area.desc}</p>
+                                <h3 className="text-2xl sm:text-3xl font-black text-white mb-3 sm:mb-4">{area.district}</h3>
+                                <p className="text-sm sm:text-base text-gray-400 font-medium leading-relaxed">{area.desc}</p>
                             </motion.div>
                         ))}
                     </div>
 
-                    <div className="bg-gradient-to-r from-[#FBBF24]/10 to-transparent p-12 rounded-[2rem] border border-[#FBBF24]/20 relative overflow-hidden backdrop-blur-sm">
+                    <div className="bg-gradient-to-r from-[#FBBF24]/10 to-transparent p-6 sm:p-12 rounded-3xl sm:rounded-[2rem] border border-[#FBBF24]/20 relative overflow-hidden backdrop-blur-sm">
                         <div className="absolute right-0 top-0 w-64 h-64 bg-[#FBBF24]/20 rounded-full blur-[80px]"></div>
-                        <h3 className="text-2xl font-black text-[#FBBF24] mb-8 relative z-10 flex items-center gap-4">
+                        <h3 className="text-xl sm:text-2xl font-black text-[#FBBF24] mb-5 sm:mb-8 relative z-10 flex items-center gap-3 sm:gap-4">
                             <TrendingUpIcon /> Future Expansion Corridors
                         </h3>
-                        <div className="flex flex-wrap gap-4 relative z-10">
+                        <div className="flex flex-wrap gap-3 sm:gap-4 relative z-10">
                             {upcomingAreas.map((city, idx) => (
-                                <span key={idx} className="px-6 py-3 bg-[#020617] border border-white/10 rounded-full text-white text-sm font-bold tracking-wider hover:border-[#FBBF24] transition-colors cursor-default">
+                                <span key={idx} className="px-4 sm:px-6 py-2.5 sm:py-3 bg-[#020617] border border-white/15 rounded-full text-white text-xs sm:text-sm font-bold tracking-wider hover:border-[#FBBF24] transition-colors cursor-default">
                                     {city}
                                 </span>
                             ))}
@@ -158,24 +158,24 @@ const CoveragePage = () => {
             </section>
 
             {/* Robust Feasibility Checker (Multi-Step Lead Gen) */}
-            <section className="py-24 relative z-20 border-t border-white/5" id="checker">
-                <div className="container mx-auto px-6">
+            <section className="py-16 md:py-24 relative z-20 border-t border-white/5" id="checker">
+                <div className="container mx-auto px-4 sm:px-6">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="bg-white/[0.02] backdrop-blur-xl rounded-[3rem] p-10 md:p-20 border border-white/10 relative overflow-hidden max-w-5xl mx-auto shadow-2xl"
+                        className="bg-white/[0.02] backdrop-blur-xl rounded-3xl md:rounded-[3rem] p-5 sm:p-10 md:p-20 border border-white/10 relative overflow-hidden max-w-5xl mx-auto shadow-2xl"
                     >
                         {/* Subtle glow */}
                         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[50%] h-[50%] bg-[#FBBF24]/10 blur-[120px] rounded-full pointer-events-none" />
 
-                        <div className="flex flex-col lg:flex-row items-center gap-16 relative z-10">
+                        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16 relative z-10">
                             <div className="lg:w-1/2 text-left">
-                                <span className="text-[#FBBF24] font-black text-[10px] tracking-[0.3em] uppercase mb-6 block">Check Connectivity</span>
-                                <h2 className="text-5xl font-black text-white mb-6 leading-tight tracking-tight">
+                                <span className="text-[#FBBF24] font-black text-[10px] tracking-[0.25em] sm:tracking-[0.3em] uppercase mb-4 sm:mb-6 block">Check Connectivity</span>
+                                <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-4 sm:mb-6 leading-tight tracking-tight">
                                     Run a Real-Time <br />Feasibility Check.
                                 </h2>
-                                <p className="text-gray-400 text-lg font-medium leading-relaxed">
+                                <p className="text-gray-400 text-sm sm:text-base md:text-lg font-medium leading-relaxed">
                                     Enter your specific pincode or area name. Our technical team will map your coordinates against our active OLTs to confirm direct fiber availability.
                                 </p>
                             </div>
@@ -188,27 +188,27 @@ const CoveragePage = () => {
                                             initial={{ opacity: 0, x: 20 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             exit={{ opacity: 0, x: -20 }}
-                                            className="bg-[#020617] p-8 md:p-10 rounded-[2rem] border border-white/10 shadow-2xl relative overflow-hidden group"
+                                            className="bg-[#020617] p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-[2rem] border border-white/10 shadow-2xl relative overflow-hidden group"
                                         >
-                                            <form onSubmit={handleSearch} className="space-y-8 relative z-10">
+                                            <form onSubmit={handleSearch} className="space-y-5 sm:space-y-8 relative z-10">
                                                 <div className="space-y-3">
                                                     <label className="text-[10px] font-black text-white/40 uppercase tracking-[0.2em] ml-2 block">Area or Pincode</label>
                                                     <div className="relative">
-                                                        <div className="absolute left-6 top-1/2 -translate-y-1/2 text-[#FBBF24]">
-                                                            <Search size={22} />
+                                                        <div className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 text-[#FBBF24]">
+                                                            <Search size={20} />
                                                         </div>
                                                         <input
                                                             type="text"
                                                             placeholder="e.g. 600001 or Anna Nagar"
                                                             value={location}
                                                             onChange={(e) => setLocation(e.target.value)}
-                                                            className="w-full bg-white/5 border border-white/10 rounded-2xl py-5 pl-16 pr-8 text-white text-lg font-bold outline-none focus:border-[#FBBF24] focus:bg-white/10 transition-all placeholder-white/20"
+                                                            className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 sm:py-5 pl-12 sm:pl-16 pr-4 sm:pr-8 text-white text-base sm:text-lg font-bold outline-none focus:border-[#FBBF24] focus:bg-white/10 transition-all placeholder-white/30"
                                                             required
                                                         />
                                                     </div>
                                                 </div>
 
-                                                <button type="submit" className="w-full bg-[#FBBF24] text-[#0A192F] py-5 rounded-2xl font-black text-lg flex items-center justify-center gap-3 hover:bg-white transition-all shadow-lg shadow-[#FBBF24]/20 active:scale-[0.98]">
+                                                <button type="submit" className="w-full bg-[#FBBF24] text-[#0A192F] py-4 sm:py-5 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-3 hover:bg-white transition-all shadow-lg shadow-[#FBBF24]/20 active:scale-[0.98]">
                                                     Scan Network <ArrowRight size={20} />
                                                 </button>
                                             </form>

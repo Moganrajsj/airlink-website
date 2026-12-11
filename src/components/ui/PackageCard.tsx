@@ -113,13 +113,13 @@ const PackageCard: React.FC<PackageCardProps> = ({
                                 {name}
                             </span>
                             <div className="flex items-end gap-1">
-                                <span className={`text-5xl lg:text-6xl font-black tracking-tighter leading-none ${isHighlight ? 'text-[#0A192F]' : 'text-white'}`}>{speed}</span>
-                                <span className={`text-base font-bold mb-1 ${isHighlight ? 'text-[#0A192F]' : 'text-[#FBBF24]'}`}>Mbps</span>
+                                <span className={`text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-none ${isHighlight ? 'text-[#0A192F]' : 'text-white'}`}>{speed}</span>
+                                <span className={`text-sm sm:text-base font-bold mb-1 ${isHighlight ? 'text-[#0A192F]' : 'text-[#FBBF24]'}`}>Mbps</span>
                             </div>
                         </div>
 
-                        <div className="text-right flex flex-col items-end pt-1">
-                            <span className={`text-3xl font-black tracking-tight ${isHighlight ? 'text-[#0A192F]' : 'text-white'}`}>₹{price}</span>
+                        <div className="text-right flex flex-col items-end pt-1 shrink-0">
+                            <span className={`text-2xl sm:text-3xl font-black tracking-tight ${isHighlight ? 'text-[#0A192F]' : 'text-white'}`}>₹{price}</span>
                             <span className={`text-[10px] font-bold uppercase tracking-widest ${isHighlight ? 'text-[#0A192F]/60' : 'text-white/60'}`}>/ Month</span>
                         </div>
                     </div>
@@ -192,27 +192,33 @@ const PackageCard: React.FC<PackageCardProps> = ({
             {/* OTT Expansion Modal */}
             <AnimatePresence>
                 {showAllOTT && (
-                    <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-[#0A192F]/80 backdrop-blur-xl">
+                    <div
+                        className="fixed inset-0 z-[1500] flex items-center justify-center p-4 bg-[#0A192F]/80 backdrop-blur-xl"
+                        onClick={() => setShowAllOTT(false)}
+                    >
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                            className="bg-white rounded-[2rem] p-8 max-w-lg w-full shadow-2xl relative overflow-hidden border border-white/20"
+                            onClick={(e) => e.stopPropagation()}
+                            className="bg-white rounded-3xl sm:rounded-[2rem] p-5 sm:p-8 max-w-lg w-full max-h-[88dvh] overflow-y-auto shadow-2xl relative border border-white/20"
                         >
                             <button
+                                type="button"
                                 onClick={() => setShowAllOTT(false)}
+                                aria-label="Close included OTT apps"
                                 suppressHydrationWarning
-                                className="absolute top-6 right-6 p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500 hover:text-[#0A192F]"
+                                className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-gray-500 hover:text-[#0A192F]"
                             >
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                             </button>
 
-                            <div className="mb-8">
-                                <h3 className="text-2xl font-black text-[#0A192F] mb-2 tracking-tight">Included Entertainment</h3>
-                                <p className="text-sm font-semibold text-[#0A192F]/40 uppercase tracking-widest">Premium OTT Subscriptions for {speed}Mbps Plan</p>
+                            <div className="mb-6 sm:mb-8 pr-10">
+                                <h3 className="text-xl sm:text-2xl font-black text-[#0A192F] mb-1.5 tracking-tight">Included Entertainment</h3>
+                                <p className="text-xs sm:text-sm font-semibold text-[#0A192F]/45 uppercase tracking-widest">Premium OTT Subscriptions for {speed}Mbps Plan</p>
                             </div>
 
-                            <div className="grid grid-cols-4 sm:grid-cols-5 gap-4">
+                            <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-4">
                                 {ottApps?.map((app, idx) => (
                                     <motion.div
                                         key={idx}

@@ -12,7 +12,7 @@ interface HeroBannerProps {
 
 export default function HeroBanner({ banner }: HeroBannerProps) {
     // Default background if none provided
-    const bgImage = banner.imageUrl || "/backgrounds/network-bg.jpg"; 
+    const bgImage = banner.imageUrl || "/images/home_hero_new.webp";
 
     return (
         <div className="relative w-full h-full flex items-center banner-slide">

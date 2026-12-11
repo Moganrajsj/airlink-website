@@ -53,7 +53,7 @@ const businessFeatures = [
 
 export default function BusinessSolutions() {
     return (
-        <section className="py-28 bg-[#F7F7F8] relative overflow-hidden" id="business-solutions">
+        <section className="py-16 md:py-28 bg-[#F7F7F8] relative overflow-hidden" id="business-solutions">
             {/* Subtle background pattern */}
             <div
                 className="absolute inset-0 opacity-[0.02] pointer-events-none"
@@ -63,14 +63,14 @@ export default function BusinessSolutions() {
                 }}
             />
 
-            <div className="container mx-auto px-6 relative z-10">
+            <div className="container mx-auto px-4 sm:px-6 relative z-10">
                 {/* Header */}
-                <div className="text-center mb-16">
+                <div className="text-center mb-10 md:mb-16">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 bg-[#0A192F]/5 border border-[#0A192F]/10 text-[#0A192F] px-5 py-2 rounded-full text-xs font-black uppercase tracking-[0.3em] mb-6"
+                        className="inline-flex items-center gap-2 bg-[#0A192F]/5 border border-[#0A192F]/10 text-[#0A192F] px-4 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-4 md:mb-6"
                     >
                         <Building2 size={12} /> For Tamil Nadu Businesses
                     </motion.div>
@@ -78,7 +78,7 @@ export default function BusinessSolutions() {
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="text-4xl md:text-6xl font-black text-[#0A192F] tracking-tight mb-4"
+                        className="text-3xl sm:text-4xl md:text-6xl font-black text-[#0A192F] tracking-tight mb-4"
                     >
                         Powering Local Businesses <br className="hidden md:block" />
                         <span className="text-[#FBBF24]">Across Tamil Nadu.</span>
@@ -88,7 +88,7 @@ export default function BusinessSolutions() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.1 }}
-                        className="text-[#0A192F]/50 text-lg max-w-2xl mx-auto font-medium"
+                        className="text-[#0A192F]/55 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-medium"
                     >
                         From small textile shops in Erode to multi-branch corporates in Coimbatore — Airlink's dedicated fiber infrastructure keeps your business running.
                     </motion.p>
@@ -146,7 +146,7 @@ export default function BusinessSolutions() {
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="bg-[#0A192F] rounded-[2.5rem] p-10 md:p-14 relative overflow-hidden"
+                    className="bg-[#0A192F] rounded-3xl md:rounded-[2.5rem] p-6 sm:p-10 md:p-14 relative overflow-hidden"
                 >
                     <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#FBBF24] to-transparent" />
 
@@ -155,27 +155,27 @@ export default function BusinessSolutions() {
                         <div className="w-[500px] h-[500px] rounded-full border-[60px] border-white" />
                     </div>
 
-                    <div className="grid lg:grid-cols-2 gap-10 items-center relative z-10">
+                    <div className="grid lg:grid-cols-2 gap-8 md:gap-10 items-center relative z-10">
                         <div>
-                            <p className="text-[#FBBF24] text-xs font-black uppercase tracking-[0.3em] mb-4">Enterprise-Grade for All Sizes</p>
-                            <h3 className="text-3xl md:text-4xl font-black text-white mb-4 leading-snug">
+                            <p className="text-[#FBBF24] text-xs font-black uppercase tracking-[0.22em] sm:tracking-[0.3em] mb-3 md:mb-4">Enterprise-Grade for All Sizes</p>
+                            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-white mb-4 leading-snug">
                                 The Same Infrastructure <br />
                                 <span className="text-[#FBBF24]">Used by Large Corporates.</span>
                             </h3>
-                            <p className="text-gray-400 text-[15px] font-medium leading-relaxed mb-8">
+                            <p className="text-gray-400 text-sm sm:text-[15px] font-medium leading-relaxed mb-6 md:mb-8">
                                 Airlink delivers Tier 3 data center-backed connectivity, direct submarine cable access, and redundant fiber cores — now accessible to Tamil Nadu's SMEs at prices that make sense for your business.
                             </p>
-                            <div className="flex flex-col sm:flex-row gap-4">
+                            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                                 <Link
                                     href="/infrastructure"
-                                    className="inline-flex items-center justify-center gap-2 bg-[#FBBF24] text-[#0A192F] font-black py-4 px-8 rounded-xl text-sm uppercase tracking-widest hover:-translate-y-1 transition-all duration-300"
+                                    className="inline-flex items-center justify-center gap-2 bg-[#FBBF24] text-[#0A192F] font-black py-3.5 sm:py-4 px-6 sm:px-8 rounded-xl text-xs sm:text-sm uppercase tracking-widest hover:-translate-y-1 transition-all duration-300"
                                     style={{ boxShadow: '0 8px 24px rgba(251,191,36,0.3)' }}
                                 >
                                     Explore Business Plans <ArrowRight size={16} />
                                 </Link>
                                 <a
                                     href="tel:+919344584000"
-                                    className="inline-flex items-center justify-center gap-2 border border-white/10 text-white font-bold py-4 px-8 rounded-xl text-sm uppercase tracking-widest hover:border-[#FBBF24]/40 hover:text-[#FBBF24] transition-all duration-300"
+                                    className="inline-flex items-center justify-center gap-2 border border-white/15 text-white font-bold py-3.5 sm:py-4 px-6 sm:px-8 rounded-xl text-xs sm:text-sm uppercase tracking-widest hover:border-[#FBBF24]/40 hover:text-[#FBBF24] transition-all duration-300"
                                     style={{ background: 'rgba(255,255,255,0.04)' }}
                                 >
                                     Call +91 93445 84000
@@ -183,7 +183,7 @@ export default function BusinessSolutions() {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                             {businessFeatures.map((f, i) => (
                                 <motion.div
                                     key={i}

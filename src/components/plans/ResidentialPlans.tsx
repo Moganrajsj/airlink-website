@@ -21,11 +21,11 @@ export default function ResidentialPlans({ plans }: { plans: DbPlan[] }) {
     const activePlans = plans.filter(p => p.status && !p.isBusiness);
 
     return (
-        <section className="py-12 bg-surface">
-            <div className="container mx-auto px-6 max-w-[1400px]">
-                <div className="text-center mb-16 max-w-4xl mx-auto">
-                    <h2 className="text-3xl font-black text-secondary tracking-tight mb-4">Unlimited Fiber Broadband Plans for Homes</h2>
-                    <p className="text-secondary/70 font-medium leading-relaxed">
+        <section className="py-12 md:py-16 bg-surface">
+            <div className="container mx-auto px-4 sm:px-6 max-w-[1400px]">
+                <div className="text-center mb-10 md:mb-16 max-w-4xl mx-auto">
+                    <h2 className="text-2xl sm:text-3xl font-black text-secondary tracking-tight mb-3 md:mb-4">Unlimited Fiber Broadband Plans for Homes</h2>
+                    <p className="text-sm sm:text-base text-secondary/70 font-medium leading-relaxed">
                         Airlink provides affordable high-speed broadband plans starting from 40 Mbps up to 500 Mbps. Our home fiber internet is ideal for streaming, online gaming, work-from-home, and smart home devices. Every plan includes unlimited data and selected OTT entertainment platforms like Amazon Prime, Jio Hotstar, Sun NXT, Zee5, Sony Liv, and more.
                         If you are searching for the best broadband connection in Dharmapuri or Chennai, Airlink delivers stable, low-latency, and high-performance fiber connectivity.
                     </p>

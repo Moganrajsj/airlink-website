@@ -40,7 +40,7 @@ const Packages = ({ plans }: { plans?: Plan[] }) => {
         } as Plan));
 
     return (
-        <section className="py-32 relative overflow-hidden" id="packages" style={{ background: '#0A192F' }}>
+        <section className="py-16 md:py-32 relative overflow-hidden" id="packages" style={{ background: '#0A192F' }}>
             {/* Squares animated background */}
             <div className="absolute inset-0 z-0">
                 <Squares
@@ -60,13 +60,13 @@ const Packages = ({ plans }: { plans?: Plan[] }) => {
                 }}
             />
 
-            <div className="container mx-auto px-6 relative z-10">
-                <div className="text-center mb-20">
+            <div className="container mx-auto px-4 sm:px-6 relative z-10">
+                <div className="text-center mb-12 md:mb-20">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="inline-block bg-[#FBBF24]/10 text-[#FBBF24] px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.3em] mb-6 border border-[#FBBF24]/20"
+                        className="inline-block bg-[#FBBF24]/10 text-[#FBBF24] px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.25em] sm:tracking-[0.3em] mb-4 md:mb-6 border border-[#FBBF24]/20"
                     >
                         Best Value Guaranteed
                     </motion.div>
@@ -74,7 +74,7 @@ const Packages = ({ plans }: { plans?: Plan[] }) => {
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="text-5xl md:text-7xl font-black text-white mb-8 tracking-[-0.04em]"
+                        className="text-3xl sm:text-5xl md:text-7xl font-black text-white mb-4 md:mb-8 tracking-[-0.04em] leading-[1.05]"
                     >
                         Extreme Speed. <br />
                         <span className="text-[#FBBF24]">Unbeatable Value.</span>
@@ -84,13 +84,13 @@ const Packages = ({ plans }: { plans?: Plan[] }) => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.2 }}
-                        className="text-white/50 max-w-2xl mx-auto font-medium text-xl"
+                        className="text-white/60 max-w-2xl mx-auto font-medium text-sm sm:text-lg md:text-xl"
                     >
                         Choose the perfect fiber package for your needs. Blazing fast speeds with premium infrastructure and 24/7 support.
                     </motion.p>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
                     {displayPlans.map((plan, index) => {
                         let features: {
                             ottApps?: string[];

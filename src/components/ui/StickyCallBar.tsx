@@ -37,19 +37,19 @@ export default function StickyCallBar() {
                 >
                     {/* Mobile: full-width bottom bar */}
                     <div
-                        className="md:hidden w-full border-t border-white/10 px-4 py-3 flex items-center justify-between gap-3"
+                        className="md:hidden w-full border-t border-[#FACC15]/25 px-3.5 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-2.5 shadow-[0_-8px_24px_rgba(10,25,47,0.35)]"
                         style={{ background: '#0A192F' }}
                     >
                         <div className="flex-1 min-w-0">
-                            <p className="text-white font-black text-sm truncate">Airlink Broadband</p>
-                            <p className="text-[#FBBF24] text-xs font-bold">Free Installation Available!</p>
+                            <p className="text-white font-black text-xs sm:text-sm truncate">Airlink Broadband</p>
+                            <p className="text-[#FACC15] text-[11px] font-bold truncate">Free Installation Available</p>
                         </div>
                         <div className="flex items-center gap-2 flex-shrink-0">
                             <a
                                 href="https://wa.me/919345217979?text=Hi%2C%20I%20want%20to%20book%20a%20free%20Airlink%20fiber%20installation"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-center w-10 h-10 rounded-xl"
+                                className="flex items-center justify-center w-10 h-10 rounded-xl active:scale-95 transition-transform"
                                 style={{ background: '#25D366' }}
                                 aria-label="WhatsApp"
                             >
@@ -57,11 +57,16 @@ export default function StickyCallBar() {
                             </a>
                             <a
                                 href="tel:+919345217979"
-                                className="flex items-center gap-1.5 bg-[#FBBF24] text-[#0A192F] font-black text-xs py-2.5 px-4 rounded-xl uppercase tracking-widest"
+                                className="flex items-center gap-1.5 bg-[#FACC15] text-[#0A192F] font-black text-xs h-10 px-3.5 rounded-xl uppercase tracking-wider whitespace-nowrap active:scale-95 transition-transform"
                             >
                                 <Phone size={14} /> Call Now
                             </a>
-                            <button onClick={handleDismiss} className="text-gray-500 hover:text-white p-1">
+                            <button
+                                type="button"
+                                onClick={handleDismiss}
+                                aria-label="Dismiss call bar"
+                                className="w-9 h-9 rounded-xl bg-white/10 text-white/75 hover:text-white flex items-center justify-center active:scale-95 transition-transform"
+                            >
                                 <X size={16} />
                             </button>
                         </div>

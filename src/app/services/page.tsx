@@ -141,14 +141,14 @@ const ServiceCard = ({ service, index }: { service: ServiceDetail; index: number
             viewport={{ once: true, margin: "-50px" }}
             className="bg-white rounded-[2rem] border border-[#E5E7EB] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_15px_45px_rgb(255,111,0,0.1)] hover:border-[#FF6F00]/20 transition-all duration-500 overflow-hidden group"
         >
-            <div className="p-10">
-                <div className="w-16 h-16 rounded-2xl bg-[#F7F7F8] flex items-center justify-center text-[#FF6F00] mb-8 group-hover:bg-[#FF6F00] group-hover:text-white transition-all duration-500 shadow-sm">
+            <div className="p-6 sm:p-10">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#F7F7F8] flex items-center justify-center text-[#FF6F00] mb-6 sm:mb-8 group-hover:bg-[#FF6F00] group-hover:text-white transition-all duration-500 shadow-sm">
                     {service.icon}
                 </div>
-                <h3 className="text-2xl font-bold text-[#1F2933] mb-4 leading-tight group-hover:text-[#FF6F00] transition-colors">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#1F2933] mb-3 sm:mb-4 leading-tight group-hover:text-[#FF6F00] transition-colors">
                     {service.title}
                 </h3>
-                <p className="text-[#1F2933]/70 leading-relaxed mb-8 text-lg font-medium">
+                <p className="text-[#1F2933]/70 leading-relaxed mb-6 sm:mb-8 text-base sm:text-lg font-medium">
                     {service.description}
                 </p>
 
@@ -201,7 +201,7 @@ const ServicesPage = () => {
     return (
         <div className="min-h-screen bg-white text-[#1F2933] font-inter selection:bg-[#FF6F00]/30 selection:text-white">
             {/* 1. Light Hero Section */}
-            <section className="relative pt-44 pb-32 overflow-hidden bg-white">
+            <section className="relative pt-32 sm:pt-44 pb-16 sm:pb-32 overflow-hidden bg-white">
                 {/* Subtle Saffron Gradient Shapes */}
                 <div className="absolute inset-0 z-0 pointer-events-none">
                     <motion.div
@@ -239,11 +239,11 @@ const ServicesPage = () => {
                                 <span className="w-2 h-2 rounded-full bg-[#FF6F00] animate-pulse"></span>
                                 Next-Gen Solutions
                             </span>
-                            <h1 className="text-6xl md:text-[5.5rem] font-black text-[#1F2933] mb-8 tracking-[-0.04em] leading-[0.95]">
+                            <h1 className="text-4xl sm:text-6xl md:text-[5.5rem] font-black text-[#1F2933] mb-5 sm:mb-8 tracking-[-0.04em] leading-[1.02] sm:leading-[0.95]">
                                 Enterprise <span className="text-[#FF6F00]">Connectivity</span> <br />
                                 & Infrastructure.
                             </h1>
-                            <p className="text-xl md:text-2xl text-[#1F2933]/60 max-w-2xl font-medium leading-relaxed">
+                            <p className="text-base sm:text-xl md:text-2xl text-[#1F2933]/60 max-w-2xl font-medium leading-relaxed">
                                 Advanced networking, security, and cloud services designed for modern businesses.
                             </p>
                         </motion.div>
@@ -338,7 +338,7 @@ const ServicesPage = () => {
                             className="lg:w-1/2"
                         >
                             <div className="relative p-2 bg-[#F7F7F8] rounded-[3rem] border border-[#E5E7EB]">
-                                <div className="bg-white rounded-[2.5rem] p-16 shadow-[0_20px_60px_rgb(0,0,0,0.03)] relative overflow-hidden text-center">
+                                <div className="bg-white rounded-3xl sm:rounded-[2.5rem] p-7 sm:p-16 shadow-[0_20px_60px_rgb(0,0,0,0.03)] relative overflow-hidden text-center">
                                     <div className="absolute top-0 right-0 w-48 h-48 bg-[#FF6F00]/5 rounded-full -mr-24 -mt-24 blur-3xl"></div>
                                     <div className="relative z-10 flex flex-col items-center">
                                         <div className="w-24 h-24 rounded-full bg-[#FF6F00]/5 flex items-center justify-center mb-8 border border-[#FF6F00]/10">
@@ -360,29 +360,29 @@ const ServicesPage = () => {
             </section>
 
             {/* 5. CTA Section (Light) */}
-            <section className="py-32 bg-[#F7F7F8]/50">
-                <div className="container mx-auto px-6">
+            <section className="py-16 md:py-32 bg-[#F7F7F8]/50">
+                <div className="container mx-auto px-4 sm:px-6">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="bg-white rounded-[4rem] p-16 md:p-24 text-center relative overflow-hidden shadow-[0_25px_80px_rgb(0,0,0,0.05)] border border-[#E5E7EB]"
+                        className="bg-white rounded-3xl md:rounded-[4rem] p-7 sm:p-16 md:p-24 text-center relative overflow-hidden shadow-[0_25px_80px_rgb(0,0,0,0.05)] border border-[#E5E7EB]"
                     >
                         {/* Soft saffron accent glows */}
                         <div className="absolute top-0 left-0 w-96 h-96 bg-[#FF6F00]/5 blur-[120px] rounded-full -ml-48 -mt-48"></div>
                         <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#FF8F00]/5 blur-[120px] rounded-full -mr-48 -mb-48"></div>
 
                         <div className="relative z-10 max-w-3xl mx-auto">
-                            <span className="text-[#FF6F00] font-black text-xs tracking-[0.3em] uppercase mb-8 block">Partner with Excellence</span>
-                            <h2 className="text-4xl md:text-7xl font-black text-[#1F2933] mb-10 tracking-tight leading-[1.05]">
+                            <span className="text-[#FF6F00] font-black text-xs tracking-[0.22em] sm:tracking-[0.3em] uppercase mb-5 md:mb-8 block">Partner with Excellence</span>
+                            <h2 className="text-3xl sm:text-4xl md:text-7xl font-black text-[#1F2933] mb-6 md:mb-10 tracking-tight leading-[1.06]">
                                 Ready to Scale Your <br />
                                 <span className="text-[#FF6F00]">Infrastructure?</span>
                             </h2>
-                            <p className="text-xl md:text-2xl text-[#1F2933]/50 mb-14 font-medium leading-relaxed">
+                            <p className="text-base sm:text-xl md:text-2xl text-[#1F2933]/55 mb-8 md:mb-14 font-medium leading-relaxed">
                                 Empower your business with connectivity that never compromises. Contact our solution architects for a tailored consultation.
                             </p>
-                            <div className="flex flex-col sm:flex-row gap-8 justify-center items-center">
-                                <button className="px-14 py-6 bg-[#FF6F00] text-white font-black rounded-3xl hover:bg-[#FF8F00] transition-all hover:scale-105 active:scale-95 shadow-xl shadow-[#FF6F00]/25 text-lg">
+                            <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 justify-center items-center">
+                                <button className="w-full sm:w-auto px-8 sm:px-14 py-4 sm:py-6 bg-[#FF6F00] text-white font-black rounded-2xl sm:rounded-3xl hover:bg-[#FF8F00] transition-all hover:scale-105 active:scale-95 shadow-xl shadow-[#FF6F00]/25 text-base sm:text-lg">
                                     Talk to an Expert
                                 </button>
                                 <button className="flex items-center gap-3 text-[#1F2933] font-bold text-lg hover:text-[#FF6F00] transition-colors group">

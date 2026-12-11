@@ -165,10 +165,10 @@ const ProductCard = ({ product, type }: { product: any; type: 'cctv' | 'router' 
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="flex flex-col bg-white rounded-3xl border border-[#0A192F]/08 overflow-hidden hover:shadow-2xl hover:shadow-[#0A192F]/10 hover:border-[#FBBF24]/40 transition-all duration-300 group"
+        className="flex flex-col bg-white rounded-3xl border border-[#0A192F]/10 overflow-hidden hover:shadow-2xl hover:shadow-[#0A192F]/10 hover:border-[#FBBF24]/40 transition-all duration-300 group"
     >
         {/* Image Area */}
-        <div className="bg-white aspect-square p-2 flex flex-col items-center justify-center relative border-b border-[#0A192F]/05 overflow-hidden">
+        <div className="bg-white aspect-[4/3] sm:aspect-square p-2 flex flex-col items-center justify-center relative border-b border-[#0A192F]/10 overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-transparent to-[#0A192F]/05 group-hover:opacity-0 transition-opacity" />
             <div className="absolute inset-0 bg-gradient-to-br from-[#FBBF24]/05 to-[#0A192F]/05 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
@@ -233,38 +233,40 @@ export default function ShopPage() {
         <div className="min-h-screen bg-white text-[#0A192F] font-inter">
 
             {/* Hero */}
-            <section className="relative pt-32 pb-24 overflow-hidden bg-white">
+            <section className="relative pt-28 sm:pt-32 pb-14 sm:pb-24 overflow-hidden bg-white">
                 <LightHeroBg />
-                <div className="container mx-auto px-6 relative z-10 pt-10">
+                <div className="container mx-auto px-4 sm:px-6 relative z-10 pt-6 sm:pt-10">
                     <div className="max-w-4xl">
                         <motion.div
                             initial={{ opacity: 0, x: -30 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            <div className="inline-flex items-center gap-3 py-2 px-6 rounded-full bg-[#FBBF24]/10 text-[#FBBF24] uppercase text-xs font-black tracking-[0.2em] mb-6 border border-[#FBBF24]/20">
+                            <div className="inline-flex items-center gap-3 py-2 px-5 sm:px-6 rounded-full bg-[#FBBF24]/10 text-[#FBBF24] uppercase text-xs font-black tracking-[0.16em] sm:tracking-[0.2em] mb-5 sm:mb-6 border border-[#FBBF24]/20">
                                 <span className="w-2 h-2 rounded-full bg-[#FBBF24] animate-pulse" />
                                 Airlink Device Store
                             </div>
-                            <h1 className="text-5xl md:text-7xl font-black text-[#0A192F] mb-6 tracking-tight leading-[1.1]">
+                            <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-[#0A192F] mb-4 sm:mb-6 tracking-tight leading-[1.08]">
                                 Premium Devices for <br />
                                 <span className="text-[#FBBF24]">Smart Connectivity.</span>
                             </h1>
-                            <p className="text-xl text-[#0A192F]/50 max-w-2xl font-medium leading-relaxed mb-10">
+                            <p className="text-base sm:text-xl text-[#0A192F]/55 max-w-2xl font-medium leading-relaxed mb-8 sm:mb-10">
                                 Handpicked TP-Link routers and Hikvision CCTV security systems to upgrade your home or office infrastructure.
                             </p>
-                            <div className="flex flex-wrap gap-4">
+                            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 sm:gap-4">
                                 <button
+                                    type="button"
                                     onClick={() => document.getElementById('cctv-section')?.scrollIntoView({ behavior: 'smooth' })}
-                                    className="btn-primary"
+                                    className="btn-primary text-xs sm:text-base px-4 sm:px-7 py-3.5"
                                 >
-                                    View Cameras <Camera size={18} />
+                                    View Cameras <Camera size={16} />
                                 </button>
                                 <button
+                                    type="button"
                                     onClick={() => document.getElementById('router-section')?.scrollIntoView({ behavior: 'smooth' })}
-                                    className="px-8 py-4 bg-[#0A192F]/05 text-[#0A192F] font-bold rounded-full border border-[#0A192F]/10 hover:bg-[#0A192F]/10 transition-all flex items-center gap-2"
+                                    className="px-4 sm:px-8 py-3.5 sm:py-4 bg-[#0A192F]/10 text-[#0A192F] text-xs sm:text-base font-bold rounded-full border border-[#0A192F]/10 hover:bg-[#0A192F]/15 transition-all flex items-center justify-center gap-2"
                                 >
-                                    View Routers <Wifi size={18} />
+                                    View Routers <Wifi size={16} />
                                 </button>
                             </div>
                         </motion.div>
@@ -273,14 +275,14 @@ export default function ShopPage() {
             </section>
 
             {/* CCTV Section */}
-            <section id="cctv-section" className="py-24 bg-white relative">
-                <div className="container mx-auto px-6 relative z-10">
-                    <div className="mb-14">
-                        <h2 className="text-3xl md:text-5xl font-black text-[#0A192F] tracking-tight">
+            <section id="cctv-section" className="py-14 md:py-24 bg-white relative">
+                <div className="container mx-auto px-4 sm:px-6 relative z-10">
+                    <div className="mb-8 md:mb-14">
+                        <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-[#0A192F] tracking-tight">
                             CCTV Security Cameras
                         </h2>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-6">
                         {cctvProducts.map(product => (
                             <ProductCard key={product.id} product={product} type="cctv" />
                         ))}
@@ -289,15 +291,15 @@ export default function ShopPage() {
             </section>
 
             {/* Router Section */}
-            <section id="router-section" className="py-24 bg-[#F7F8FA] border-y border-[#0A192F]/05 relative overflow-hidden">
+            <section id="router-section" className="py-14 md:py-24 bg-[#F7F8FA] border-y border-[#0A192F]/10 relative overflow-hidden">
                 <GraySectionBg />
-                <div className="container mx-auto px-6 relative z-10">
-                    <div className="mb-14">
-                        <h2 className="text-3xl md:text-5xl font-black text-[#0A192F] tracking-tight">
+                <div className="container mx-auto px-4 sm:px-6 relative z-10">
+                    <div className="mb-8 md:mb-14">
+                        <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-[#0A192F] tracking-tight">
                             WiFi Routers
                         </h2>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-6">
                         {routerProducts.map(product => (
                             <ProductCard key={product.id} product={product} type="router" />
                         ))}
@@ -306,26 +308,26 @@ export default function ShopPage() {
             </section>
 
             {/* Footer CTA */}
-            <section className="py-24 bg-[#FBBF24] relative overflow-hidden">
+            <section className="py-14 md:py-24 bg-[#FBBF24] relative overflow-hidden">
                 <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: 'repeating-linear-gradient(-45deg, #0A192F 0px, #0A192F 1px, transparent 1px, transparent 24px)' }} />
-                <div className="container mx-auto px-6 relative z-10">
-                    <div className="bg-[#0A192F] rounded-[4rem] p-16 md:p-24 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-12">
+                <div className="container mx-auto px-4 sm:px-6 relative z-10">
+                    <div className="bg-[#0A192F] rounded-3xl md:rounded-[4rem] p-7 sm:p-14 md:p-24 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-8 md:gap-12">
                         <div className="max-w-2xl">
-                            <div className="inline-flex items-center gap-2 py-1.5 px-5 rounded-full bg-[#FBBF24]/10 text-[#FBBF24] text-xs font-black uppercase tracking-[0.2em] mb-6 border border-[#FBBF24]/20">
+                            <div className="inline-flex items-center gap-2 py-1.5 px-4 sm:px-5 rounded-full bg-[#FBBF24]/10 text-[#FBBF24] text-xs font-black uppercase tracking-[0.16em] sm:tracking-[0.2em] mb-4 sm:mb-6 border border-[#FBBF24]/20">
                                 <ShieldCheck size={14} /> Expert Advice
                             </div>
-                            <h2 className="text-4xl md:text-6xl font-black text-white mb-4 tracking-tight leading-tight uppercase">
+                            <h2 className="text-2xl sm:text-4xl md:text-6xl font-black text-white mb-4 tracking-tight leading-tight uppercase">
                                 Need Help Choosing the <span className="text-[#FBBF24]">Right Device?</span>
                             </h2>
-                            <p className="text-white/60 text-lg font-medium">
+                            <p className="text-white/65 text-sm sm:text-base md:text-lg font-medium">
                                 Contact our experts to find the best CCTV cameras and WiFi routers for your home or office.
                             </p>
                         </div>
                         <Link
                             href="/contact"
-                            className="bg-[#FBBF24] text-[#0A192F] px-12 py-6 rounded-3xl font-black uppercase tracking-[0.2em] text-sm hover:scale-105 transition-transform duration-300 shadow-2xl shadow-[#0A192F]/50 flex items-center gap-3 whitespace-nowrap"
+                            className="w-full md:w-auto justify-center bg-[#FBBF24] text-[#0A192F] px-7 sm:px-12 py-4 sm:py-6 rounded-2xl sm:rounded-3xl font-black uppercase tracking-[0.16em] sm:tracking-[0.2em] text-xs sm:text-sm hover:scale-105 transition-transform duration-300 shadow-2xl shadow-[#0A192F]/50 flex items-center gap-3 whitespace-nowrap"
                         >
-                            Talk to Our Experts <ArrowRight size={20} />
+                            Talk to Our Experts <ArrowRight size={18} />
                         </Link>
                     </div>
                 </div>

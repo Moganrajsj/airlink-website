@@ -28,7 +28,7 @@ const SpeedMeterGauge = ({ value, max = 1000, phase }: { value: number; max?: nu
             {/* Background Glow */}
             <div className="absolute inset-0 bg-[#FBBF24]/5 rounded-full blur-3xl group-hover:bg-[#FBBF24]/10 transition-colors duration-1000" />
 
-            <svg viewBox="0 0 220 220" className="relative z-10 w-full max-w-[280px] sm:max-w-[320px] h-auto mx-auto">
+            <svg viewBox="0 0 220 220" className="relative z-10 w-full max-w-[230px] sm:max-w-[320px] h-auto mx-auto">
                 {/* Track */}
                 <circle
                     cx="110" cy="110" r="90"
@@ -257,9 +257,9 @@ const SpeedTest = () => {
         <section id="speed-test" className="py-12 md:py-24 bg-white relative overflow-hidden">
             <DynamicBackground layers={["pulse", "particles"]} opacity={0.3} />
 
-            <div className="container mx-auto px-6 relative z-10">
+            <div className="container mx-auto px-4 sm:px-6 relative z-10">
                 <div className="max-w-5xl mx-auto">
-                    <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
+                    <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-12 lg:gap-24">
 
                         {/* LEFT: The Gauge */}
                         <div className="relative">
@@ -291,50 +291,50 @@ const SpeedTest = () => {
                                 </h2>
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-2 gap-3 sm:gap-4">
                                 {/* Ping & Jitter */}
-                                <div className={`p-6 rounded-[2rem] border transition-all duration-500 ${phase === 'ping' ? 'bg-[#FBBF24]/05 border-[#FBBF24]/30 shadow-lg' : 'bg-gray-50 border-transparent'}`}>
-                                    <div className="flex items-center justify-between mb-4">
-                                        <div className="w-10 h-10 rounded-2xl bg-white flex items-center justify-center text-[#0A192F] shadow-sm">
-                                            <Activity size={18} />
+                                <div className={`p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] border transition-all duration-500 ${phase === 'ping' ? 'bg-[#FBBF24]/10 border-[#FBBF24]/30 shadow-lg' : 'bg-gray-50 border-transparent'}`}>
+                                    <div className="flex items-center justify-between mb-3 sm:mb-4">
+                                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-white flex items-center justify-center text-[#0A192F] shadow-sm">
+                                            <Activity size={17} />
                                         </div>
                                         {phase === 'ping' && <div className="w-2 h-2 rounded-full bg-[#FBBF24] animate-ping" />}
                                     </div>
-                                    <p className="text-[10px] font-black text-[#0A192F]/40 uppercase tracking-widest mb-1">Ping / Jitter</p>
-                                    <div className="flex items-baseline gap-3">
-                                        <span className="text-3xl font-black text-[#0A192F] tabular-nums">{ping}</span>
-                                        <span className="text-sm font-bold text-[#0A192F]/30 uppercase">ms</span>
-                                        <span className="text-sm font-bold text-[#FBBF24]">/ {jitter}ms</span>
+                                    <p className="text-[10px] font-black text-[#0A192F]/45 uppercase tracking-widest mb-1">Ping / Jitter</p>
+                                    <div className="flex items-baseline flex-wrap gap-1.5 sm:gap-3">
+                                        <span className="text-2xl sm:text-3xl font-black text-[#0A192F] tabular-nums">{ping}</span>
+                                        <span className="text-xs sm:text-sm font-bold text-[#0A192F]/35 uppercase">ms</span>
+                                        <span className="text-xs sm:text-sm font-bold text-[#FBBF24]">/ {jitter}ms</span>
                                     </div>
                                 </div>
 
                                 {/* Download */}
-                                <div className={`p-6 rounded-[2rem] border transition-all duration-500 ${phase === 'download' ? 'bg-[#FBBF24]/05 border-[#FBBF24]/30 shadow-lg' : 'bg-gray-50 border-transparent'}`}>
-                                    <div className="flex items-center justify-between mb-4">
-                                        <div className="w-10 h-10 rounded-2xl bg-white flex items-center justify-center text-[#0A192F] shadow-sm">
-                                            <Download size={18} />
+                                <div className={`p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] border transition-all duration-500 ${phase === 'download' ? 'bg-[#FBBF24]/10 border-[#FBBF24]/30 shadow-lg' : 'bg-gray-50 border-transparent'}`}>
+                                    <div className="flex items-center justify-between mb-3 sm:mb-4">
+                                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-white flex items-center justify-center text-[#0A192F] shadow-sm">
+                                            <Download size={17} />
                                         </div>
                                         {phase === 'download' && <div className="w-2 h-2 rounded-full bg-[#FBBF24] animate-ping" />}
                                     </div>
-                                    <p className="text-[10px] font-black text-[#0A192F]/40 uppercase tracking-widest mb-1">Download</p>
-                                    <div className="flex items-baseline gap-3">
-                                        <span className="text-3xl font-black text-[#0A192F] tabular-nums">{download.toFixed(1)}</span>
-                                        <span className="text-sm font-bold text-[#0A192F]/30 uppercase">Mbps</span>
+                                    <p className="text-[10px] font-black text-[#0A192F]/45 uppercase tracking-widest mb-1">Download</p>
+                                    <div className="flex items-baseline gap-1.5 sm:gap-3">
+                                        <span className="text-2xl sm:text-3xl font-black text-[#0A192F] tabular-nums">{download.toFixed(1)}</span>
+                                        <span className="text-xs sm:text-sm font-bold text-[#0A192F]/35 uppercase">Mbps</span>
                                     </div>
                                 </div>
 
                                 {/* Upload */}
-                                <div className={`p-6 rounded-[2rem] border transition-all duration-500 ${phase === 'upload' ? 'bg-[#FBBF24]/05 border-[#FBBF24]/30 shadow-lg' : 'bg-gray-50 border-transparent'}`}>
-                                    <div className="flex items-center justify-between mb-4">
-                                        <div className="w-10 h-10 rounded-2xl bg-white flex items-center justify-center text-[#0A192F] shadow-sm">
-                                            <Upload size={18} />
+                                <div className={`p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] border transition-all duration-500 ${phase === 'upload' ? 'bg-[#FBBF24]/10 border-[#FBBF24]/30 shadow-lg' : 'bg-gray-50 border-transparent'}`}>
+                                    <div className="flex items-center justify-between mb-3 sm:mb-4">
+                                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-white flex items-center justify-center text-[#0A192F] shadow-sm">
+                                            <Upload size={17} />
                                         </div>
                                         {phase === 'upload' && <div className="w-2 h-2 rounded-full bg-[#FBBF24] animate-ping" />}
                                     </div>
-                                    <p className="text-[10px] font-black text-[#0A192F]/40 uppercase tracking-widest mb-1">Upload</p>
-                                    <div className="flex items-baseline gap-3">
-                                        <span className="text-3xl font-black text-[#0A192F] tabular-nums">{upload.toFixed(1)}</span>
-                                        <span className="text-sm font-bold text-[#0A192F]/30 uppercase">Mbps</span>
+                                    <p className="text-[10px] font-black text-[#0A192F]/45 uppercase tracking-widest mb-1">Upload</p>
+                                    <div className="flex items-baseline gap-1.5 sm:gap-3">
+                                        <span className="text-2xl sm:text-3xl font-black text-[#0A192F] tabular-nums">{upload.toFixed(1)}</span>
+                                        <span className="text-xs sm:text-sm font-bold text-[#0A192F]/35 uppercase">Mbps</span>
                                     </div>
                                 </div>
 
@@ -343,14 +343,14 @@ const SpeedTest = () => {
                                     onClick={runTest}
                                     disabled={phase !== 'idle' && phase !== 'done'}
                                     suppressHydrationWarning
-                                    className={`cursor-target group relative overflow-hidden p-6 rounded-[2rem] border transition-all duration-500 ${phase === 'idle' || phase === 'done'
+                                    className={`cursor-target group relative overflow-hidden p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] border transition-all duration-500 ${phase === 'idle' || phase === 'done'
                                         ? 'bg-[#0A192F] text-white border-[#0A192F] hover:shadow-[0_20px_40px_rgba(10,25,47,0.2)]'
                                         : 'bg-gray-100 text-gray-400 border-transparent cursor-not-allowed'
                                         }`}
                                 >
-                                    <div className="relative z-10 flex flex-col items-center justify-center gap-2 h-full">
-                                        {phase === 'done' ? <RefreshCw size={24} className="mb-1" /> : <Zap size={24} className="mb-1 text-[#FBBF24]" />}
-                                        <span className="text-sm font-black uppercase tracking-widest">
+                                    <div className="relative z-10 flex flex-col items-center justify-center gap-1.5 sm:gap-2 h-full">
+                                        {phase === 'done' ? <RefreshCw size={22} className="mb-0.5" /> : <Zap size={22} className="mb-0.5 text-[#FBBF24]" />}
+                                        <span className="text-xs sm:text-sm font-black uppercase tracking-widest">
                                             {phase === 'idle' ? 'Start Test' : phase === 'done' ? 'Retest' : 'Testing...'}
                                         </span>
                                     </div>

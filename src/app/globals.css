@@ -9,7 +9,7 @@
 
 @media (max-width: 768px) {
   :root {
-    --navbar-height: 80px;
+    --navbar-height: 84px;
   }
 }
 
@@ -17,7 +17,6 @@
   position: fixed;
   top: 0;
   width: 100%;
-  height: var(--navbar-height);
   z-index: 1000;
 }
 
@@ -27,17 +26,28 @@
 
 @media (max-width: 768px) {
   .hero-section-offset {
-    padding-top: calc(var(--navbar-height) + 60px);
+    padding-top: calc(var(--navbar-height) + 40px);
   }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
-    @apply font-inter bg-white text-dark overflow-x-hidden;
+    @apply font-inter bg-white text-dark;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(250, 204, 21, 0.25);
+  }
+
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px;
+    }
   }
 
   h1,
@@ -548,4 +558,24 @@ h6 {
 ::selection {
   background: #FBBF24;
   color: #0A192F;
+}
+
+@keyframes pageTransitionEnter {
+  from {
+    opacity: 0.92;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.page-transition-enter {
+  animation: pageTransitionEnter 0.24s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-enter {
+    animation: none;
+  }
 }

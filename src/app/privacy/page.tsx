@@ -9,16 +9,16 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-[#F7F8FA] py-24 px-6">
+    <main className="min-h-screen bg-[#F7F8FA] pt-28 pb-16 sm:py-28 px-4 sm:px-6">
       <div className="container mx-auto max-w-3xl">
         {/* Header */}
-        <div className="mb-12">
-          <span className="text-[#FBBF24] font-black text-xs tracking-[0.3em] uppercase mb-4 block">Legal</span>
-          <h1 className="text-4xl md:text-5xl font-black text-[#0A192F] tracking-tight mb-4">Privacy Policy</h1>
-          <p className="text-[#0A192F]/50 text-sm font-medium">Last updated: 27 October 2026 · Sri Ram Broadband Services Pvt. Ltd. | Airlink Broadband</p>
+        <div className="mb-8 sm:mb-12">
+          <span className="text-[#FBBF24] font-black text-xs tracking-[0.3em] uppercase mb-3 sm:mb-4 block">Legal</span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0A192F] tracking-tight mb-3 sm:mb-4">Privacy Policy</h1>
+          <p className="text-[#0A192F]/55 text-xs sm:text-sm font-medium">Last updated: 27 October 2026 · Sri Ram Broadband Services Pvt. Ltd. | Airlink Broadband</p>
         </div>
 
-        <div className="bg-white rounded-[2rem] border border-[#E5E7EB] p-8 md:p-12 space-y-8 text-[#0A192F]/70 leading-relaxed">
+        <div className="bg-white rounded-3xl sm:rounded-[2rem] border border-[#E5E7EB] p-5 sm:p-8 md:p-12 space-y-6 sm:space-y-8 text-sm sm:text-base text-[#0A192F]/75 leading-relaxed">
           <p>
             This Privacy Policy explains how Sri Ram Broadband Services Pvt. Ltd. (&ldquo;Sri Ram Broadband,&rdquo; &ldquo;Airlink Broadband,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects, uses, stores, and shares personal information when you visit our website, enquire about our broadband services, submit a form on our website or through Facebook/Instagram (including Meta Lead Ads), or contact us by phone, email, or WhatsApp.
           </p>

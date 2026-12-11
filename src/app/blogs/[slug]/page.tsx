@@ -76,12 +76,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   };
 
   return (
-    <main className="min-h-screen pt-32 pb-20 bg-white relative overflow-hidden">
+    <main className="min-h-screen pt-28 sm:pt-32 pb-16 sm:pb-20 bg-white relative overflow-hidden">
       <LightSectionBg variant="grid" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Breadcrumbs */}
-        <div className="flex items-center gap-2 text-[10px] font-black text-[#0A192F]/40 uppercase tracking-widest mb-12">
+        <div className="flex flex-wrap items-center gap-2 text-[10px] font-black text-[#0A192F]/45 uppercase tracking-widest mb-8 sm:mb-12">
           <Link href="/" className="hover:text-[#FBBF24] transition-colors">Home</Link>
           <ChevronRight size={10} />
           <Link href="/blogs" className="hover:text-[#FBBF24] transition-colors">Blogs</Link>
@@ -121,7 +121,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </header>
 
           {/* Featured Image */}
-          <div className="relative aspect-video w-full rounded-[2.5rem] overflow-hidden mb-16 shadow-2xl">
+          <div className="relative aspect-video w-full rounded-2xl sm:rounded-[2.5rem] overflow-hidden mb-10 sm:mb-16 shadow-2xl">
             <Image
               src={post.image}
               alt={post.title}
@@ -133,12 +133,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
 
           {/* Content */}
-          <div className="prose prose-lg max-w-none mb-20">
+          <div className="prose prose-base sm:prose-lg max-w-none mb-12 sm:mb-20">
             {renderContent(post.content)}
           </div>
 
           {/* Post Footer / CTA */}
-          <div className="bg-[#0A192F] rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden mb-20 shadow-2xl group">
+          <div className="bg-[#0A192F] rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-12 text-white relative overflow-hidden mb-12 sm:mb-20 shadow-2xl group">
              <div className="absolute top-0 right-0 w-64 h-64 bg-[#FBBF24]/10 rounded-full blur-3xl -mr-32 -mt-32 transition-transform duration-700 group-hover:scale-150" />
              
              <div className="relative z-10">

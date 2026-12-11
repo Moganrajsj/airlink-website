@@ -12,26 +12,26 @@ export const metadata = {
 
 export default function BlogsPage() {
   return (
-    <main className="min-h-screen pt-32 pb-20 bg-[#F7F8FA] relative overflow-hidden">
+    <main className="min-h-screen pt-28 sm:pt-32 pb-16 sm:pb-20 bg-[#F7F8FA] relative overflow-hidden">
       <LightSectionBg variant="grid" />
       
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Header Section */}
-        <div className="max-w-3xl mb-16">
-          <h1 className="text-4xl md:text-6xl font-black text-[#0A192F] mb-6 tracking-tight">
+        <div className="max-w-3xl mb-10 sm:mb-16">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-black text-[#0A192F] mb-4 sm:mb-6 tracking-tight">
             Airlink <span className="text-[#FBBF24]">Blogs</span>
           </h1>
-          <p className="text-[#0A192F]/60 text-lg md:text-xl font-medium leading-relaxed">
+          <p className="text-[#0A192F]/60 text-base sm:text-lg md:text-xl font-medium leading-relaxed">
             Expert guides, industry insights, and everything you need to know about the future of connectivity in Tamil Nadu.
           </p>
         </div>
 
         {/* Blog Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {blogPosts.map((post, index) => (
             <article 
               key={post.slug}
-              className="group bg-white rounded-[2rem] border border-[#0A192F]/05 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] flex flex-col h-full"
+              className="group bg-white rounded-3xl sm:rounded-[2rem] border border-[#0A192F]/10 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] flex flex-col h-full"
             >
               {/* Image Container */}
               <div className="relative h-60 w-full overflow-hidden">
@@ -46,7 +46,7 @@ export default function BlogsPage() {
               </div>
 
               {/* Content */}
-              <div className="p-8 flex flex-col flex-1">
+              <div className="p-6 sm:p-8 flex flex-col flex-1">
                 <div className="flex items-center gap-4 text-[10px] font-black text-[#0A192F]/40 uppercase tracking-widest mb-4">
                   <span className="flex items-center gap-1.5">
                     <Calendar size={12} className="text-[#FBBF24]" /> {post.date}

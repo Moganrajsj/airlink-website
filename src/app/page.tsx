@@ -1,7 +1,7 @@
-import Script from 'next/script';
 import dynamic from 'next/dynamic';
 import Hero from "@/components/sections/Hero";
 import { prisma } from "@/lib/prisma";
+import type { Banner, Plan } from "@prisma/client";
 
 // Critical components (above the fold)
 import AnnouncementBanner from "@/components/banners/AnnouncementBanner";
@@ -28,7 +28,7 @@ const StreamingBanner = dynamic(() => import("@/components/sections/StreamingBan
 const SmartHomeBanner = dynamic(() => import("@/components/sections/SmartHomeBanner"));
 
 
-import { staticAnnouncementBanners, staticPromoBanners } from "@/data/banners";
+import { staticHeroBanners, staticAnnouncementBanners, staticPromoBanners } from "@/data/banners";
 
 export const revalidate = 3600; // Revalidate every hour
 
@@ -53,9 +53,10 @@ export const metadata = {
 };
 
 export default async function Home() {
-  let plans: any[] = [];
-  let announcementBanners = staticAnnouncementBanners;
-  let promoBanners = staticPromoBanners;
+  let plans: Plan[] = [];
+  let heroBanners: Banner[] = staticHeroBanners;
+  let announcementBanners: Banner[] = staticAnnouncementBanners;
+  let promoBanners: Banner[] = staticPromoBanners;
 
   try {
     plans = await prisma.plan.findMany({
@@ -63,17 +64,28 @@ export default async function Home() {
       orderBy: { price: 'asc' }
     });
 
+    const dbHeroes = await prisma.banner.findMany({
+      where: { bannerType: "hero", status: true },
+      orderBy: { createdAt: "asc" }
+    });
+    const validDbHeroes = dbHeroes.filter(
+      (b) => b.imageUrl && b.imageUrl.trim() !== "" && b.imageUrl !== "/images/home_hero_new.webp"
+    );
+    if (validDbHeroes.length > 0) {
+      heroBanners = [staticHeroBanners[0], ...validDbHeroes];
+    }
+
     const dbAnnouncements = await prisma.banner.findMany({ 
       where: { bannerType: "announcement", status: true }, 
       orderBy: { createdAt: "desc" } 
     });
-    if (dbAnnouncements.length > 0) announcementBanners = dbAnnouncements as any;
+    if (dbAnnouncements.length > 0) announcementBanners = dbAnnouncements;
 
     const dbPromos = await prisma.banner.findMany({ 
       where: { bannerType: "promo", status: true }, 
       orderBy: { createdAt: "desc" } 
     });
-    if (dbPromos.length > 0) promoBanners = dbPromos as any;
+    if (dbPromos.length > 0) promoBanners = dbPromos;
   } catch (error) {
     console.error("Database connection failed, using static fallbacks:", error);
   }
@@ -82,7 +94,7 @@ export default async function Home() {
   return (
     <div className="flex flex-col bg-surface overflow-hidden" suppressHydrationWarning>
       {/* JSON-LD Structured Data */}
-      <Script
+      <script
         id="structured-data-local-business"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -130,15 +142,14 @@ export default async function Home() {
             ]
           })
         }}
-        strategy="beforeInteractive"
       />
       {/* Announcement Banner */}
       {announcementBanners.length > 0 && (
         <AnnouncementBanner banner={announcementBanners[0]} />
       )}
 
-      {/* 1. Hero — Emotional hook, trust badges, 3 CTAs */}
-      <Hero />
+      {/* 1. Hero — Per-slide Hero Carousel (Admin CMS + static fallbacks) */}
+      <Hero banners={heroBanners} />
 
       {/* New Streaming Banner - Lifestyle Proof */}
       <StreamingBanner />

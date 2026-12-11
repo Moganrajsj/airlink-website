@@ -11,13 +11,13 @@ export const metadata: Metadata = {
 export default function SpeedTestPage() {
     return (
         <main className="min-h-screen pt-20">
-            <section className="relative pt-20 pb-10 overflow-hidden bg-white">
+            <section className="relative pt-14 sm:pt-20 pb-8 sm:pb-10 overflow-hidden bg-white">
                 <LightHeroBg />
-                <div className="container mx-auto px-6 relative z-10 text-center">
-                    <h1 className="text-4xl md:text-6xl font-black text-[#0A192F] mb-4 tracking-tighter uppercase">
+                <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center">
+                    <h1 className="text-3xl sm:text-4xl md:text-6xl font-black text-[#0A192F] mb-3 sm:mb-4 tracking-tighter uppercase">
                         Network <span className="text-[#FBBF24]">Diagnostics</span>
                     </h1>
-                    <p className="text-[#0A192F]/50 text-xl max-w-2xl mx-auto font-medium">
+                    <p className="text-[#0A192F]/55 text-base sm:text-xl max-w-2xl mx-auto font-medium">
                         Run a comprehensive test of your connection quality including speed, latency, and stability.
                     </p>
                 </div>
@@ -25,9 +25,9 @@ export default function SpeedTestPage() {
 
             <SpeedTest />
 
-            <section className="py-20 bg-gray-50 border-t border-gray-100">
-                <div className="container mx-auto px-6">
-                    <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+            <section className="py-14 md:py-20 bg-gray-50 border-t border-gray-100">
+                <div className="container mx-auto px-4 sm:px-6">
+                    <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
                         <div>
                             <h3 className="text-2xl font-black text-[#0A192F] mb-4">What do these results mean?</h3>
                             <div className="space-y-4 text-[#0A192F]/60 leading-relaxed">

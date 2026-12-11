@@ -129,16 +129,16 @@ export default function LeadCapturePopup() {
                     />
 
                     {/* 3D Container for Flip Animation */}
-                    <div className="fixed inset-0 z-[2001] flex items-center justify-center p-4 sm:p-6 pointer-events-none" style={{ perspective: '1200px' }}>
+                    <div className="fixed inset-0 z-[2001] flex items-center justify-center p-3 sm:p-6 pointer-events-none" style={{ perspective: '1200px' }}>
                         <motion.div
                             initial={{ rotateX: -90, opacity: 0, y: 50 }}
                             animate={{ rotateX: 0, opacity: 1, y: 0 }}
                             exit={{ rotateX: 90, opacity: 0, y: -50 }}
                             transition={{ type: "spring", stiffness: 120, damping: 15, mass: 1 }}
                             style={{ transformStyle: 'preserve-3d' }}
-                            className="w-full max-w-[420px] pointer-events-auto"
+                            className="w-full max-w-[420px] max-h-[92dvh] pointer-events-auto flex flex-col"
                         >
-                            <div className="bg-[#FBBF24] relative overflow-hidden rounded-3xl border border-white/30 shadow-[0_30px_60px_rgba(0,0,0,0.4),0_0_40px_rgba(251,191,36,0.3)]">
+                            <div className="bg-[#FBBF24] relative overflow-y-auto max-h-[92dvh] rounded-3xl border border-white/30 shadow-[0_30px_60px_rgba(0,0,0,0.4),0_0_40px_rgba(251,191,36,0.3)]">
 
                                 {/* Background Aesthetic Patterns */}
                                 <div className="absolute inset-0 z-0 pointer-events-none opacity-40 mix-blend-overlay">
@@ -150,23 +150,23 @@ export default function LeadCapturePopup() {
                                     type="button"
                                     onClick={closePopup}
                                     suppressHydrationWarning
-                                    className="absolute top-4 right-4 p-2 rounded-full bg-black/10 hover:bg-black/20 transition-colors text-[#0A192F]/80 hover:text-[#0A192F] z-50 cursor-pointer"
+                                    className="absolute top-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-black/10 hover:bg-black/20 transition-colors text-[#0A192F]/80 hover:text-[#0A192F] z-50 cursor-pointer"
                                     aria-label="Close"
                                 >
                                     <X size={20} strokeWidth={3} />
                                 </button>
 
                                 {/* Header Area */}
-                                <div className="px-6 md:px-8 pt-8 md:pt-10 pb-6 text-center relative z-10">
-                                    <div className="w-10 h-10 md:w-12 md:h-12 bg-[#FEF08A] rounded-full flex items-center justify-center mx-auto mb-4 md:mb-5 border border-white/60 shadow-sm relative overflow-hidden">
+                                <div className="px-5 md:px-8 pt-6 md:pt-10 pb-4 md:pb-6 text-center relative z-10">
+                                    <div className="w-10 h-10 md:w-12 md:h-12 bg-[#FEF08A] rounded-full flex items-center justify-center mx-auto mb-3 md:mb-5 border border-white/60 shadow-sm relative overflow-hidden">
                                         <div className="absolute inset-0 bg-white/40 pointer-events-none" />
                                         <RadioTower className="text-[#0A192F] relative z-10 w-5 h-5 md:w-6 md:h-6" />
                                     </div>
-                                    <h2 className="text-xl sm:text-3xl font-black text-[#0A192F] mb-3 tracking-tight">Check Fiber / Wireless <br className="hidden sm:inline" /> Availability</h2>
+                                    <h2 className="text-xl sm:text-3xl font-black text-[#0A192F] mb-2 sm:mb-3 tracking-tight">Check Fiber / Wireless <br className="hidden sm:inline" /> Availability</h2>
                                     <p className="text-xs sm:text-sm text-[#0A192F]/80 leading-relaxed max-w-[280px] mx-auto font-medium">
                                         Enter your details to check if high-speed internet is available in your area.
                                     </p>
-                                    <div className="mt-3 md:mt-4 flex justify-center">
+                                    <div className="mt-2.5 md:mt-4 flex justify-center">
                                         <div className="bg-green-100/90 border border-green-500/30 text-green-800 px-3 py-1 rounded-full text-[10px] md:text-xs font-bold inline-flex items-center gap-2 shadow-sm">
                                             <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-green-500 animate-pulse border border-green-200"></span>
                                             <BlurText text="Free Installation Available ." animateBy="word" delay={200} className="m-0 leading-none" />
@@ -191,7 +191,7 @@ export default function LeadCapturePopup() {
                                             <p className="text-[#0A192F]/80 text-sm font-medium">We'll check availability and contact you shortly.</p>
                                         </motion.div>
                                     ) : (
-                                        <form onSubmit={handleSubmit} className="space-y-4">
+                                        <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
                                             <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', top: 'auto', width: 1, height: 1, overflow: 'hidden' }}>
                                                 <label htmlFor="popup-company-website">Company website</label>
                                                 <input

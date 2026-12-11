@@ -6,6 +6,7 @@ import {
     Power, PowerOff, Upload, X, CheckCircle, AlertCircle, Eye
 } from "lucide-react";
 import { getBanners, createBanner, updateBanner, deleteBanner, toggleBannerStatus, type BannerInput } from "@/app/actions/banners";
+import { HERO_IMAGE_PRESETS, type HeroImagePreset } from "@/data/banners";
 import type { Banner } from "@prisma/client";
 
 type ToastType = "success" | "error";
@@ -37,6 +38,26 @@ export default function AdminBanners() {
     const showToast = (message: string, type: ToastType) => {
         setToast({ message, type });
         setTimeout(() => setToast(null), 4000);
+    };
+
+    const handleSelectHeroPreset = (preset: HeroImagePreset) => {
+        setFormData((prev) => {
+            const shouldPrefillCopy = !prev.title.trim();
+            return {
+                ...prev,
+                imageUrl: preset.imageUrl,
+                ...(shouldPrefillCopy
+                    ? {
+                          title: preset.defaultTitle,
+                          subtitle: preset.defaultSubtitle,
+                          offerHighlight: preset.defaultHighlight,
+                          ctaText: preset.defaultCtaText,
+                          ctaLink: preset.defaultCtaLink,
+                      }
+                    : {}),
+            };
+        });
+        setImagePreview(preset.imageUrl);
     };
 
     useEffect(() => {
@@ -124,7 +145,7 @@ export default function AdminBanners() {
             imageUrl: banner.imageUrl || "",
             ctaText: banner.ctaText || "",
             ctaLink: banner.ctaLink || "",
-            bannerType: banner.bannerType as any,
+            bannerType: banner.bannerType as BannerInput["bannerType"],
             status: banner.status,
         });
         setImagePreview(banner.imageUrl || null);
@@ -297,6 +318,50 @@ export default function AdminBanners() {
                             <label className="block text-xs font-black text-[#0A192F]/60 uppercase tracking-wider mb-2">
                                 Banner Image
                             </label>
+
+                            {formData.bannerType === "hero" && (
+                                <div className="mb-4 p-4 rounded-2xl bg-[#F7F8FA] border border-gray-200">
+                                    <div className="flex items-center justify-between mb-2.5">
+                                        <span className="text-[11px] font-black text-[#0A192F]/70 uppercase tracking-wider">
+                                            Generated Hero Slide Presets
+                                        </span>
+                                        <span className="text-[10px] font-semibold text-[#0A192F]/45">
+                                            Click a preset to select image (also prefills empty copy)
+                                        </span>
+                                    </div>
+                                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                                        {HERO_IMAGE_PRESETS.map((preset) => {
+                                            const isSelected = formData.imageUrl === preset.imageUrl;
+                                            return (
+                                                <button
+                                                    key={preset.id}
+                                                    type="button"
+                                                    onClick={() => handleSelectHeroPreset(preset)}
+                                                    className={`group relative rounded-xl overflow-hidden border-2 text-left transition-all ${
+                                                        isSelected
+                                                            ? "border-[#FBBF24] ring-2 ring-[#FBBF24]/30 shadow-md"
+                                                            : "border-transparent hover:border-[#FBBF24]/60"
+                                                    }`}
+                                                >
+                                                    <div className="h-20 w-full bg-[#0A192F] overflow-hidden">
+                                                        <img
+                                                            src={preset.imageUrl}
+                                                            alt={preset.label}
+                                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                        />
+                                                    </div>
+                                                    <div className="px-2.5 py-1.5 bg-white">
+                                                        <p className="text-[11px] font-black text-[#0A192F] truncate">
+                                                            {preset.label}
+                                                        </p>
+                                                    </div>
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            )}
+
                             <div className="flex flex-col md:flex-row gap-4">
                                 {/* Upload button */}
                                 <div className="flex-1">
