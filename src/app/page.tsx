@@ -69,10 +69,32 @@ export default async function Home() {
       orderBy: { createdAt: "asc" }
     });
     const validDbHeroes = dbHeroes.filter(
-      (b) => b.imageUrl && b.imageUrl.trim() !== "" && b.imageUrl !== "/images/home_hero_new.webp"
+      (b) => b.imageUrl && b.imageUrl.trim() !== ""
     );
     if (validDbHeroes.length > 0) {
-      heroBanners = [staticHeroBanners[0], ...validDbHeroes];
+      const primaryIdx = validDbHeroes.findIndex(
+        (b) => b.imageUrl === "/images/home_hero_new.webp"
+      );
+      if (primaryIdx >= 0) {
+        const primary = validDbHeroes[primaryIdx];
+        const rest = validDbHeroes.filter((_, i) => i !== primaryIdx);
+        heroBanners = [primary, ...rest];
+      } else {
+        const hasNewHeroSet = validDbHeroes.some((b) =>
+          (b.imageUrl || "").startsWith("/images/hero/")
+        );
+        if (hasNewHeroSet) {
+          heroBanners = [staticHeroBanners[0], ...validDbHeroes];
+        } else {
+          const seen = new Set<string>(
+            [staticHeroBanners[0], ...validDbHeroes].map((b) => b.imageUrl || "")
+          );
+          const filler = staticHeroBanners
+            .slice(1)
+            .filter((b) => !seen.has(b.imageUrl || ""));
+          heroBanners = [staticHeroBanners[0], ...filler, ...validDbHeroes].slice(0, 5);
+        }
+      }
     }
 
     const dbAnnouncements = await prisma.banner.findMany({ 
@@ -83,7 +105,7 @@ export default async function Home() {
 
     const dbPromos = await prisma.banner.findMany({ 
       where: { bannerType: "promo", status: true }, 
-      orderBy: { createdAt: "desc" } 
+      orderBy: { createdAt: "asc" } 
     });
     if (dbPromos.length > 0) promoBanners = dbPromos;
   } catch (error) {
