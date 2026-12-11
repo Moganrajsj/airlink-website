@@ -231,3 +231,184 @@ export async function sendPasswordResetEmail(email: string, resetToken: string) 
     html,
   });
 }
+
+export interface TicketNotificationData {
+  ticketNumber: string;
+  customerName: string;
+  mobile: string;
+  email?: string | null;
+  customerId?: string | null;
+  city: string;
+  address?: string | null;
+  categoryLabel: string;
+  priority: string;
+  subject: string;
+  description: string;
+  source?: string | null;
+  aiSummary?: string | null;
+  aiSuggestedAction?: string | null;
+  publicNote?: string | null;
+  status?: string | null;
+}
+
+/** SUPPORT_NOTIFY_EMAILS → LEAD_NOTIFY_EMAILS → MAIL_TO → info@srirambroadband.com */
+function getSupportRecipients(): string[] {
+  const configured = `${process.env.SUPPORT_NOTIFY_EMAILS || ''},${process.env.LEAD_NOTIFY_EMAILS || ''},${process.env.MAIL_TO || ''}`;
+  const list = configured
+    .split(/[,;]/)
+    .map((address) => address.trim())
+    .filter((address) => address.includes('@'));
+  return list.length > 0 ? Array.from(new Set(list)) : ['info@srirambroadband.com'];
+}
+
+const PRIORITY_STYLES: Record<string, { label: string; color: string }> = {
+  urgent: { label: 'URGENT', color: '#dc2626' },
+  high: { label: 'HIGH', color: '#d97706' },
+  medium: { label: 'MEDIUM', color: '#2563eb' },
+  low: { label: 'LOW', color: '#64748b' },
+};
+
+export function buildTicketNotification(ticket: TicketNotificationData): {
+  subject: string;
+  html: string;
+  to: string[];
+} {
+  const submittedAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+  const prioKey = (ticket.priority || 'medium').toLowerCase();
+  const prioStyle = PRIORITY_STYLES[prioKey] || PRIORITY_STYLES.medium;
+  const isUrgent = prioKey === 'urgent';
+  const safeName = singleLine(ticket.customerName) || 'Airlink Customer';
+  const safeTicketNo = singleLine(ticket.ticketNumber);
+  const digits = String(ticket.mobile || '').replace(/\D/g, '');
+  const last10 = digits.slice(-10);
+  const appUrl = (process.env.APP_URL || 'https://www.srirambroadband.com').replace(/\/+$/, '');
+  const adminLink = `${appUrl}/admin/tickets?search=${encodeURIComponent(safeTicketNo)}`;
+
+  const subject = isUrgent
+    ? `🚨 URGENT Ticket ${safeTicketNo}: ${singleLine(ticket.categoryLabel)} — ${safeName} (${singleLine(ticket.city)})`
+    : `🎫 Support Ticket ${safeTicketNo} [${prioStyle.label}]: ${singleLine(ticket.categoryLabel)} — ${safeName}`;
+
+  const headerBackground = isUrgent ? '#7f1d1d' : '#0A192F';
+  const headerTitle = isUrgent
+    ? `🚨 Urgent Support Ticket — ${escapeHtml(safeTicketNo)}`
+    : `🎫 New Support Ticket — ${escapeHtml(safeTicketNo)}`;
+
+  const aiTriageBlock = (ticket.aiSummary || ticket.aiSuggestedAction) ? `
+          <div style="margin-top: 20px; background: #0A192F; border-radius: 8px; padding: 18px; color: #e2e8f0;">
+            <div style="margin-bottom: 10px;">
+              <span style="display: inline-block; background: ${prioStyle.color}; color: #ffffff; font-size: 10px; font-weight: bold; letter-spacing: 1px; padding: 4px 10px; border-radius: 999px;">${prioStyle.label}</span>
+              <span style="color: #FBBF24; font-size: 11px; margin-left: 8px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold;">AI Support Triage</span>
+            </div>
+            ${ticket.aiSummary ? `<p style="margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: #ffffff;">${escapeHtml(ticket.aiSummary)}</p>` : ''}
+            ${ticket.aiSuggestedAction ? `<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #FBBF24;"><strong>Suggested Action:</strong> ${escapeHtml(ticket.aiSuggestedAction)}</p>` : ''}
+          </div>` : '';
+
+  const html = `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #f8fafc; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
+          <div style="background: ${headerBackground}; padding: 20px 24px; border-radius: 8px 8px 0 0; margin-bottom: 20px;">
+            <h2 style="color: #FBBF24; margin: 0; font-size: 18px;">${headerTitle}</h2>
+            <p style="color: #cbd5e1; margin: 4px 0 0; font-size: 12px;">Airlink Broadband 24/7 NOC & Support Desk</p>
+          </div>
+          <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0;">
+            <tr style="background: #f1f5f9;">
+              <td style="padding: 11px 16px; font-weight: bold; color: #0A192F; font-size: 13px; width: 130px;">Ticket #</td>
+              <td style="padding: 11px 16px; color: #0A192F; font-size: 14px; font-weight: 800;">${escapeHtml(safeTicketNo)} &nbsp;<span style="background: ${prioStyle.color}; color: #fff; font-size: 10px; padding: 2px 8px; border-radius: 999px;">${prioStyle.label}</span></td>
+            </tr>
+            <tr>
+              <td style="padding: 11px 16px; font-weight: bold; color: #0A192F; font-size: 13px;">Customer</td>
+              <td style="padding: 11px 16px; color: #1e293b; font-size: 14px; font-weight: 600;">${escapeHtml(safeName)}${ticket.customerId ? ` (ID: ${escapeHtml(ticket.customerId)})` : ''}</td>
+            </tr>
+            <tr style="background: #f1f5f9;">
+              <td style="padding: 11px 16px; font-weight: bold; color: #0A192F; font-size: 13px;">Mobile</td>
+              <td style="padding: 11px 16px; color: #1e293b; font-size: 14px; font-weight: 600;">${escapeHtml(last10 || ticket.mobile)}</td>
+            </tr>
+            <tr>
+              <td style="padding: 11px 16px; font-weight: bold; color: #0A192F; font-size: 13px;">Location</td>
+              <td style="padding: 11px 16px; color: #1e293b; font-size: 14px;">${escapeHtml(ticket.city)}${ticket.address ? ` — ${escapeHtml(ticket.address)}` : ''}</td>
+            </tr>
+            <tr style="background: #f1f5f9;">
+              <td style="padding: 11px 16px; font-weight: bold; color: #0A192F; font-size: 13px;">Category</td>
+              <td style="padding: 11px 16px; color: #1e293b; font-size: 14px; font-weight: 600;">${escapeHtml(ticket.categoryLabel)}</td>
+            </tr>
+            <tr>
+              <td style="padding: 11px 16px; font-weight: bold; color: #0A192F; font-size: 13px; vertical-align: top;">Complaint</td>
+              <td style="padding: 11px 16px; color: #1e293b; font-size: 13px; line-height: 1.5; white-space: pre-wrap;"><strong>${escapeHtml(ticket.subject)}</strong>\n${escapeHtml(ticket.description)}</td>
+            </tr>
+            <tr style="background: #f1f5f9;">
+              <td style="padding: 11px 16px; font-weight: bold; color: #0A192F; font-size: 13px;">Submitted At</td>
+              <td style="padding: 11px 16px; color: #1e293b; font-size: 13px;">${escapeHtml(submittedAt)} IST (${escapeHtml((ticket.source || 'ai_assistant').replace(/_/g, ' '))})</td>
+            </tr>
+          </table>
+          ${aiTriageBlock}
+          <div style="margin-top: 22px; text-align: center;">
+            ${last10 ? `<a href="tel:+91${escapeHtml(last10)}" style="display: inline-block; margin: 0 4px 8px; padding: 11px 20px; background: #0A192F; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold;">📞 Call ${escapeHtml(last10)}</a>` : ''}
+            ${last10 ? `<a href="https://wa.me/91${escapeHtml(last10)}?text=${encodeURIComponent(`Hi ${safeName}, reaching out from Airlink Support regarding Ticket ${safeTicketNo}.`)}" style="display: inline-block; margin: 0 4px 8px; padding: 11px 20px; background: #16a34a; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold;">💬 WhatsApp</a>` : ''}
+            <a href="${escapeHtml(adminLink)}" style="display: inline-block; margin: 0 4px 8px; padding: 11px 20px; background: #FBBF24; color: #0A192F; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold;">Open Ticket in Admin</a>
+          </div>
+          <p style="margin-top: 20px; color: #94a3b8; font-size: 12px; text-align: center;">Automated support alert from Airlink Broadband AI Assistant.</p>
+        </div>
+    `;
+
+  return { subject, html, to: getSupportRecipients() };
+}
+
+export async function sendTicketNotification(ticket: TicketNotificationData) {
+  const { subject, html, to } = buildTicketNotification(ticket);
+  await transporter.sendMail({
+    from: `"Airlink Support" <${process.env.MAIL_FROM || 'info@srirambroadband.com'}>`,
+    to,
+    subject,
+    html,
+  });
+}
+
+export async function sendCustomerTicketEmail(
+  ticket: TicketNotificationData,
+  kind: 'created' | 'resolved'
+) {
+  const recipient = ticket.email?.trim();
+  if (!recipient || !recipient.includes('@')) return;
+
+  const safeTicketNo = singleLine(ticket.ticketNumber);
+  const safeName = singleLine(ticket.customerName) || 'Customer';
+  const subject =
+    kind === 'resolved'
+      ? `✅ Ticket ${safeTicketNo} Resolved — Airlink Broadband`
+      : `🎫 Ticket ${safeTicketNo} Received — Airlink Broadband Support`;
+
+  const headline =
+    kind === 'resolved'
+      ? `Your support ticket ${escapeHtml(safeTicketNo)} has been resolved`
+      : `We've received your support ticket ${escapeHtml(safeTicketNo)}`;
+
+  const bodyCopy =
+    kind === 'resolved'
+      ? `Our engineering team has marked your <strong>${escapeHtml(ticket.categoryLabel)}</strong> ticket as <strong>Resolved</strong>.${ticket.publicNote ? `<br/><br/><strong>Resolution Note:</strong> ${escapeHtml(ticket.publicNote)}` : ''}`
+      : `Thank you for contacting Airlink Broadband. Your <strong>${escapeHtml(ticket.categoryLabel)}</strong> complaint has been logged with <strong>${escapeHtml((ticket.priority || 'medium').toUpperCase())}</strong> priority. You can track its live status anytime inside the Airlink AI chat using your Ticket Number and registered mobile number.`;
+
+  const html = `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #f8fafc; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
+          <div style="background: #0A192F; padding: 20px 24px; border-radius: 8px 8px 0 0; margin-bottom: 20px;">
+            <h2 style="color: #FBBF24; margin: 0; font-size: 18px;">${headline}</h2>
+            <p style="color: #cbd5e1; margin: 4px 0 0; font-size: 12px;">Airlink Broadband — 24/7 Customer Care</p>
+          </div>
+          <div style="background: #ffffff; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; color: #1e293b; font-size: 14px; line-height: 1.6;">
+            <p style="margin: 0 0 12px;">Vanakkam ${escapeHtml(safeName)},</p>
+            <p style="margin: 0 0 16px;">${bodyCopy}</p>
+            <div style="background: #f1f5f9; border-left: 4px solid #FBBF24; padding: 12px 14px; border-radius: 6px; font-size: 13px;">
+              <strong>Ticket Number:</strong> ${escapeHtml(safeTicketNo)}<br/>
+              <strong>Category:</strong> ${escapeHtml(ticket.categoryLabel)}<br/>
+              <strong>Location:</strong> ${escapeHtml(ticket.city)}
+            </div>
+            <p style="margin: 16px 0 0; font-size: 13px; color: #475569;">Need urgent assistance? Call <strong>+91 93445 84000</strong> or WhatsApp <strong>+91 93452 17979</strong> and mention <strong>${escapeHtml(safeTicketNo)}</strong>.</p>
+          </div>
+        </div>
+    `;
+
+  await transporter.sendMail({
+    from: `"Airlink Support" <${process.env.MAIL_FROM || 'info@srirambroadband.com'}>`,
+    to: recipient,
+    subject,
+    html,
+  });
+}

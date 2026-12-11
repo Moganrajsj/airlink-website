@@ -7,9 +7,10 @@ import { motion } from 'framer-motion';
 import {
     Users, BarChart3, Sparkles,
     ArrowUpRight, ArrowDownRight, Calendar,
-    MapPin, Flame, Phone, Loader2, Brain
+    MapPin, Flame, Phone, Loader2, Brain, LifeBuoy, AlertTriangle
 } from 'lucide-react';
 import { scoreUnscoredLeads } from '@/app/actions/lead-ai';
+import { getCategoryMeta, getPriorityLabel } from '@/lib/tickets';
 
 interface AiStats {
     requestsToday: number;
@@ -41,11 +42,26 @@ interface DashboardAsset {
     animationType: string;
 }
 
+export interface DashboardTicket {
+    id: string;
+    ticketNumber: string;
+    customerName: string;
+    mobile: string;
+    city: string;
+    category: string;
+    priority: string;
+    status: string;
+    subject: string;
+    aiSummary?: string | null;
+}
+
 interface DashboardStats {
     totalLeads: string;
     totalPlans: string;
     totalCoverage: string;
     activeBanners: string;
+    openTickets?: string;
+    urgentTickets?: number;
 }
 
 interface StatCardProps {
@@ -107,22 +123,32 @@ export default function DashboardView({
     activeAssets = [],
     aiStats = null,
     hotLeads = [],
+    openTickets = [],
 }: {
     leads: DashboardLead[],
     stats: DashboardStats,
     activeAssets?: DashboardAsset[],
     aiStats?: AiStats | null,
     hotLeads?: DashboardLead[],
+    openTickets?: DashboardTicket[],
 }) {
     const router = useRouter();
     const [busy, setBusy] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
 
+    const urgentCount = serverStats.urgentTickets ?? 0;
     const stats = [
         { icon: <BarChart3 size={24} />, label: "Total Leads", value: serverStats.totalLeads, trend: "Capture", isUp: true, color: "text-[#FBBF24]" },
+        {
+            icon: <LifeBuoy size={24} />,
+            label: "Open Tickets",
+            value: serverStats.openTickets ?? "0",
+            trend: urgentCount > 0 ? `${urgentCount} Urgent` : "Support",
+            isUp: urgentCount === 0,
+            color: urgentCount > 0 ? "text-red-500" : "text-amber-500",
+        },
         { icon: <Users size={24} />, label: "Broadband Plans", value: serverStats.totalPlans, trend: "Active", isUp: true, color: "text-blue-500" },
         { icon: <MapPin size={24} />, label: "Coverage Areas", value: serverStats.totalCoverage, trend: "Zones", isUp: true, color: "text-green-500" },
-        { icon: <Sparkles size={24} />, label: "Active Banners", value: serverStats.activeBanners, trend: "Live", isUp: true, color: "text-purple-500" },
     ];
 
     const handleScoreBacklog = async () => {
@@ -265,6 +291,70 @@ export default function DashboardView({
                 </div>
 
                 <div className="space-y-10">
+                    {/* Active Support Tickets Queue */}
+                    <div className="bg-[#0A192F] rounded-[2.5rem] p-8 text-white shadow-xl relative overflow-hidden">
+                        <div className="absolute top-0 right-0 w-48 h-48 bg-[#FBBF24]/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
+                        <div className="flex items-center justify-between mb-6 relative z-10">
+                            <h3 className="text-xl font-black text-white tracking-tighter flex items-center gap-2.5">
+                                <LifeBuoy size={20} className="text-[#FBBF24]" />
+                                Support Queue
+                            </h3>
+                            <Link href="/admin/tickets" className="text-[9px] font-black uppercase tracking-widest text-white/50 hover:text-[#FBBF24] transition-colors">
+                                Manage all
+                            </Link>
+                        </div>
+                        <div className="space-y-3 relative z-10">
+                            {openTickets.length === 0 ? (
+                                <p className="text-white/40 text-xs font-bold text-center py-4 italic uppercase tracking-widest">
+                                    No open support tickets
+                                </p>
+                            ) : openTickets.map((ticket) => {
+                                const isUrgent = ticket.priority === 'urgent';
+                                const last10 = ticket.mobile.replace(/\D/g, '').slice(-10);
+                                return (
+                                    <div key={ticket.id} className="p-4 bg-white/5 border border-white/10 rounded-2xl">
+                                        <div className="flex items-start justify-between gap-2">
+                                            <div className="min-w-0">
+                                                <p className="text-[11px] font-mono font-black text-[#FBBF24]">
+                                                    {ticket.ticketNumber}
+                                                </p>
+                                                <p className="text-sm font-black text-white truncate">
+                                                    {ticket.customerName}
+                                                </p>
+                                                <p className="text-[10px] font-bold text-white/50 uppercase tracking-widest truncate">
+                                                    {ticket.city} · {getCategoryMeta(ticket.category).shortLabel}
+                                                </p>
+                                            </div>
+                                            <span className={`shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-black uppercase ${isUrgent ? 'bg-red-500/20 text-red-300' : 'bg-[#FBBF24]/20 text-[#FBBF24]'}`}>
+                                                {isUrgent && <AlertTriangle size={10} />}
+                                                {getPriorityLabel(ticket.priority)}
+                                            </span>
+                                        </div>
+                                        {(ticket.aiSummary || ticket.subject) && (
+                                            <p className="mt-2 text-[11px] text-white/60 leading-snug line-clamp-2">
+                                                {ticket.aiSummary || ticket.subject}
+                                            </p>
+                                        )}
+                                        <div className="mt-3 flex items-center justify-between gap-2">
+                                            <a
+                                                href={`tel:+91${last10}`}
+                                                className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#FBBF24] hover:text-white transition-colors"
+                                            >
+                                                <Phone size={11} /> Call
+                                            </a>
+                                            <Link
+                                                href={`/admin/tickets?search=${encodeURIComponent(ticket.ticketNumber)}`}
+                                                className="text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-[#FBBF24] transition-colors"
+                                            >
+                                                Open ticket →
+                                            </Link>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+
                     {/* Hot leads */}
                     <div className="bg-[#0A192F] rounded-[2.5rem] p-8 text-white shadow-xl relative overflow-hidden">
                         <div className="absolute top-0 right-0 w-48 h-48 bg-[#FBBF24]/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />

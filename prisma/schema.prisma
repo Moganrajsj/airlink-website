@@ -246,3 +246,72 @@ model Admin {
   role      String   @default("admin")
   createdAt DateTime @default(now())
 }
+
+/// Customer support complaints & tickets raised via Airlink AI Assistant or Admin Console.
+model SupportTicket {
+  id              String    @id @default(cuid())
+  ticketNumber    String    @unique
+  customerName    String
+  mobile          String
+  phoneNormalized String
+  email           String?
+  customerId      String?
+  city            String
+  address         String?
+  category        String
+  subject         String
+  description     String    @db.Text
+  chatTranscript  String?   @db.Text
+  status          String    @default("open")
+  priority        String    @default("medium")
+  source          String    @default("ai_assistant")
+
+  // AI triage intelligence (nullable / additive)
+  aiSummary         String?   @db.Text
+  aiSuggestedAction String?   @db.Text
+  aiCategory        String?
+  aiPriority        String?
+  aiConfidence      String?
+  aiStatus          String    @default("pending")
+  aiTriagedAt       DateTime?
+
+  // Assignment & resolution
+  assignedTo    String?
+  publicNote    String?   @db.Text
+  internalNotes String?   @db.Text
+  resolvedAt    DateTime?
+  closedAt      DateTime?
+
+  // Anti-abuse & deduplication
+  ipHash        String?
+  userAgentHash String?
+  botRisk       Int     @default(0)
+  duplicateOfId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  events TicketEvent[]
+
+  @@index([status, priority])
+  @@index([phoneNormalized])
+  @@index([category])
+  @@index([createdAt])
+  @@index([duplicateOfId])
+}
+
+/// Immutable audit trail for a support ticket: creation, triage, status/priority
+/// updates, assignments, and staff notes.
+model TicketEvent {
+  id        String   @id @default(cuid())
+  ticketId  String
+  type      String
+  actor     String?
+  payload   String?  @db.Text
+  createdAt DateTime @default(now())
+
+  ticket SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId, createdAt])
+  @@index([type, createdAt])
+}

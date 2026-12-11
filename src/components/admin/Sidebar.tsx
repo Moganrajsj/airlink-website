@@ -7,7 +7,7 @@ import {
     LayoutDashboard, Wifi, MapPin,
     MessageSquare, Newspaper, Settings, Image as ImageIcon, Sparkles,
     LogOut, ChevronRight, BarChart3, Share2,
-    BrainCircuit, BookOpen
+    BrainCircuit, BookOpen, LifeBuoy
 } from 'lucide-react';
 
 const Sidebar = () => {
@@ -16,6 +16,7 @@ const Sidebar = () => {
     const menuItems = [
         { icon: <LayoutDashboard size={20} />, label: "Dashboard", href: "/admin" },
         { icon: <BarChart3 size={20} />, label: "Leads", href: "/admin/leads" },
+        { icon: <LifeBuoy size={20} />, label: "Support Tickets", href: "/admin/tickets" },
         { icon: <BrainCircuit size={20} />, label: "Intelligence", href: "/admin/intelligence" },
         { icon: <Sparkles size={20} />, label: "Backgrounds", href: "/admin/backgrounds" },
         { icon: <Wifi size={20} />, label: "Broadband Plans", href: "/admin/plans" },
