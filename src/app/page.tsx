@@ -13,6 +13,7 @@ const TrustStats = dynamic(() => import("@/components/sections/TrustStats"));
 const Features = dynamic(() => import("@/components/sections/Features"));
 const SpeedTest = dynamic(() => import("@/components/sections/SpeedTest"));
 const Packages = dynamic(() => import("@/components/sections/Packages"));
+const OTTShowcaseHome = dynamic(() => import("@/components/sections/OTTShowcaseHome"));
 const BusinessSolutions = dynamic(() => import("@/components/sections/BusinessSolutions"));
 const UrgencyBlock = dynamic(() => import("@/components/sections/UrgencyBlock"));
 const ServiceAreas = dynamic(() => import("@/components/sections/ServiceAreas"));
@@ -200,6 +201,8 @@ export default async function Home() {
       <SpeedTest />
       {/* 6. Packages — Plans with pricing */}
       <Packages plans={plans} />
+      {/* 6.5 OTT Showcase — streaming apps bundled with plans */}
+      <OTTShowcaseHome plans={plans} />
       {/* 7. Business Solutions — SME Tamil Nadu targeting */}
       <BusinessSolutions />
 
