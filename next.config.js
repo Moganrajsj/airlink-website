@@ -64,6 +64,12 @@ const nextConfig = {
           { key: 'Cache-Control', value: 'no-store' },
         ],
       },
+      {
+        source: '/speedtest/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'no-store, no-transform' },
+        ],
+      },
     ];
   },
 };

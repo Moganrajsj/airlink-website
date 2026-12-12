@@ -15,10 +15,13 @@ export default function SpeedTestPage() {
                 <LightHeroBg />
                 <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center">
                     <h1 className="text-3xl sm:text-4xl md:text-6xl font-black text-[#0A192F] mb-3 sm:mb-4 tracking-tighter uppercase">
-                        Network <span className="text-[#FBBF24]">Diagnostics</span>
+                        Network{" "}
+                        <span className="underline decoration-[#EAB308] decoration-4 sm:decoration-[6px] underline-offset-8">
+                            Diagnostics
+                        </span>
                     </h1>
-                    <p className="text-[#0A192F]/55 text-base sm:text-xl max-w-2xl mx-auto font-medium">
-                        Run a comprehensive test of your connection quality including speed, latency, and stability.
+                    <p className="text-[#0A192F]/70 text-base sm:text-xl max-w-2xl mx-auto font-medium">
+                        Measure real download speed, upload speed, latency, and jitter to the nearest edge test server.
                     </p>
                 </div>
             </section>
@@ -30,32 +33,32 @@ export default function SpeedTestPage() {
                     <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
                         <div>
                             <h3 className="text-2xl font-black text-[#0A192F] mb-4">What do these results mean?</h3>
-                            <div className="space-y-4 text-[#0A192F]/60 leading-relaxed">
+                            <div className="space-y-4 text-[#0A192F]/70 leading-relaxed text-sm sm:text-base">
                                 <p>
-                                    <strong>Download Speed:</strong> How fast data reaches your device. Crucial for streaming 4K video, downloading large files, and browsing.
+                                    <strong className="text-[#0A192F]">Download Speed:</strong> How fast data reaches your device (measured across 4 parallel streams in standard decimal Mbps). Important for 4K streaming, browsing, and large downloads.
                                 </p>
                                 <p>
-                                    <strong>Upload Speed:</strong> How fast you can send data. Essential for video calls (Zoom/Teams), gaming, and sending large attachments.
+                                    <strong className="text-[#0A192F]">Upload Speed:</strong> How fast you can send data (measured across 3 parallel streams using completed transfers). Essential for video calls, cloud backups, and sending large files.
                                 </p>
                                 <p>
-                                    <strong>Ping (Latency):</strong> The time it takes for a signal to travel to the server and back. Lower is better, especially for online gaming.
+                                    <strong className="text-[#0A192F]">Ping &amp; Jitter:</strong> Ping is the median round-trip time to the test server; jitter measures how much that latency varies between packets. Lower values mean smoother calls and gaming.
                                 </p>
                             </div>
                         </div>
                         <div>
                             <h3 className="text-2xl font-black text-[#0A192F] mb-4">Tips for accurate results</h3>
-                            <ul className="space-y-3 text-[#0A192F]/60">
+                            <ul className="space-y-3 text-[#0A192F]/70 text-sm sm:text-base">
                                 <li className="flex items-start gap-3">
-                                    <span className="w-1.5 h-1.5 bg-[#FBBF24] rounded-full mt-2.5 shrink-0" />
-                                    Use an Ethernet (wired) connection for the most stable measurement.
+                                    <span className="w-2 h-2 bg-[#EAB308] rounded-full mt-2 shrink-0" />
+                                    Use a wired Ethernet connection directly to your router for the most consistent measurement.
                                 </li>
                                 <li className="flex items-start gap-3">
-                                    <span className="w-1.5 h-1.5 bg-[#FBBF24] rounded-full mt-2.5 shrink-0" />
-                                    Close other browser tabs and background applications during the test.
+                                    <span className="w-2 h-2 bg-[#EAB308] rounded-full mt-2 shrink-0" />
+                                    Pause active downloads, cloud backups, and 4K streams on other devices while testing.
                                 </li>
                                 <li className="flex items-start gap-3">
-                                    <span className="w-1.5 h-1.5 bg-[#FBBF24] rounded-full mt-2.5 shrink-0" />
-                                    Place your WiFi router in a central, open location for better wireless speeds.
+                                    <span className="w-2 h-2 bg-[#EAB308] rounded-full mt-2 shrink-0" />
+                                    Note that a browser speed test measures the path between your device and the nearest edge test server shown above, not only the last-mile link.
                                 </li>
                             </ul>
                         </div>

@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/generate-speedtest-files.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/generate-speedtest-files.mjs",
     "build": "next build",
     "start": "node app.js",
     "start:next": "next start",
