@@ -3,12 +3,14 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
     AlertTriangle,
+    Building2,
     Check,
     CheckCircle2,
     Copy,
+    Headset,
     LifeBuoy,
     Loader2,
-    MessageCircle,
+    MessageSquare,
     Phone,
     Search,
     Ticket,
@@ -27,15 +29,33 @@ import {
     getPriorityLabel,
     getStatusLabel,
     inferCategoryFromText,
+    isValidTicketCategory,
+    isValidTicketPriority,
     parseAssistantActions,
     type SupportActionHint,
     type TicketCategory,
     type TicketPriority,
 } from "@/lib/tickets";
+import {
+    ESCALATION_CONTACTS,
+    SUPPORT_DESK,
+    getDepartment,
+    type DepartmentId,
+} from "@/data/supportDesk";
+import DepartmentMenu from "./DepartmentMenu";
+import BusinessQuoteForm from "./BusinessQuoteForm";
+import EscalationCard from "./EscalationCard";
 import styles from "./AiAssistant.module.css";
 
 type Role = "user" | "assistant";
-type PanelView = "chat" | "lead" | "complaint" | "track";
+type PanelView = "menu" | "chat" | "lead" | "complaint" | "track" | "business";
+
+interface OpenAssistantDetail {
+    view: "complaint" | "chat" | "track" | "business";
+    category?: TicketCategory;
+    priority?: TicketPriority;
+    description?: string;
+}
 
 interface PlanRecommendation {
     speed: string;
@@ -49,8 +69,11 @@ type ChatItem = {
     id: string;
     role: Role;
     content: string;
+    timestamp: string;
+    isIntro?: boolean;
     planCard?: PlanRecommendation;
     supportAction?: SupportActionHint;
+    showEscalation?: boolean;
 };
 
 interface ComplaintPrefill {
@@ -59,101 +82,136 @@ interface ComplaintPrefill {
     description: string;
 }
 
-const WHATSAPP_BASE = "https://wa.me/919345217979";
+const WHATSAPP_BASE = `https://wa.me/${ESCALATION_CONTACTS.whatsappNumber}`;
 const WHATSAPP_URL = `${WHATSAPP_BASE}?text=${encodeURIComponent(
-    "Hi, I want to know more about Airlink Broadband plans & support"
+    "Hello Airlink Customer Care, I would like assistance regarding Airlink Broadband services."
 )}`;
-const PHONE = "+919344584000";
-
-const GREETING =
-    "Vanakkam! I’m the Airlink assistant. Ask about fiber plans, troubleshoot your internet, or raise & track a support complaint.";
-
-const CHAT_SUGGESTIONS = [
-    "WFH + 4K streaming, 4 devices",
-    "My internet is down / red light",
-    "Best plan for OTT & IPL",
-];
+const PHONE = ESCALATION_CONTACTS.nocPhone;
 
 const TOPICS = [
-    "New connection",
+    "New residential connection",
     "Plan upgrade",
-    "Business leased line",
-    "Coverage check",
-    "Something else",
+    "Coverage verification",
+    "General enquiry",
 ];
 
 const PLAN_PRESETS: Record<string, PlanRecommendation> = {
     "40": {
         speed: "40 Mbps",
         badge: "Value Starter",
-        price: "₹499/month · about ₹17 a day",
+        price: "₹499/month · Unlimited data",
         percent: 25,
         bullets: [
-            "Smooth browsing & online classes",
-            "Ideal for 1–2 devices",
-            "1 month free on annual plans",
+            "Reliable browsing and online classes",
+            "Suitable for 1–2 connected devices",
+            "1 month complimentary on annual billing",
         ],
     },
     "50": {
         speed: "50 Mbps",
         badge: "Home Basic",
-        price: "₹599/month · about ₹20 a day",
+        price: "₹599/month · Unlimited data",
         percent: 32,
         bullets: [
-            "Unlimited data & smooth HD streaming",
-            "5 OTT apps included",
-            "1 month free on annual plans",
+            "Unlimited data and steady HD streaming",
+            "5 OTT applications included",
+            "1 month complimentary on annual billing",
         ],
     },
     "100": {
         speed: "100 Mbps",
-        badge: "Family Pick",
-        price: "₹799/month · about ₹27 a day",
+        badge: "Family Tier",
+        price: "₹799/month · Unlimited data",
         percent: 45,
         bullets: [
-            "Buffer-free 4K streaming",
-            "7 OTT apps included",
-            "1 month free on annual plans",
+            "Consistent 4K streaming across devices",
+            "7 OTT applications included",
+            "1 month complimentary on annual billing",
         ],
     },
     "200": {
         speed: "200 Mbps",
-        badge: "Most popular",
-        price: "₹899/month · about ₹30 a day",
+        badge: "Recommended",
+        price: "₹899/month · Unlimited data",
         percent: 62,
         bullets: [
-            "Lag-free gaming & 4K sports",
-            "JioHotstar & OTT apps included",
-            "1 month free on annual plans",
+            "Low-latency work calls and 4K streaming",
+            "JioHotstar and OTT bundle included",
+            "1 month complimentary on annual billing",
         ],
     },
     "300": {
         speed: "300 Mbps",
         badge: "Ultra Speed",
-        price: "₹999/month · about ₹33 a day",
+        price: "₹999/month · Unlimited data",
         percent: 78,
         bullets: [
-            "Competitive low-ping gaming",
-            "8+ OTT apps included",
-            "1 month free on annual plans",
+            "High-bandwidth downloads and low-ping gaming",
+            "8+ OTT applications included",
+            "1 month complimentary on annual billing",
         ],
     },
     "500": {
         speed: "500 Mbps",
         badge: "Power Home",
-        price: "₹1299/month · about ₹43 a day",
+        price: "₹1,299/month · Unlimited data",
         percent: 96,
         bullets: [
-            "8K streaming & smart homes",
-            "12+ OTT incl. Amazon Prime",
-            "1 month free on annual plans",
+            "Multi-user 4K/8K streaming and smart homes",
+            "12+ OTT applications including Amazon Prime",
+            "1 month complimentary on annual billing",
         ],
     },
 };
 
+const ESCALATION_TRIGGER_REGEX =
+    /\b(escalat\w*|manager|supervisor|nodal|grievance|senior\s*(officer|executive|engineer|support|team)|higher\s*authority|human\s*agent|real\s*person|speak\s*to\s*(a\s*)?(human|person|manager|someone)|talk\s*to\s*(a\s*)?(human|person|manager)|complaint\s*(is\s*)?(not|still\s*not|never|un)\s*(resolved|fixed|solved)|not\s*resolved|still\s*not\s*(resolved|fixed|working)|unresolved|no\s*response|nobody\s*(called|responded|came))\b/i;
+
+const TAMIL_ESCALATION_REGEX =
+    /மேலாளர்|புகார்\s*தீர்க்கப்படவில்லை|தீர்வு\s*இல்லை|உயர்\s*அதிகாரி|நேரடி\s*அதிகாரி/;
+
+const GENERAL_ISSUE_REGEX =
+    /\b(complaint|issue|problem|ticket|broken|failed|error|not\s+working|still\s+facing|same\s+problem|not\s+fixed)\b/i;
+
+const TAMIL_SCRIPT_REGEX = /[\u0B80-\u0BFF]/;
+
 function newId(): string {
     if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
     return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
+function nowTimeLabel(): string {
+    return new Date().toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+    });
+}
+
+function isTamilText(text: string): boolean {
+    return TAMIL_SCRIPT_REGEX.test(text);
+}
+
+function detectIssueCategory(text: string): TicketCategory | null {
+    const inferred = inferCategoryFromText(text);
+    if (inferred.category !== "other") return inferred.category;
+    if (GENERAL_ISSUE_REGEX.test(text)) return "other";
+    return null;
+}
+
+function shouldTriggerEscalation(userText: string, priorMessages: ChatItem[]): boolean {
+    if (ESCALATION_TRIGGER_REGEX.test(userText) || TAMIL_ESCALATION_REGEX.test(userText)) {
+        return true;
+    }
+
+    const currentCategory = detectIssueCategory(userText);
+    if (!currentCategory) return false;
+
+    const priorSameCategoryCount = priorMessages.filter(
+        (m) => m.role === "user" && detectIssueCategory(m.content) === currentCategory
+    ).length;
+
+    return priorSameCategoryCount >= 1;
 }
 
 function detectPlanCard(text: string): PlanRecommendation | undefined {
@@ -165,18 +223,18 @@ function detectPlanCard(text: string): PlanRecommendation | undefined {
     if (/\b100\s*mbps\b/.test(lower)) matches.push("100");
     if (/\b50\s*mbps\b/.test(lower)) matches.push("50");
     if (/\b40\s*mbps\b/.test(lower)) matches.push("40");
-    if (matches.length === 1) return PLAN_PRESETS[matches[0]];
-    if (matches.length === 2) return PLAN_PRESETS[matches[0]];
+    if (matches.length === 1 || matches.length === 2) return PLAN_PRESETS[matches[0]];
     return undefined;
 }
 
 /**
- * Safety net when the LLM answers a complaint or tracking query naturally but
- * omits the hidden [[ACTION:...]] tag.
+ * Safety net when the LLM answers a complaint, tracking, or business quote query
+ * naturally but omits the hidden [[ACTION:...]] marker.
  */
 function inferFallbackSupportAction(
     userText: string,
-    assistantText: string
+    assistantText: string,
+    department: DepartmentId | null
 ): SupportActionHint | undefined {
     const userLower = userText.toLowerCase();
     const combined = `${userLower}\n${assistantText.toLowerCase()}`;
@@ -199,19 +257,85 @@ function inferFallbackSupportAction(
         return { type: "raise_ticket", category: inferred.category, priority: inferred.priority };
     }
 
+    if (
+        department === "business" ||
+        /\b(business quote|enterprise quote|leased line|\bill\b|\bdia\b|sd-wan|colocation|managed security|multi-site|multi site|corporate connection|enterprise connectivity)\b/.test(
+            userLower
+        ) ||
+        /open business quote form|business quote form/i.test(assistantText)
+    ) {
+        return { type: "business_quote" };
+    }
+
     return undefined;
 }
 
-function buildLocalFallbackReply(userText: string): {
+function buildTamilLocalFallback(
+    userText: string,
+    department: DepartmentId | null
+): {
     text: string;
     planCard?: PlanRecommendation;
     supportAction?: SupportActionHint;
 } {
+    if (/டிக்கெட்|நிலை|புகார்\s*எண்|\bair-\d{4}-\d{4}\b/i.test(userText)) {
+        return {
+            text: "உங்கள் புகார் நிலையைப் பார்வையிடுவதற்கான கோரிக்கையைப் பெற்றுள்ளோம்.\n• கீழே உள்ள **Track Ticket Status** பொத்தானைத் தேர்ந்தெடுக்கவும்.\n• உங்கள் Ticket Number மற்றும் பதிவு செய்யப்பட்ட 10 இலக்க கைபேசி எண்ணை உள்ளிடவும்.\nஉடனடி உதவி தேவைப்பட்டால் +91 93445 84000 என்ற எண்ணில் அழைக்கவும்.",
+            supportAction: { type: "track_ticket" },
+        };
+    }
+
+    if (/இணையம்\s*இல்லை|சிவப்பு\s*விளக்கு|வேகம்\s*குறைவு|துண்டிப்பு|புகார்|பில்|கட்டணம்/.test(userText)) {
+        const inferred = inferCategoryFromText(userText);
+        return {
+            text: "உங்கள் சேவையில் ஏற்பட்டுள்ள சிரமத்திற்கு வருந்துகிறோம்.\n• உங்கள் ரவுட்டர் மின்சாரத்தை 30 வினாடிகள் நிறுத்தி மீண்டும் இயக்கவும்.\n• சிவப்பு LOS விளக்கு எரிந்தால், ஃபைபர் கேபிள் மடியாமல் இணைக்கப்பட்டுள்ளதா என்பதைச் சரிபார்க்கவும்.\n• பிரச்சினை தொடர்ந்தால், எங்கள் 24×7 NOC குழுவின் ஆய்வுக்காகக் கீழே உள்ள **Raise Support Ticket** பொத்தானைத் தேர்ந்தெடுக்கவும்.",
+            supportAction: {
+                type: "raise_ticket",
+                category: inferred.category,
+                priority: inferred.priority,
+            },
+        };
+    }
+
+    if (department === "business" || /வணிகம்|நிறுவனம்|லீஸ்டு\s*லைன்|கார்ப்பரேட்/.test(userText)) {
+        return {
+            text: "உங்கள் நிறுவன இணையத் தேவை குறித்த விசாரணைக்கு நன்றி.\n• Airlink நிறுவனம் 1:1 Dedicated Internet Leased Line (ILL), Static IP, SD-WAN மற்றும் 99.5% SLA சேவைகளை வழங்குகிறது.\n• எங்கள் கணக்கு மேலாளர் 4 வேலை மணி நேரத்திற்குள் (காலை 9 – மாலை 7, திங்கள்–சனி) உங்களைத் தொடர்பு கொள்வார்.\nதொடர, கீழே உள்ள **Open Business Quote Form** பொத்தானைத் தேர்ந்தெடுக்கவும்.",
+            supportAction: { type: "business_quote" },
+        };
+    }
+
+    return {
+        text: "Airlink Broadband வாடிக்கையாளர் சேவையைத் தொடர்பு கொண்டமைக்கு நன்றி.\n• வீட்டு ஃபைபர் திட்டங்கள்: 40 Mbps (₹499/மாதம்) முதல் 500 Mbps (₹1,299/மாதம்) வரை.\n• தொழில்நுட்ப உதவி மற்றும் புகார் பதிவு: 24×7 சேவை.\n• வணிக இணையத் திட்டங்கள்: Dedicated Leased Line மற்றும் Static IP.\nதயவுசெய்து உங்கள் பகுதி மற்றும் அஞ்சல் குறியீடு (PIN code) அல்லது உங்களுக்குத் தேவையான சேவையைக் குறிப்பிடவும்.",
+    };
+}
+
+function buildLocalFallbackReply(
+    userText: string,
+    department: DepartmentId | null,
+    isEscalated: boolean
+): {
+    text: string;
+    planCard?: PlanRecommendation;
+    supportAction?: SupportActionHint;
+} {
+    if (isTamilText(userText)) {
+        return buildTamilLocalFallback(userText, department);
+    }
+
     const lower = userText.toLowerCase().trim();
 
-    if (/^(hi|hello|hey|vanakkam|hai|good\s*(morning|afternoon|evening))\b/.test(lower) && lower.length < 32) {
+    if (isEscalated) {
         return {
-            text: "Vanakkam! Welcome to Airlink Broadband. Ask me about fiber plans (40–500 Mbps), OTT/IPL bundles, troubleshooting your Wi-Fi, or raising & tracking a support complaint.",
+            text: "We sincerely apologise for the inconvenience and understand that this matter requires immediate attention.\n• You may log a priority escalation ticket directly into our 24×7 Network Operations Centre queue.\n• Alternatively, you may contact our NOC helpline on **+91 93445 84000**, WhatsApp **+91 93452 17979**, or email **info@srirambroadband.com**.\nPlease select one of the priority escalation options below so our senior support team can assist you.",
+        };
+    }
+
+    if (/^(hi|hello|hey|good\s*(morning|afternoon|evening))\b/.test(lower) && lower.length < 36) {
+        const activeDept = department ? getDepartment(department) : null;
+        return {
+            text: activeDept
+                ? `Thank you for contacting Airlink Customer Care (${activeDept.name}).\n• Desk hours: ${activeDept.hours}.\n• First-response commitment: ${activeDept.sla}.\nHow may we assist you today?`
+                : "Thank you for contacting Airlink Customer Care.\n• Residential fiber plans range from 40 Mbps (₹499/month) to 500 Mbps (₹1,299/month).\n• Technical Support operates 24×7 with formal ticket tracking.\n• Enterprise leased lines (ILL), Static IP and SD-WAN are available via our Business desk.\nPlease let us know how we may assist you.",
         };
     }
 
@@ -221,14 +345,14 @@ function buildLocalFallbackReply(userText: string): {
         /\bair-\d{4}-\d{4}\b/i.test(userText)
     ) {
         return {
-            text: "You can check your live ticket status right here — tap **Track Ticket Status** below and enter your **Ticket Number** along with your registered 10-digit mobile number.",
+            text: "Certainly. You may check the live status of your support ticket directly here.\n• Select **Track Ticket Status** below.\n• Enter your Ticket Number (for example, AIR-2612-4821) and your registered 10-digit mobile number.\nPlease proceed using the button below.",
             supportAction: { type: "track_ticket" },
         };
     }
 
     if (/\b(red light|red los|\blos\b|blinking red|fiber cut|cable cut|wire broken)\b/.test(lower)) {
         return {
-            text: "A **red/blinking LOS light** on your ONT indicates an optical fiber signal cut or loose patch cord:\n• Gently check that the thin fiber cable behind your router isn't bent or loose.\n• If the red light stays on, a local technician visit is required.\nTap **Raise Support Ticket** below to log an **Urgent** outage ticket directly with our NOC team.",
+            text: "Thank you for reporting this outage. A red or blinking LOS indicator on the ONT denotes an optical fiber signal interruption.\n• Please inspect the fiber patch cord behind your router to ensure it is not sharply bent or disconnected.\n• If the red LOS indicator persists, field engineer attendance is required.\n• Outage tickets carry a 30–60 minute first-response commitment from our 24×7 NOC.\nPlease select **Raise Support Ticket** below to log an Urgent outage ticket immediately.",
             supportAction: { type: "raise_ticket", category: "no_internet", priority: "urgent" },
         };
     }
@@ -239,50 +363,70 @@ function buildLocalFallbackReply(userText: string): {
         )
     ) {
         return {
-            text: "Let’s try 2 quick checks first:\n• Check your ONT/router LEDs — if **LOS is red/blinking**, it needs a technician immediately.\n• If **PON is green**, switch off your router for **30 seconds** and power it back on.\nStill offline? Tap **Raise Support Ticket** below so our 24/7 NOC team investigates right away.",
+            text: "We apologise for the disruption to your connection. Please verify the following steps:\n• Inspect your ONT/router LEDs — if **LOS** is red or blinking, a field engineer visit is required immediately.\n• If the **PON** indicator is steady green, power off the router for 30 seconds and switch it back on.\n• Confirm whether the issue affects all connected devices or a single device.\nIf service remains offline, please select **Raise Support Ticket** below for 24×7 NOC investigation.",
             supportAction: { type: "raise_ticket", category: "no_internet", priority: "urgent" },
         };
     }
 
     if (/\b(disconnect|dropping|drops|keeps cutting|unstable|fluctuat)\b/.test(lower)) {
         return {
-            text: "For frequent disconnections, please check:\n• Ensure the router power adapter is snug and the unit isn’t overheating.\n• Check that the fiber patch cord isn’t bent tightly.\nIf drops continue, tap **Raise Support Ticket** below so our team checks your fiber signal levels.",
+            text: "Thank you for informing us of the intermittent connectivity. Please check the following points:\n• Confirm that the router power adapter is firmly seated and the unit has adequate ventilation.\n• Verify that the fiber patch cord is not tightly bent or loose.\n• Restart the router for 30 seconds and monitor line stability.\nIf disconnections continue, please select **Raise Support Ticket** below so our engineers can review your optical signal levels.",
             supportAction: { type: "raise_ticket", category: "frequent_drops", priority: "high" },
         };
     }
 
     if (/\b(slow|buffering|high ping|low speed|speed issue|not getting speed)\b/.test(lower)) {
         return {
-            text: "Quick steps to check slow speeds:\n• Connect to the **5 GHz Wi-Fi** band near your router (or test on Ethernet).\n• Pause background OS/game downloads and restart your router for 30 seconds.\n• Run a check at **/speed-test**.\nStill below your plan speed? Tap **Raise Support Ticket** below for a line & profile check.",
+            text: "Thank you for letting us know about the speed issue. Please complete these preliminary checks:\n• Connect to the **5 GHz Wi-Fi** band near the router, or test over a wired Ethernet connection.\n• Pause large background downloads or software updates and reboot the router for 30 seconds.\n• Run a measurement at **/speed-test** to record your current throughput.\nIf speeds remain below your subscribed tier, please select **Raise Support Ticket** below for a line and profile check.",
             supportAction: { type: "raise_ticket", category: "slow_speed", priority: "medium" },
         };
     }
 
-    if (/\b(bill|invoice|payment|recharge|deducted|refund|overcharged)\b/.test(lower)) {
+    if (/\b(bill|invoice|payment|recharge|deducted|refund|overcharged|renewal)\b/.test(lower)) {
         return {
-            text: "You can view your active plan and renewal date at **/portal**. If a payment was deducted but not updated, or you need an invoice correction, tap **Raise Support Ticket** below so our billing desk resolves it quickly.",
+            text: "Thank you for contacting Billing & Accounts.\n• You may review your active plan, billing date and payment status at **/portal**.\n• For deducted payments not reflected, invoice corrections or refund requests, our Billing desk responds within 1 working day (10 AM – 6 PM, Mon–Sat).\n• Please do not share OTPs, passwords or card details in this chat.\nPlease select **Raise Support Ticket** below to log your billing enquiry.",
             supportAction: { type: "raise_ticket", category: "billing_payment", priority: "medium" },
         };
     }
 
     if (/\b(shift|relocat|moving house|transfer connection)\b/.test(lower)) {
         return {
-            text: "We can help relocate your Airlink fiber connection to your new address! Tap **Raise Support Ticket** below with your new locality/landmark so our local team confirms feasibility and schedules shifting.",
+            text: "We can assist with relocating your Airlink fiber connection.\n• Please log a relocation request with your new locality, landmark and PIN code.\n• Our local operations team will confirm street-level fiber feasibility and schedule installation.\nPlease select **Raise Support Ticket** below to submit your relocation details.",
             supportAction: { type: "raise_ticket", category: "shifting_relocation", priority: "low" },
         };
     }
 
     if (
-        /\b(complaint|support|ticket|issue|problem|help|not activating|ott not working)\b/.test(lower)
+        /\b(complaint|support|ticket|issue|problem|not activating|ott not working)\b/.test(lower)
     ) {
         const inferred = inferCategoryFromText(userText);
         return {
-            text: "I can help log your complaint straight into our Support & Admin desk so you get an official **Ticket Number** and priority follow-up. Tap **Raise Support Ticket** below to submit your details.",
+            text: "Thank you for reporting this concern. We can register your request directly with our Support desk.\n• Once submitted, you will receive a formal Ticket Number for live status tracking.\n• Technical Support operates 24×7 (outages: 30–60 min; other issues: same day).\nPlease select **Raise Support Ticket** below to submit your details.",
             supportAction: {
                 type: "raise_ticket",
                 category: inferred.category,
                 priority: inferred.priority,
             },
+        };
+    }
+
+    if (
+        department === "business" ||
+        lower.includes("business") ||
+        lower.includes("office") ||
+        lower.includes("enterprise") ||
+        lower.includes("leased") ||
+        /\bill\b/.test(lower) ||
+        /\bdia\b/.test(lower) ||
+        lower.includes("static ip") ||
+        lower.includes("sd-wan") ||
+        lower.includes("colocation") ||
+        lower.includes("corporate") ||
+        lower.includes("multi-site")
+    ) {
+        return {
+            text: "Thank you for your interest in Airlink Business & Enterprise connectivity.\n• Dedicated Internet Leased Lines (ILL / DIA) with 1:1 uncontended symmetrical bandwidth and 99.5% SLA.\n• Static IPv4/IPv6, SD-WAN, managed security, colocation and multi-site links across Chennai and Dharmapuri (other locations on request).\n• Account manager first response within 4 working hours (9 AM – 7 PM, Mon–Sat).\nPlease select **Open Business Quote Form** below to share your requirements.",
+            supportAction: { type: "business_quote" },
         };
     }
 
@@ -294,26 +438,12 @@ function buildLocalFallbackReply(userText: string): {
         lower.includes("whatsapp") ||
         lower.includes("email") ||
         lower.includes("address") ||
-        lower.includes("office")
-    ) {
-        return {
-            text: "You can reach our 24/7 team anytime:\n• **Sales / WhatsApp:** +91 93452 17979\n• **Head Office (Dharmapuri):** +91 93445 84000\n• **Chennai Office:** +91 93456 74000\n• **Email:** info@srirambroadband.com\nOr tap **Raise Complaint** or **Sales Callback** below.",
-        };
-    }
-
-    if (
-        lower.includes("business") ||
         lower.includes("office") ||
-        lower.includes("enterprise") ||
-        lower.includes("leased") ||
-        lower.includes("ill") ||
-        lower.includes("dia") ||
-        lower.includes("static ip") ||
-        lower.includes("sd-wan") ||
-        lower.includes("corporate")
+        lower.includes("hours") ||
+        lower.includes("timing")
     ) {
         return {
-            text: "Airlink offers **Dedicated Internet Leased Lines (ILL / DIA)** with **1:1 uncontended symmetrical bandwidth**, **Static IPv4/IPv6**, **99.5%+ SLA**, SD-WAN, and 24/7 NOC monitoring across Dharmapuri & Chennai. Tap **Sales Callback** below to request a custom business quote.",
+            text: `Here are the official Airlink Customer Care contact channels:\n• **24×7 NOC & Head Office (Dharmapuri):** ${ESCALATION_CONTACTS.nocPhoneDisplay}\n• **WhatsApp Support & Sales:** ${ESCALATION_CONTACTS.whatsappDisplay}\n• **Chennai Office:** +91 93456 74000\n• **Email:** ${ESCALATION_CONTACTS.email}\nPlease let us know if you would like to raise a ticket or request a callback.`,
         };
     }
 
@@ -331,73 +461,81 @@ function buildLocalFallbackReply(userText: string): {
         lower.includes("krishnagiri")
     ) {
         return {
-            text: "**Dharmapuri** and **Chennai** are our primary live fiber zones, and we are expanding into nearby Tamil Nadu corridors. Share your locality & PIN code via **Sales Callback** below so our local team can confirm exact street-level feasibility.",
+            text: "Thank you for enquiring about service availability.\n• **Dharmapuri** and **Chennai** are our primary active fiber coverage zones.\n• Published coverage lists city-level zones only; exact street or building feasibility is confirmed by our local engineering team.\n• Sales callbacks are returned within 2 working hours (9 AM – 8 PM, all days).\nPlease share your locality and PIN code, or select **Sales Callback** below for a feasibility check.",
         };
     }
 
     if (lower.includes("500") || lower.includes("prime") || lower.includes("8k") || lower.includes("smart home")) {
         return {
-            text: "For power homes, 8K streaming, and **Amazon Prime + 12+ OTT apps**, our **500 Mbps** plan (**₹1,299/month**) is our flagship tier.",
+            text: "Thank you for enquiring about our flagship residential tier.\n• **500 Mbps Power Home** is priced at **₹1,299/month** with unlimited data.\n• Includes 12+ OTT applications, including Amazon Prime.\n• Annual billing includes 1 complimentary month.\nCould you please share your locality and PIN code so we can verify availability?",
             planCard: PLAN_PRESETS["500"],
         };
     }
 
     if (lower.includes("gaming") || lower.includes("game") || lower.includes("ping") || lower.includes("lag") || lower.includes("300")) {
         return {
-            text: "For low-ping competitive gaming and heavy downloads, **300 Mbps** (**₹999/month**) gives dedicated speed headroom with 8+ OTT apps included.",
+            text: "For low-latency gaming and heavy downloads, we recommend our 300 Mbps tier.\n• **300 Mbps Ultra Speed** is priced at **₹999/month** with unlimited data.\n• Includes 8+ OTT applications and dual-band router support.\n• Annual billing includes 1 complimentary month.\nPlease share your locality and PIN code to confirm feasibility.",
             planCard: PLAN_PRESETS["300"],
         };
     }
 
     if (lower.includes("40") || lower.includes("cheap") || lower.includes("lowest") || lower.includes("budget") || lower.includes("starter")) {
         return {
-            text: "Our most affordable unlimited fiber plan is **40 Mbps** at **₹499/month** — ideal for browsing, UPI/billing, and online classes.",
+            text: "Our entry-level unlimited fiber plan is designed for everyday household use.\n• **40 Mbps Value Starter** is priced at **₹499/month** with unlimited data.\n• Well suited for 1–2 devices, browsing and online classes.\n• Annual billing includes 1 complimentary month.\nPlease share your locality and PIN code so our Sales team can check availability.",
             planCard: PLAN_PRESETS["40"],
         };
     }
 
     if (lower.includes("50 mbps") || lower.includes("50mbps") || lower.includes("599")) {
         return {
-            text: "**Airlink 50 Mbps** is **₹599/month** with truly unlimited data and 5 OTT apps (Sun NXT, SonyLIV, OM TV, Dollywood Play & Fridaay).",
+            text: "Here are the details for our 50 Mbps residential plan:\n• **50 Mbps Home Basic** is priced at **₹599/month** with unlimited data.\n• Includes 5 OTT applications (Sun NXT, SonyLIV, OM TV, Dollywood Play and Fridaay).\n• Annual billing includes 1 complimentary month.\nPlease share your locality and PIN code to check feasibility.",
             planCard: PLAN_PRESETS["50"],
         };
     }
 
     if (lower.includes("100") || lower.includes("799")) {
         return {
-            text: "**Airlink 100 Mbps** (**₹799/month**) is a great family pick with buffer-free 4K streaming and 7 OTT apps included.",
+            text: "Here are the details for our 100 Mbps residential plan:\n• **100 Mbps Family Tier** is priced at **₹799/month** with unlimited data.\n• Supports steady 4K streaming with 7 OTT applications included.\n• Annual billing includes 1 complimentary month.\nPlease share your locality and PIN code to check feasibility.",
             planCard: PLAN_PRESETS["100"],
         };
     }
 
-    if (lower.includes("ott") || lower.includes("ipl") || lower.includes("cricket") || lower.includes("hotstar") || lower.includes("sun nxt") || lower.includes("zee5") || lower.includes("sony")) {
+    if (
+        lower.includes("ott") ||
+        lower.includes("ipl") ||
+        lower.includes("cricket") ||
+        lower.includes("hotstar") ||
+        lower.includes("sun nxt") ||
+        lower.includes("zee5") ||
+        lower.includes("sony")
+    ) {
         return {
-            text: "For live IPL cricket in 4K and top OTT platforms (**JioHotstar, Sun NXT, Zee5 & SonyLIV**), **200 Mbps** (**₹899/month**) is our best-value bundle. Want **Amazon Prime** too? Check out **500 Mbps** at **₹1,299/month**.",
+            text: "Thank you for enquiring about OTT-bundled fiber plans.\n• **200 Mbps** (**₹899/month**) includes JioHotstar, Sun NXT, Zee5 and SonyLIV for 4K streaming.\n• **500 Mbps** (**₹1,299/month**) includes Amazon Prime alongside 12+ OTT applications.\nPlease share your locality and PIN code if you would like to check availability.",
             planCard: PLAN_PRESETS["200"],
         };
     }
 
     if (lower.includes("wfh") || lower.includes("work from home") || lower.includes("4 device") || lower.includes("4k streaming") || lower.includes("200")) {
         return {
-            text: "For 4 devices with work calls and 4K streaming, **200 Mbps** (**₹899/month**) is the sweet spot.",
+            text: "For work-from-home video calls and 4K streaming across multiple devices, we recommend our 200 Mbps plan.\n• **200 Mbps** is priced at **₹899/month** with unlimited data.\n• Includes JioHotstar and bundled OTT applications.\n• Annual billing includes 1 complimentary month.\nPlease share your locality and PIN code so we can verify availability.",
             planCard: PLAN_PRESETS["200"],
         };
     }
 
     if (lower.includes("install") || lower.includes("router") || lower.includes("setup") || lower.includes("free") || lower.includes("annual") || lower.includes("yearly") || lower.includes("offer")) {
         return {
-            text: "All new Airlink fiber connections feature **free installation**, a **dual-band Wi-Fi router**, typical **24-hour activation** after confirmation, and **1 month FREE** when paid annually. Tap **Sales Callback** below to book your setup.",
+            text: "Here is an overview of our standard residential onboarding terms:\n• Published offers include free installation and dual-band Wi-Fi router options (subject to plan terms).\n• Installation is typically completed within 24 hours of booking confirmation, subject to address feasibility.\n• Annual subscriptions include 1 complimentary month.\nPlease select **Sales Callback** below to confirm feasibility at your address.",
         };
     }
 
-    if (lower.includes("plan") || lower.includes("price") || lower.includes("tariff") || lower.includes("pack") || lower.includes("speed") || lower.includes("cost") || lower.includes("rate")) {
+    if (lower.includes("plan") || lower.includes("price") || lower.includes("tariff") || lower.includes("pack") || lower.includes("speed") || lower.includes("cost") || lower.includes("rate") || lower.includes("upgrade")) {
         return {
-            text: "Here are our unlimited residential fiber plans (monthly):\n• **40 Mbps** – ₹499 · **50 Mbps** – ₹599 (5 OTTs)\n• **100 Mbps** – ₹799 (7 OTTs) · **200 Mbps** – ₹899 (JioHotstar + OTTs)\n• **300 Mbps** – ₹999 (8+ OTTs) · **500 Mbps** – ₹1,299 (Prime + 12+ OTTs)\nTell me how many devices you use or your locality and I’ll help pick the best match!",
+            text: "Here is our current residential unlimited fiber tariff (monthly, INR):\n• **40 Mbps** – ₹499 · **50 Mbps** – ₹599 (5 OTTs)\n• **100 Mbps** – ₹799 (7 OTTs) · **200 Mbps** – ₹899 (JioHotstar + OTTs)\n• **300 Mbps** – ₹999 (8+ OTTs) · **500 Mbps** – ₹1,299 (Amazon Prime + 12+ OTTs)\nPlease share your locality, PIN code and typical usage so we can recommend the most suitable option.",
         };
     }
 
     return {
-        text: "I can help with Airlink fiber plans (₹499–₹1,299/month), OTT & IPL bundles, troubleshooting internet issues, or raising & tracking support complaints. What would you like help with today?",
+        text: "Thank you for reaching out to Airlink Customer Care.\n• We can assist with residential fiber plans (₹499–₹1,299/month), technical troubleshooting, billing queries and enterprise leased lines.\n• You may also raise or track a formal support ticket directly within this window.\nCould you please share a few more details regarding your enquiry?",
     };
 }
 
@@ -419,14 +557,15 @@ function formatDateTime(iso: string): string {
     });
 }
 
-function FiberTypingIndicator({ label }: { label: string }) {
+function TypingIndicator() {
     return (
-        <div className={styles.fiberThinking} aria-label={label}>
-            <svg viewBox="0 0 150 20" aria-hidden="true">
-                <line className={styles.fiberLine} x1="6" y1="10" x2="144" y2="10" />
-                <circle className={styles.fiberDot} cx="6" cy="10" r="5" />
-            </svg>
-            <small>{label}</small>
+        <div className={styles.typingCard} role="status" aria-label="Airlink Assistant is typing">
+            <span className={styles.typingDots} aria-hidden="true">
+                <i className={styles.typingDot} />
+                <i className={styles.typingDot} />
+                <i className={styles.typingDot} />
+            </span>
+            <span className={styles.typingLabel}>Typing</span>
         </div>
     );
 }
@@ -456,7 +595,7 @@ function PlanRecommendationCard({
                 <i className={styles.meterFill} style={{ width: `${meterWidth}%` }} />
             </div>
             <div className={styles.planMeta}>
-                <span>Speed</span>
+                <span>Bandwidth</span>
                 <span>Symmetrical fiber</span>
             </div>
             <ul>
@@ -465,7 +604,7 @@ function PlanRecommendationCard({
                 ))}
             </ul>
             <button type="button" className={styles.planCta} onClick={onBook}>
-                Book free installation
+                Request Sales Callback
             </button>
         </div>
     );
@@ -475,26 +614,49 @@ function SupportActionCard({
     action,
     onRaiseTicket,
     onTrackTicket,
+    onOpenBusinessQuote,
 }: {
     action: SupportActionHint;
     onRaiseTicket: (category: TicketCategory, priority: TicketPriority) => void;
     onTrackTicket: () => void;
+    onOpenBusinessQuote: () => void;
 }) {
+    if (action.type === "business_quote") {
+        const businessDept = getDepartment("business");
+        return (
+            <div className={styles.supportCard}>
+                <div className={styles.supportCardTop}>
+                    <span className={styles.supportCardTitle}>
+                        <Building2 size={15} color="#FACC15" aria-hidden="true" />
+                        Business Quote Request
+                    </span>
+                    <span className={styles.supportPriorityPill}>Enterprise Desk</span>
+                </div>
+                <p className={styles.supportCardDesc}>
+                    Share your company and connectivity specifications. {businessDept.sla} ({businessDept.hours}).
+                </p>
+                <button type="button" className={styles.supportCardCta} onClick={onOpenBusinessQuote}>
+                    <Building2 size={14} aria-hidden="true" /> Open Business Quote Form
+                </button>
+            </div>
+        );
+    }
+
     if (action.type === "track_ticket") {
         return (
             <div className={styles.supportCard}>
                 <div className={styles.supportCardTop}>
                     <span className={styles.supportCardTitle}>
-                        <Search size={15} color="#FACC15" />
+                        <Search size={15} color="#FACC15" aria-hidden="true" />
                         Live Ticket Tracker
                     </span>
-                    <span className={styles.supportPriorityPill}>24/7 NOC</span>
+                    <span className={styles.supportPriorityPill}>24×7 NOC</span>
                 </div>
                 <p className={styles.supportCardDesc}>
-                    Check real-time engineering updates using your Ticket Number and registered mobile number.
+                    View real-time engineering updates using your Ticket Number and registered mobile number.
                 </p>
                 <button type="button" className={styles.supportCardCta} onClick={onTrackTicket}>
-                    <Search size={14} /> Track Ticket Status
+                    <Search size={14} aria-hidden="true" /> Track Ticket Status
                 </button>
             </div>
         );
@@ -508,9 +670,9 @@ function SupportActionCard({
             <div className={styles.supportCardTop}>
                 <span className={styles.supportCardTitle}>
                     {isUrgent ? (
-                        <AlertTriangle size={15} color="#fca5a5" />
+                        <AlertTriangle size={15} color="#fca5a5" aria-hidden="true" />
                     ) : (
-                        <Ticket size={15} color="#FACC15" />
+                        <Ticket size={15} color="#FACC15" aria-hidden="true" />
                     )}
                     {catMeta.label}
                 </span>
@@ -523,14 +685,14 @@ function SupportActionCard({
                 </span>
             </div>
             <p className={styles.supportCardDesc}>
-                Log this directly in our Admin &amp; NOC portal to get an instant Ticket Number and priority follow-up.
+                Log this request directly with our Support &amp; NOC desk to receive a trackable Ticket Number.
             </p>
             <button
                 type="button"
                 className={styles.supportCardCta}
                 onClick={() => onRaiseTicket(action.category, action.priority)}
             >
-                <LifeBuoy size={14} /> Raise Support Ticket
+                <LifeBuoy size={14} aria-hidden="true" /> Raise Support Ticket
             </button>
         </div>
     );
@@ -543,6 +705,7 @@ function LeadForm({
     transcript: string;
     onBack: () => void;
 }) {
+    const salesDept = getDepartment("sales");
     const [name, setName] = useState("");
     const [mobile, setMobile] = useState("");
     const [city, setCity] = useState("");
@@ -577,7 +740,7 @@ function LeadForm({
             setStatus("done");
         } else {
             setStatus("error");
-            setErrorMessage(result.error || "Something went wrong. Please try again.");
+            setErrorMessage(result.error || "Unable to submit your request. Please try again.");
         }
     };
 
@@ -585,15 +748,17 @@ function LeadForm({
         return (
             <div className={styles.success}>
                 <div className={styles.successIcon}>
-                    <CheckCircle2 size={32} />
+                    <CheckCircle2 size={30} />
                 </div>
-                <h3>Request received!</h3>
-                <p>Our team will call you on {mobile} shortly. For anything urgent, message us on WhatsApp.</p>
+                <h3>Callback Request Received</h3>
+                <p>
+                    Thank you. Our Sales team will contact you on <strong>{mobile}</strong> ({salesDept.sla}, {salesDept.hours}).
+                </p>
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.whatsappBtn}>
-                    <MessageCircle size={15} /> Chat on WhatsApp
+                    <MessageSquare size={15} /> Message on WhatsApp
                 </a>
                 <button type="button" className={styles.backLink} onClick={onBack}>
-                    Back to chat
+                    Return to chat
                 </button>
             </div>
         );
@@ -604,9 +769,9 @@ function LeadForm({
             <button type="button" className={styles.backLink} onClick={onBack}>
                 ← Back to chat
             </button>
-            <h3 className={styles.leadTitle}>Book free installation</h3>
+            <h3 className={styles.leadTitle}>Request a Sales Callback</h3>
             <p className={styles.leadSubtitle}>
-                Share your details and our local Tamil Nadu team will call you back to schedule setup.
+                Provide your contact details and locality for feasibility verification. {salesDept.sla} ({salesDept.hours}).
             </p>
 
             <form className={styles.leadForm} onSubmit={handleSubmit}>
@@ -623,12 +788,12 @@ function LeadForm({
                     />
                 </div>
                 <label className={styles.field}>
-                    <span>Name</span>
+                    <span>Full name *</span>
                     <input
                         type="text"
                         value={name}
                         onChange={(event) => setName(event.target.value)}
-                        placeholder="Your name"
+                        placeholder="Your full name"
                         required
                         maxLength={80}
                         autoComplete="name"
@@ -636,12 +801,12 @@ function LeadForm({
                 </label>
 
                 <label className={styles.field}>
-                    <span>Mobile number</span>
+                    <span>Mobile number *</span>
                     <input
                         type="tel"
                         value={mobile}
                         onChange={(event) => setMobile(event.target.value)}
-                        placeholder="10-digit mobile number"
+                        placeholder="10-digit Indian mobile number"
                         required
                         minLength={10}
                         maxLength={15}
@@ -651,12 +816,12 @@ function LeadForm({
                 </label>
 
                 <label className={styles.field}>
-                    <span>City / area</span>
+                    <span>City / Locality &amp; PIN code *</span>
                     <input
                         type="text"
                         value={city}
                         onChange={(event) => setCity(event.target.value)}
-                        placeholder="e.g. Dharmapuri, Anna Nagar"
+                        placeholder="e.g. Dharmapuri 636701 / Anna Nagar, Chennai"
                         required
                         maxLength={80}
                         autoComplete="address-level2"
@@ -664,7 +829,7 @@ function LeadForm({
                 </label>
 
                 <label className={styles.field}>
-                    <span>I&apos;m interested in</span>
+                    <span>Enquiry type</span>
                     <select value={topic} onChange={(event) => setTopic(event.target.value)}>
                         {TOPICS.map((option) => (
                             <option key={option} value={option}>
@@ -678,9 +843,9 @@ function LeadForm({
 
                 <button type="submit" className={styles.submitBtn} disabled={status === "saving"}>
                     {status === "saving" ? <Loader2 size={16} className={styles.spin} /> : <Phone size={16} />}
-                    {status === "saving" ? "Sending..." : "Request a callback"}
+                    {status === "saving" ? "Submitting..." : "Request Callback"}
                 </button>
-                <p className={styles.consent}>By submitting, you agree to be contacted about Airlink services.</p>
+                <p className={styles.consent}>By submitting, you consent to be contacted regarding Airlink services.</p>
             </form>
         </div>
     );
@@ -773,14 +938,14 @@ function ComplaintForm({
 
     if (status === "done" && receipt) {
         const waTicketUrl = `${WHATSAPP_BASE}?text=${encodeURIComponent(
-            `Hi Airlink Support, I raised Ticket ${receipt.ticketNumber} (${receipt.categoryLabel}) for ${city}. Mobile: ${mobile}.`
+            `Airlink Support Ticket ${receipt.ticketNumber} (${receipt.categoryLabel}) - Location: ${city}. Registered Mobile: ${mobile}.`
         )}`;
         return (
             <div className={styles.success}>
                 <div className={styles.successIcon}>
-                    <CheckCircle2 size={32} />
+                    <CheckCircle2 size={30} />
                 </div>
-                <h3>Support ticket logged!</h3>
+                <h3>Support Ticket Logged</h3>
                 <div className={styles.ticketBadgeBox}>
                     <span className={styles.ticketBadgeCode}>{receipt.ticketNumber}</span>
                     <button type="button" className={styles.copyBtn} onClick={() => void handleCopy()}>
@@ -795,7 +960,7 @@ function ComplaintForm({
                 <p>{receipt.slaText}</p>
                 {receipt.existingTicketNumber && (
                     <div className={styles.duplicateNotice}>
-                        Note: You also have a recent open ticket ({receipt.existingTicketNumber}) for this category. Our team has linked them automatically.
+                        Note: An existing open ticket ({receipt.existingTicketNumber}) was found for this category and has been linked automatically.
                     </div>
                 )}
                 <button
@@ -803,20 +968,20 @@ function ComplaintForm({
                     className={styles.secondaryBtn}
                     onClick={() => onTrackNow(receipt.ticketNumber, mobile.trim())}
                 >
-                    <Search size={14} /> Track this ticket
+                    <Search size={14} /> Track Ticket Status
                 </button>
                 <a href={waTicketUrl} target="_blank" rel="noopener noreferrer" className={styles.whatsappBtn}>
-                    <MessageCircle size={15} /> Escalate on WhatsApp
+                    <MessageSquare size={15} /> Follow Up on WhatsApp
                 </a>
                 <button type="button" className={styles.backLink} onClick={onBack}>
-                    Back to chat
+                    Return to chat
                 </button>
             </div>
         );
     }
 
     const waFallbackUrl = `${WHATSAPP_BASE}?text=${encodeURIComponent(
-        `Hi Airlink Support, I need help with ${getCategoryMeta(category).label} in ${city || "my area"}. ${description.slice(0, 200)}`
+        `Airlink Customer Care - Support enquiry (${getCategoryMeta(category).label}) in ${city || "my locality"}. ${description.slice(0, 200)}`
     )}`;
 
     return (
@@ -824,9 +989,9 @@ function ComplaintForm({
             <button type="button" className={styles.backLink} onClick={onBack}>
                 ← Back to chat
             </button>
-            <h3 className={styles.leadTitle}>Raise a Support Complaint</h3>
+            <h3 className={styles.leadTitle}>Raise a Support Ticket</h3>
             <p className={styles.leadSubtitle}>
-                Submit your issue directly to our Admin &amp; 24/7 NOC desk and receive a trackable Ticket Number.
+                Register your issue directly with our 24×7 Support &amp; NOC desk to receive a trackable Ticket Number.
             </p>
 
             <form className={styles.leadForm} onSubmit={handleSubmit}>
@@ -859,12 +1024,12 @@ function ComplaintForm({
 
                 <div className={styles.fieldRow}>
                     <label className={styles.field}>
-                        <span>Full name</span>
+                        <span>Full name *</span>
                         <input
                             type="text"
                             value={customerName}
                             onChange={(event) => setCustomerName(event.target.value)}
-                            placeholder="Your name"
+                            placeholder="Your full name"
                             required
                             maxLength={80}
                             autoComplete="name"
@@ -872,7 +1037,7 @@ function ComplaintForm({
                     </label>
 
                     <label className={styles.field}>
-                        <span>Registered mobile</span>
+                        <span>Registered mobile *</span>
                         <input
                             type="tel"
                             value={mobile}
@@ -888,7 +1053,7 @@ function ComplaintForm({
                 </div>
 
                 <label className={styles.field}>
-                    <span>City / Locality &amp; Landmark</span>
+                    <span>City / Locality &amp; Landmark *</span>
                     <input
                         type="text"
                         value={city}
@@ -901,11 +1066,11 @@ function ComplaintForm({
                 </label>
 
                 <label className={styles.field}>
-                    <span>Describe the issue</span>
+                    <span>Describe the issue *</span>
                     <textarea
                         value={description}
                         onChange={(event) => setDescription(event.target.value)}
-                        placeholder="e.g. Red LOS light blinking on router since morning, no internet..."
+                        placeholder="e.g. Red LOS light blinking on ONT since morning, no internet access..."
                         required
                         minLength={8}
                         maxLength={1500}
@@ -942,7 +1107,7 @@ function ComplaintForm({
                         <div>{errorMessage}</div>
                         <div className={styles.errorActionBar}>
                             <a href={waFallbackUrl} target="_blank" rel="noopener noreferrer">
-                                <MessageCircle size={12} /> WhatsApp Support
+                                <MessageSquare size={12} /> WhatsApp Support
                             </a>
                             <a href={`tel:${PHONE}`}>
                                 <Phone size={12} /> Call NOC
@@ -956,7 +1121,7 @@ function ComplaintForm({
                     {status === "saving" ? "Creating ticket..." : "Create Support Ticket"}
                 </button>
                 <p className={styles.consent}>
-                    Your recent AI chat troubleshooting context is automatically attached for our engineer.
+                    Recent conversation context is attached automatically for our engineering desk.
                 </p>
             </form>
         </div>
@@ -1010,16 +1175,16 @@ function TrackTicketView({
     return (
         <div>
             <button type="button" className={styles.backLink} onClick={onBack}>
-                ← Back to chat
+                ← Back
             </button>
             <h3 className={styles.leadTitle}>Track Support Ticket</h3>
             <p className={styles.leadSubtitle}>
-                Enter your Ticket Number and the registered 10-digit mobile number to view live updates.
+                Enter your Ticket Number and registered 10-digit mobile number to view current status updates.
             </p>
 
             <form className={styles.leadForm} onSubmit={handleLookup}>
                 <label className={styles.field}>
-                    <span>Ticket Number</span>
+                    <span>Ticket Number *</span>
                     <input
                         type="text"
                         value={ticketNumber}
@@ -1031,7 +1196,7 @@ function TrackTicketView({
                 </label>
 
                 <label className={styles.field}>
-                    <span>Registered mobile</span>
+                    <span>Registered mobile *</span>
                     <input
                         type="tel"
                         value={mobile}
@@ -1049,10 +1214,10 @@ function TrackTicketView({
                         <div>{error}</div>
                         <div className={styles.errorActionBar}>
                             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                                <MessageCircle size={12} /> WhatsApp Help
+                                <MessageSquare size={12} /> WhatsApp Support
                             </a>
                             <a href={`tel:${PHONE}`}>
-                                <Phone size={12} /> Call Support
+                                <Phone size={12} /> Call NOC
                             </a>
                         </div>
                     </div>
@@ -1084,7 +1249,7 @@ function TrackTicketView({
                         </div>
                         <div>
                             <dt>Assigned To</dt>
-                            <dd>{ticket.assignedTo || "24/7 NOC Queue"}</dd>
+                            <dd>{ticket.assignedTo || "24×7 NOC Queue"}</dd>
                         </div>
                         <div>
                             <dt>Last Updated</dt>
@@ -1096,7 +1261,7 @@ function TrackTicketView({
                         <strong>Support Update:</strong>{" "}
                         {ticket.publicNote ||
                             (ticket.status === "resolved" || ticket.status === "closed"
-                                ? "This ticket has been marked resolved. Contact us if the issue recurs."
+                                ? "This ticket has been marked resolved. Please contact us if the issue recurs."
                                 : "Your ticket is active in our support desk. Our team will update you shortly.")}
                     </div>
                 </div>
@@ -1104,7 +1269,7 @@ function TrackTicketView({
 
             <div style={{ marginTop: 14 }}>
                 <button type="button" className={styles.secondaryBtn} onClick={onRaiseNew}>
-                    <LifeBuoy size={14} /> Need to raise a new complaint?
+                    <LifeBuoy size={14} /> Raise a New Support Ticket
                 </button>
             </div>
         </div>
@@ -1113,14 +1278,13 @@ function TrackTicketView({
 
 export default function AiAssistant() {
     const [isOpen, setIsOpen] = useState(false);
-    const [messages, setMessages] = useState<ChatItem[]>([
-        { id: "welcome", role: "assistant", content: GREETING },
-    ]);
+    const [activeDepartment, setActiveDepartment] = useState<DepartmentId | null>(null);
+    const [panelView, setPanelView] = useState<PanelView>("menu");
+    const [messages, setMessages] = useState<ChatItem[]>([]);
     const [input, setInput] = useState("");
     const [isStreaming, setIsStreaming] = useState(false);
-    const [thinkingLabel, setThinkingLabel] = useState("Matching your usage…");
     const [error, setError] = useState<{ message: string; code?: string } | null>(null);
-    const [panelView, setPanelView] = useState<PanelView>("chat");
+    const [complaintKey, setComplaintKey] = useState(0);
     const [complaintPrefill, setComplaintPrefill] = useState<ComplaintPrefill>({
         category: "no_internet",
         priority: "medium",
@@ -1134,6 +1298,132 @@ export default function AiAssistant() {
     const listRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLTextAreaElement>(null);
     const abortRef = useRef<AbortController | null>(null);
+
+    const buildUserIssueSummary = useCallback(() => {
+        const userTurns = messages
+            .filter((m) => m.role === "user" && m.content.trim())
+            .slice(-3)
+            .map((m) => m.content.trim());
+        return userTurns.join(" — ").slice(0, 600);
+    }, [messages]);
+
+    const openComplaintForm = useCallback(
+        (category?: TicketCategory, priority?: TicketPriority, explicitDescription?: string) => {
+            const summary = explicitDescription?.trim() || buildUserIssueSummary();
+            const inferred = summary
+                ? inferCategoryFromText(summary)
+                : { category: "no_internet" as TicketCategory, priority: "medium" as TicketPriority };
+            const resolvedCategory = category ?? inferred.category;
+            const resolvedPriority = priority ?? inferred.priority;
+            setComplaintPrefill({
+                category: resolvedCategory,
+                priority: resolvedPriority,
+                description: summary,
+            });
+            setComplaintKey((count) => count + 1);
+            setPanelView("complaint");
+        },
+        [buildUserIssueSummary]
+    );
+
+    const openTrackView = useCallback((ticketNumber = "", mobile = "") => {
+        if (ticketNumber || mobile) {
+            setTrackPrefill({ ticketNumber, mobile });
+        }
+        setPanelView("track");
+    }, []);
+
+    const selectDepartment = useCallback((deptId: DepartmentId) => {
+        const dept = getDepartment(deptId);
+        setActiveDepartment(deptId);
+        setError(null);
+
+        const introMessage: ChatItem = {
+            id: newId(),
+            role: "assistant",
+            content: dept.intro,
+            timestamp: nowTimeLabel(),
+            isIntro: true,
+        };
+
+        setMessages((current) => {
+            const hasUserMessages = current.some((item) => item.role === "user");
+            return hasUserMessages ? [...current, introMessage] : [introMessage];
+        });
+
+        if (deptId === "business") {
+            setPanelView("business");
+        } else {
+            setPanelView("chat");
+        }
+    }, []);
+
+    // Shared contract listener: allows other sections (e.g. Speed Test) to open
+    // Customer Care directly to a specific view with optional complaint prefill.
+    useEffect(() => {
+        const handleOpenAssistant = (event: Event) => {
+            const detail = (event as CustomEvent<OpenAssistantDetail>).detail;
+            setIsOpen(true);
+
+            if (!detail || !detail.view) {
+                return;
+            }
+
+            if (detail.view === "complaint") {
+                const desc = typeof detail.description === "string" ? detail.description.trim() : "";
+                const inferred = desc
+                    ? inferCategoryFromText(desc)
+                    : { category: "no_internet" as TicketCategory, priority: "medium" as TicketPriority };
+                const resolvedCategory = isValidTicketCategory(detail.category)
+                    ? detail.category
+                    : inferred.category;
+                const resolvedPriority = isValidTicketPriority(detail.priority)
+                    ? detail.priority
+                    : getCategoryMeta(resolvedCategory).defaultPriority;
+
+                setActiveDepartment(resolvedCategory === "billing_payment" ? "billing" : "support");
+                setComplaintPrefill({
+                    category: resolvedCategory,
+                    priority: resolvedPriority,
+                    description: desc,
+                });
+                setComplaintKey((count) => count + 1);
+                setPanelView("complaint");
+                return;
+            }
+
+            if (detail.view === "track") {
+                setPanelView("track");
+                return;
+            }
+
+            if (detail.view === "business") {
+                selectDepartment("business");
+                return;
+            }
+
+            if (detail.view === "chat") {
+                setMessages((current) => {
+                    if (current.length > 0) return current;
+                    const defaultDept = getDepartment("support");
+                    return [
+                        {
+                            id: newId(),
+                            role: "assistant",
+                            content: defaultDept.intro,
+                            timestamp: nowTimeLabel(),
+                            isIntro: true,
+                        },
+                    ];
+                });
+                setActiveDepartment((current) => current ?? "support");
+                setPanelView("chat");
+            }
+        };
+
+        window.addEventListener("airlink:open-assistant", handleOpenAssistant);
+        return () => window.removeEventListener("airlink:open-assistant", handleOpenAssistant);
+    }, [selectDepartment]);
 
     useEffect(() => {
         if (!isOpen) return;
@@ -1158,45 +1448,25 @@ export default function AiAssistant() {
         if (node) node.scrollTop = node.scrollHeight;
     }, [messages, error, isStreaming]);
 
-    const buildUserIssueSummary = useCallback(() => {
-        const userTurns = messages
-            .filter((m) => m.role === "user" && m.content.trim())
-            .slice(-3)
-            .map((m) => m.content.trim());
-        return userTurns.join(" — ").slice(0, 600);
-    }, [messages]);
-
-    const openComplaintForm = useCallback(
-        (category?: TicketCategory, priority?: TicketPriority) => {
-            const summary = buildUserIssueSummary();
-            const inferred = summary ? inferCategoryFromText(summary) : { category: "no_internet" as TicketCategory, priority: "medium" as TicketPriority };
-            setComplaintPrefill({
-                category: category ?? inferred.category,
-                priority: priority ?? inferred.priority,
-                description: summary,
-            });
-            setPanelView("complaint");
-        },
-        [buildUserIssueSummary]
-    );
-
-    const openTrackView = useCallback((ticketNumber = "", mobile = "") => {
-        if (ticketNumber || mobile) {
-            setTrackPrefill({ ticketNumber, mobile });
-        }
-        setPanelView("track");
-    }, []);
-
     const updateMessage = useCallback(
         (
             id: string,
             content: string,
             planCard?: PlanRecommendation,
-            supportAction?: SupportActionHint
+            supportAction?: SupportActionHint,
+            showEscalation?: boolean
         ) => {
             setMessages((current) =>
                 current.map((message) =>
-                    message.id === id ? { ...message, content, planCard, supportAction } : message
+                    message.id === id
+                        ? {
+                              ...message,
+                              content,
+                              planCard,
+                              supportAction,
+                              showEscalation: showEscalation ?? message.showEscalation,
+                          }
+                        : message
                 )
             );
         },
@@ -1208,20 +1478,17 @@ export default function AiAssistant() {
             const text = rawText.trim();
             if (!text || isStreaming) return;
 
-            const lower = text.toLowerCase();
-            const activeLabel =
-                /\b(down|slow|red|los|complaint|ticket|support|bill|disconnect|router|not working|shift)\b/.test(
-                    lower
-                )
-                    ? "Checking troubleshooting steps…"
-                    : lower.includes("area") || lower.includes("coverage") || lower.includes("pincode")
-                      ? "Checking coverage…"
-                      : "Matching your usage…";
-            setThinkingLabel(activeLabel);
-
-            const userMessage: ChatItem = { id: newId(), role: "user", content: text };
+            const escalateNow = shouldTriggerEscalation(text, messages);
+            const sentTime = nowTimeLabel();
+            const userMessage: ChatItem = {
+                id: newId(),
+                role: "user",
+                content: text,
+                timestamp: sentTime,
+            };
             const assistantId = newId();
-            const history = [...messages.filter((message) => message.id !== "welcome"), userMessage]
+
+            const history = [...messages.filter((message) => !message.isIntro), userMessage]
                 .filter((message) => message.content.trim())
                 .slice(-10)
                 .map((message) => ({ role: message.role, content: message.content }));
@@ -1229,7 +1496,13 @@ export default function AiAssistant() {
             setMessages((current) => [
                 ...current,
                 userMessage,
-                { id: assistantId, role: "assistant", content: "" },
+                {
+                    id: assistantId,
+                    role: "assistant",
+                    content: "",
+                    timestamp: sentTime,
+                    showEscalation: escalateNow,
+                },
             ]);
             setInput("");
             setError(null);
@@ -1243,13 +1516,16 @@ export default function AiAssistant() {
                 const response = await fetch("/api/ai/assistant", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ messages: history }),
+                    body: JSON.stringify({
+                        messages: history,
+                        ...(activeDepartment ? { department: activeDepartment } : {}),
+                    }),
                     signal: controller.signal,
                 });
 
                 if (!response.ok) {
                     const data = await response.json().catch(() => ({}));
-                    const failure = new Error(data.error || "Something went wrong.");
+                    const failure = new Error(data.error || "Unable to process your request.");
                     (failure as Error & { code?: string }).code = data.code;
                     throw failure;
                 }
@@ -1290,7 +1566,8 @@ export default function AiAssistant() {
                                     assistantId,
                                     parsed.cleanText,
                                     parsed.supportAction ? undefined : detectPlanCard(parsed.cleanText),
-                                    parsed.supportAction
+                                    parsed.supportAction,
+                                    escalateNow
                                 );
                             }
                         } catch (parseError) {
@@ -1301,17 +1578,25 @@ export default function AiAssistant() {
                 }
 
                 if (!accumulated.trim()) {
-                    const fallback = buildLocalFallbackReply(text);
-                    updateMessage(assistantId, fallback.text, fallback.planCard, fallback.supportAction);
+                    const fallback = buildLocalFallbackReply(text, activeDepartment, escalateNow);
+                    updateMessage(
+                        assistantId,
+                        fallback.text,
+                        fallback.planCard,
+                        fallback.supportAction,
+                        escalateNow
+                    );
                 } else {
                     const parsed = parseAssistantActions(accumulated);
                     const finalAction =
-                        parsed.supportAction ?? inferFallbackSupportAction(text, parsed.cleanText);
+                        parsed.supportAction ??
+                        inferFallbackSupportAction(text, parsed.cleanText, activeDepartment);
                     updateMessage(
                         assistantId,
                         parsed.cleanText,
-                        finalAction ? undefined : detectPlanCard(parsed.cleanText),
-                        finalAction
+                        finalAction || escalateNow ? undefined : detectPlanCard(parsed.cleanText),
+                        finalAction,
+                        escalateNow
                     );
                 }
             } catch (requestError) {
@@ -1330,14 +1615,20 @@ export default function AiAssistant() {
                     typedError.code === "timeout" ||
                     !typedError.code
                 ) {
-                    const fallback = buildLocalFallbackReply(text);
-                    updateMessage(assistantId, fallback.text, fallback.planCard, fallback.supportAction);
+                    const fallback = buildLocalFallbackReply(text, activeDepartment, escalateNow);
+                    updateMessage(
+                        assistantId,
+                        fallback.text,
+                        fallback.planCard,
+                        fallback.supportAction,
+                        escalateNow
+                    );
                 } else {
                     setMessages((current) =>
                         current.filter((message) => message.id !== assistantId || message.content.trim())
                     );
                     setError({
-                        message: typedError.message || "Something went wrong. Please try again.",
+                        message: typedError.message || "Unable to complete your request. Please try again.",
                         code: typedError.code,
                     });
                 }
@@ -1346,7 +1637,7 @@ export default function AiAssistant() {
                 if (abortRef.current === controller) abortRef.current = null;
             }
         },
-        [isStreaming, messages, updateMessage]
+        [activeDepartment, isStreaming, messages, updateMessage]
     );
 
     const handleSubmit = (event: React.FormEvent) => {
@@ -1368,16 +1659,16 @@ export default function AiAssistant() {
 
     const transcript = (() => {
         const lines = messages
-            .filter((message) => message.id !== "welcome" && message.content.trim())
+            .filter((message) => !message.isIntro && message.content.trim())
             .slice(-8)
             .map(
                 (message) =>
-                    `${message.role === "user" ? "Customer" : "Airlink Assistant"}: ${message.content.trim()}`
+                    `${message.role === "user" ? "Customer" : SUPPORT_DESK.assistantLabel}: ${message.content.trim()}`
             );
         return (
             lines.length
                 ? lines.join("\n")
-                : "Customer opened the AI assistant directly."
+                : "Customer opened Airlink Customer Care directly."
         ).slice(0, 3500);
     })();
 
@@ -1389,7 +1680,8 @@ export default function AiAssistant() {
                 {
                     id: newId(),
                     role: "assistant",
-                    content: `Support ticket **${ticketNumber}** (${categoryLabel}) has been created and routed to our Admin & NOC team. You can track live updates anytime using your Ticket Number and mobile number.`,
+                    content: `Support ticket **${ticketNumber}** (${categoryLabel}) has been registered with our Support & NOC desk.\n• You may track live updates at any time using your Ticket Number and registered 10-digit mobile number.\nPlease select **Track Ticket Status** below whenever you wish to check progress.`,
+                    timestamp: nowTimeLabel(),
                     supportAction: { type: "track_ticket" },
                 },
             ]);
@@ -1397,32 +1689,46 @@ export default function AiAssistant() {
         []
     );
 
+    const handleBusinessQuoteSubmitted = useCallback((company: string, interest: string) => {
+        const businessDept = getDepartment("business");
+        setMessages((current) => [
+            ...current,
+            {
+                id: newId(),
+                role: "assistant",
+                content: `Your business quote request for **${company}** (${interest}) has been logged with our Enterprise desk.\n• First-response commitment: ${businessDept.sla} (${businessDept.hours}).\nPlease let us know if you have additional technical requirements to note.`,
+                timestamp: nowTimeLabel(),
+            },
+        ]);
+    }, []);
+
+    const activeDeptMeta = activeDepartment ? getDepartment(activeDepartment) : null;
+    const lastMessage = messages[messages.length - 1];
+    const showQuickReplies =
+        panelView === "chat" &&
+        Boolean(activeDeptMeta) &&
+        Boolean(lastMessage?.isIntro) &&
+        !error &&
+        !isStreaming;
+    const composerPlaceholder = activeDeptMeta?.placeholder ?? "Type your enquiry here";
+    const latestUserIssueSummary = buildUserIssueSummary();
+
     return (
         <div className={styles.themeScope}>
-            {/* Pulsing Yellow Ring FAB Launcher */}
+            {/* Corporate Navy Launcher Button */}
             <div className={styles.launcherWrap}>
                 <button
                     type="button"
                     className={`${styles.launcher} ${isOpen ? styles.launcherHidden : ""}`}
                     onClick={() => setIsOpen(true)}
                     aria-expanded={isOpen}
-                    aria-label="Open Airlink AI assistant"
+                    aria-label="Open Airlink Customer Care"
                 >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M4 5h16v11H9l-5 4z" />
-                        <path d="M8 10h8" />
-                    </svg>
+                    <span className={styles.launcherIcon} aria-hidden="true">
+                        <Headset size={18} />
+                    </span>
+                    <span className={styles.launcherLabel}>{SUPPORT_DESK.launcherLabel}</span>
                 </button>
-                {!isOpen && (
-                    <button
-                        type="button"
-                        onClick={() => setIsOpen(true)}
-                        className={styles.launcherBadge}
-                    >
-                        <span className={styles.badgeDot} aria-hidden="true" />
-                        <span>Airlink Support AI</span>
-                    </button>
-                )}
             </div>
 
             {/* Backdrop */}
@@ -1432,88 +1738,183 @@ export default function AiAssistant() {
                 aria-hidden="true"
             />
 
-            {/* Animated Chat Panel */}
+            {/* Corporate Customer Care Panel */}
             <section
                 className={`${styles.panel} ${!isOpen ? styles.panelClosed : ""}`}
                 role="dialog"
                 aria-modal="true"
                 aria-hidden={!isOpen}
-                aria-label="Airlink AI assistant"
+                aria-label={SUPPORT_DESK.name}
             >
                 <header className={styles.header}>
                     <div className={styles.logo} aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="#0A192F" strokeWidth="2.4" strokeLinecap="round">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#0A192F" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M3 12h4l3-7 4 14 3-7h4" />
                         </svg>
                     </div>
                     <div className={styles.headerMeta}>
-                        <b className={styles.title}>Airlink Assistant</b>
-                        <span className={styles.subtitle}>Plans, troubleshooting &amp; tickets</span>
+                        <b className={styles.title}>{SUPPORT_DESK.name}</b>
+                        <span className={styles.subtitle}>
+                            <i className={styles.statusDot} aria-hidden="true" />
+                            {SUPPORT_DESK.statusLine}
+                        </span>
                     </div>
                     <div className={styles.headerRight}>
-                        <div className={styles.live}>
-                            <i className={styles.liveDot} aria-hidden="true" />
-                            24/7
-                        </div>
-                        <a href={`tel:${PHONE}`} className={styles.iconButton} aria-label="Call Airlink">
+                        <a
+                            href={`tel:${PHONE}`}
+                            className={styles.iconButton}
+                            aria-label={`Call ${SUPPORT_DESK.name}`}
+                            title={`Call ${ESCALATION_CONTACTS.nocPhoneDisplay}`}
+                        >
                             <Phone size={15} />
                         </a>
-                        <button type="button" className={styles.iconButton} onClick={close} aria-label="Close chat">
+                        <button
+                            type="button"
+                            className={styles.iconButton}
+                            onClick={close}
+                            aria-label="Close Customer Care"
+                        >
                             <X size={17} />
                         </button>
                     </div>
                 </header>
 
-                {panelView === "lead" ? (
-                    <div className={styles.formArea}>
-                        <LeadForm transcript={transcript} onBack={() => setPanelView("chat")} />
+                {/* Active Department Bar */}
+                {panelView !== "menu" && (
+                    <div className={styles.deptBar}>
+                        <div className={styles.deptChip}>
+                            <span className={styles.deptChipDot} aria-hidden="true" />
+                            <span className={styles.deptChipLabel}>
+                                {activeDeptMeta ? activeDeptMeta.name : "Customer Care"}
+                            </span>
+                        </div>
+                        <button
+                            type="button"
+                            className={styles.changeDeptBtn}
+                            onClick={() => setPanelView("menu")}
+                        >
+                            Change department
+                        </button>
                     </div>
+                )}
+
+                {panelView === "menu" ? (
+                    <>
+                        <DepartmentMenu
+                            activeDepartment={activeDepartment}
+                            canReturnToChat={messages.length > 0}
+                            onSelectDepartment={selectDepartment}
+                            onTrackTicket={() => openTrackView()}
+                            onReturnToChat={() => setPanelView("chat")}
+                        />
+                        <p className={styles.disclaimer}>{SUPPORT_DESK.privacyNote}</p>
+                    </>
+                ) : panelView === "business" ? (
+                    <>
+                        <div className={styles.formArea}>
+                            <BusinessQuoteForm
+                                transcript={transcript}
+                                onBackToChat={() => setPanelView("chat")}
+                                onSubmitted={handleBusinessQuoteSubmitted}
+                            />
+                        </div>
+                        <p className={styles.disclaimer}>{SUPPORT_DESK.privacyNote}</p>
+                    </>
+                ) : panelView === "lead" ? (
+                    <>
+                        <div className={styles.formArea}>
+                            <LeadForm transcript={transcript} onBack={() => setPanelView("chat")} />
+                        </div>
+                        <p className={styles.disclaimer}>{SUPPORT_DESK.privacyNote}</p>
+                    </>
                 ) : panelView === "complaint" ? (
-                    <div className={styles.formArea}>
-                        <ComplaintForm
-                            prefill={complaintPrefill}
-                            transcript={transcript}
-                            onBack={() => setPanelView("chat")}
-                            onCreated={handleTicketCreated}
-                            onTrackNow={(tNo, mob) => openTrackView(tNo, mob)}
-                        />
-                    </div>
+                    <>
+                        <div className={styles.formArea}>
+                            <ComplaintForm
+                                key={complaintKey}
+                                prefill={complaintPrefill}
+                                transcript={transcript}
+                                onBack={() => setPanelView(messages.length > 0 ? "chat" : "menu")}
+                                onCreated={handleTicketCreated}
+                                onTrackNow={(tNo, mob) => openTrackView(tNo, mob)}
+                            />
+                        </div>
+                        <p className={styles.disclaimer}>{SUPPORT_DESK.privacyNote}</p>
+                    </>
                 ) : panelView === "track" ? (
-                    <div className={styles.formArea}>
-                        <TrackTicketView
-                            initialTicketNumber={trackPrefill.ticketNumber}
-                            initialMobile={trackPrefill.mobile}
-                            onBack={() => setPanelView("chat")}
-                            onRaiseNew={() => openComplaintForm()}
-                        />
-                    </div>
+                    <>
+                        <div className={styles.formArea}>
+                            <TrackTicketView
+                                initialTicketNumber={trackPrefill.ticketNumber}
+                                initialMobile={trackPrefill.mobile}
+                                onBack={() => setPanelView(messages.length > 0 ? "chat" : "menu")}
+                                onRaiseNew={() => openComplaintForm()}
+                            />
+                        </div>
+                        <p className={styles.disclaimer}>{SUPPORT_DESK.privacyNote}</p>
+                    </>
                 ) : (
                     <>
                         <div className={styles.messages} ref={listRef} aria-live="polite">
                             {messages.map((message, index) => {
                                 const isLast = index === messages.length - 1;
+                                const isAssistant = message.role === "assistant";
+                                const hideDuplicateRaiseCard =
+                                    Boolean(message.showEscalation) &&
+                                    message.supportAction?.type === "raise_ticket";
+
                                 return (
                                     <div
                                         key={message.id}
-                                        className={message.role === "user" ? styles.rowUser : styles.rowAssistant}
+                                        className={isAssistant ? styles.rowAssistant : styles.rowUser}
                                     >
+                                        <div
+                                            className={
+                                                isAssistant ? styles.msgMetaAssistant : styles.msgMetaUser
+                                            }
+                                        >
+                                            {isAssistant ? (
+                                                <>
+                                                    <span className={styles.avatarAssistant} aria-hidden="true">
+                                                        {SUPPORT_DESK.assistantInitials}
+                                                    </span>
+                                                    <span className={styles.senderName}>
+                                                        {SUPPORT_DESK.assistantLabel}
+                                                    </span>
+                                                    {message.timestamp && (
+                                                        <span className={styles.msgTime}>{message.timestamp}</span>
+                                                    )}
+                                                </>
+                                            ) : (
+                                                <>
+                                                    {message.timestamp && (
+                                                        <span className={styles.msgTime}>{message.timestamp}</span>
+                                                    )}
+                                                    <span className={styles.senderName}>You</span>
+                                                    <span className={styles.avatarUser} aria-hidden="true">
+                                                        YO
+                                                    </span>
+                                                </>
+                                            )}
+                                        </div>
+
                                         {message.content ? (
                                             <div
                                                 className={
-                                                    message.role === "user"
-                                                        ? styles.bubbleUser
-                                                        : styles.bubbleAssistant
+                                                    isAssistant
+                                                        ? styles.bubbleAssistant
+                                                        : styles.bubbleUser
                                                 }
                                             >
                                                 <div className={styles.bubbleText}>
                                                     {renderText(message.content)}
-                                                    {isStreaming && isLast && message.role === "assistant" && (
+                                                    {isStreaming && isLast && isAssistant && (
                                                         <span className={styles.cursor} />
                                                     )}
                                                 </div>
                                             </div>
                                         ) : (
-                                            <FiberTypingIndicator label={thinkingLabel} />
+                                            <TypingIndicator />
                                         )}
 
                                         {message.planCard && (
@@ -1523,11 +1924,30 @@ export default function AiAssistant() {
                                             />
                                         )}
 
-                                        {message.supportAction && !(isStreaming && isLast) && (
-                                            <SupportActionCard
-                                                action={message.supportAction}
-                                                onRaiseTicket={(cat, prio) => openComplaintForm(cat, prio)}
-                                                onTrackTicket={() => openTrackView()}
+                                        {message.supportAction &&
+                                            !hideDuplicateRaiseCard &&
+                                            !(isStreaming && isLast) && (
+                                                <SupportActionCard
+                                                    action={message.supportAction}
+                                                    onRaiseTicket={(cat, prio) => openComplaintForm(cat, prio)}
+                                                    onTrackTicket={() => openTrackView()}
+                                                    onOpenBusinessQuote={() => setPanelView("business")}
+                                                />
+                                            )}
+
+                                        {message.showEscalation && !(isStreaming && isLast) && (
+                                            <EscalationCard
+                                                issueSummary={latestUserIssueSummary}
+                                                onPriorityTicket={() => {
+                                                    const inferred = inferCategoryFromText(latestUserIssueSummary);
+                                                    openComplaintForm(
+                                                        inferred.category,
+                                                        "urgent",
+                                                        latestUserIssueSummary
+                                                            ? `Escalation: ${latestUserIssueSummary}`
+                                                            : ""
+                                                    );
+                                                }}
                                             />
                                         )}
                                     </div>
@@ -1539,41 +1959,36 @@ export default function AiAssistant() {
                                     <p>{error.message}</p>
                                     <div className={styles.errorActions}>
                                         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                                            <MessageCircle size={14} /> WhatsApp
+                                            <MessageSquare size={14} /> WhatsApp
                                         </a>
                                         <a href={`tel:${PHONE}`}>
-                                            <Phone size={14} /> Call
+                                            <Phone size={14} /> Call NOC
                                         </a>
                                     </div>
                                 </div>
                             )}
 
-                            {messages.length === 1 && !error && (
-                                <div className={styles.chips}>
-                                    {CHAT_SUGGESTIONS.map((suggestion) => (
+                            {showQuickReplies && activeDeptMeta && (
+                                <div className={styles.chips} aria-label="Suggested enquiries">
+                                    {activeDeptMeta.quickReplies.map((suggestion) => (
                                         <button
                                             key={suggestion}
                                             type="button"
                                             className={styles.chip}
-                                            onClick={() => void send(suggestion)}
+                                            onClick={() => {
+                                                if (
+                                                    activeDeptMeta.id === "business" &&
+                                                    suggestion === "Request a business quote"
+                                                ) {
+                                                    setPanelView("business");
+                                                    return;
+                                                }
+                                                void send(suggestion);
+                                            }}
                                         >
                                             {suggestion}
                                         </button>
                                     ))}
-                                    <button
-                                        type="button"
-                                        className={`${styles.chip} ${styles.chipSupport}`}
-                                        onClick={() => openComplaintForm()}
-                                    >
-                                        🎫 Raise a complaint
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className={styles.chip}
-                                        onClick={() => openTrackView()}
-                                    >
-                                        🔍 Track my ticket
-                                    </button>
                                 </div>
                             )}
                         </div>
@@ -1585,7 +2000,7 @@ export default function AiAssistant() {
                                 value={input}
                                 onChange={(event) => setInput(event.target.value)}
                                 onKeyDown={handleKeyDown}
-                                placeholder="Ask plans, Wi-Fi help, or issues…"
+                                placeholder={composerPlaceholder}
                                 maxLength={2000}
                                 aria-label="Your message"
                             />
@@ -1596,12 +2011,12 @@ export default function AiAssistant() {
                                 aria-label="Send message"
                             >
                                 {isStreaming ? (
-                                    <Loader2 size={18} className={styles.spin} />
+                                    <Loader2 size={17} className={styles.spin} />
                                 ) : (
                                     <svg
                                         viewBox="0 0 24 24"
-                                        width="18"
-                                        height="18"
+                                        width="17"
+                                        height="17"
                                         fill="none"
                                         stroke="#FACC15"
                                         strokeWidth="2.4"
@@ -1620,34 +2035,42 @@ export default function AiAssistant() {
                                 className={styles.complaintFooterBtn}
                                 onClick={() => openComplaintForm()}
                             >
-                                <Ticket size={12} /> Raise Complaint
+                                <Ticket size={12} aria-hidden="true" /> Raise Ticket
                             </button>
                             <button
                                 type="button"
                                 className={styles.trackFooterBtn}
                                 onClick={() => openTrackView()}
                             >
-                                <Search size={12} /> Track Ticket
+                                <Search size={12} aria-hidden="true" /> Track Ticket
                             </button>
-                            <button
-                                type="button"
-                                className={styles.expertButton}
-                                onClick={() => setPanelView("lead")}
-                            >
-                                <Phone size={12} /> Sales Callback
-                            </button>
+                            {activeDepartment === "business" ? (
+                                <button
+                                    type="button"
+                                    className={styles.expertButton}
+                                    onClick={() => setPanelView("business")}
+                                >
+                                    <Building2 size={12} aria-hidden="true" /> Business Quote
+                                </button>
+                            ) : (
+                                <button
+                                    type="button"
+                                    className={styles.expertButton}
+                                    onClick={() => setPanelView("lead")}
+                                >
+                                    <Phone size={12} aria-hidden="true" /> Sales Callback
+                                </button>
+                            )}
                             <a
                                 href={WHATSAPP_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={styles.footerLink}
                             >
-                                <MessageCircle size={12} /> WhatsApp
+                                <MessageSquare size={12} aria-hidden="true" /> WhatsApp
                             </a>
                         </div>
-                        <p className={styles.disclaimer}>
-                            AI replies may be inaccurate. Formal complaints receive a trackable Ticket ID.
-                        </p>
+                        <p className={styles.disclaimer}>{SUPPORT_DESK.privacyNote}</p>
                     </>
                 )}
             </section>

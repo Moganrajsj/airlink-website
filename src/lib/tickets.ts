@@ -101,6 +101,9 @@ export type SupportActionHint =
       }
     | {
           type: "track_ticket";
+      }
+    | {
+          type: "business_quote";
       };
 
 const VALID_CATEGORY_SET = new Set<string>(TICKET_CATEGORIES.map((c) => c.value));
@@ -215,7 +218,7 @@ export function inferCategoryFromText(text: string): {
 }
 
 const COMPLETE_ACTION_REGEX =
-    /\[\[ACTION:(RAISE_TICKET|TRACK_TICKET)(?:\|([a-z0-9_-]+))?(?:\|([a-z0-9_-]+))?\]\]/gi;
+    /\[\[ACTION:(RAISE_TICKET|TRACK_TICKET|BUSINESS_QUOTE)(?:\|([a-z0-9_-]+))?(?:\|([a-z0-9_-]+))?\]\]/gi;
 
 // Strips an incomplete trailing `[[ACTION...` tag during live SSE streaming so
 // visitors never see raw control syntax flash in the bubble.
@@ -233,6 +236,8 @@ export function parseAssistantActions(rawText: string): {
             const action = actionRaw.toUpperCase();
             if (action === "TRACK_TICKET") {
                 supportAction = { type: "track_ticket" };
+            } else if (action === "BUSINESS_QUOTE") {
+                supportAction = { type: "business_quote" };
             } else if (action === "RAISE_TICKET") {
                 const category: TicketCategory = isValidTicketCategory(catRaw?.toLowerCase())
                     ? (catRaw!.toLowerCase() as TicketCategory)

@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { getAiModelChain, isAiConfigured, streamChatCompletion, type AiMessage } from "@/lib/ai";
 import { buildSystemPrompt, getKnowledgeContext } from "@/lib/ai-knowledge";
+import { isDepartmentId, type DepartmentId } from "@/data/supportDesk";
 import { checkAiRateLimit } from "@/lib/rateLimiter";
 
 export const runtime = "nodejs";
@@ -143,20 +144,28 @@ export async function POST(request: NextRequest) {
         return jsonError(400, "invalid_request", "Invalid request body.");
     }
 
-    const history = parseMessages((payload as { messages?: unknown })?.messages);
+    const body = payload as { messages?: unknown; department?: unknown };
+    const history = parseMessages(body?.messages);
     if (!history) {
         return jsonError(400, "invalid_request", "Please send a valid conversation.");
     }
 
+    const department: DepartmentId | undefined = isDepartmentId(body?.department)
+        ? body.department
+        : undefined;
+
     if (!isAiConfigured()) {
-        return jsonError(503, "not_configured", "The AI assistant is being set up. Please use WhatsApp or call us for now.");
+        return jsonError(503, "not_configured", "Customer Care Assistant is temporarily unavailable. Please use WhatsApp or call +91 93445 84000.");
     }
 
     try {
         // Retrieve FAQ entries relevant to the latest visitor message only.
         const lastUserMessage = [...history].reverse().find((message) => message.role === "user")?.content ?? "";
         const context = await getKnowledgeContext(lastUserMessage);
-        const messages: AiMessage[] = [{ role: "system", content: buildSystemPrompt(context) }, ...history];
+        const messages: AiMessage[] = [
+            { role: "system", content: buildSystemPrompt(context, department) },
+            ...history,
+        ];
 
         const models = getAiModelChain();
         const deadline = Date.now() + TOTAL_BUDGET_MS;
