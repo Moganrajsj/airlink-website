@@ -95,7 +95,7 @@ export default function TiltedCard({
                     rotateY,
                     transformStyle: "preserve-3d"
                 }}
-                className={`relative w-full h-full transition-shadow duration-300 ${isHovered ? 'shadow-[0_30px_60px_-15px_rgba(251,191,36,0.15)] z-20 hover:border-[#FBBF24]/40' : 'shadow-none z-10'} ${className}`}
+                className={`relative w-full h-full transition-shadow duration-300 ${isHovered ? 'shadow-[0_30px_60px_-15px_rgba(250,204,21,0.15)] z-20 hover:border-[#FACC15]/40' : 'shadow-none z-10'} ${className}`}
             >
                 {/* Gloss overlay that moves with the mouse to catch "light" */}
                 <motion.div

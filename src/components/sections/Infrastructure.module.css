@@ -59,7 +59,7 @@
 .iconBox {
     width: 64px;
     height: 64px;
-    background: rgba(245, 255, 0, 0.1);
+    background: rgba(250, 204, 21, 0.1);
     color: var(--color-primary);
     border-radius: 12px;
     display: flex;

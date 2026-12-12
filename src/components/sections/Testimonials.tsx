@@ -24,7 +24,7 @@ const FALLBACK: Testimonial[] = [
 ];
 
 const TestimonialCard = ({ t }: { t: Testimonial }) => (
-    <div className="bg-[#FBBF24] p-10 md:p-12 rounded-[2.5rem] border border-[#FBBF24] shadow-[0_10px_40px_rgba(251,191,36,0.15)] relative w-[350px] md:w-[450px] flex-shrink-0 flex flex-col justify-between transition-all duration-300 hover:border-white/50 hover:shadow-[0_20px_60px_rgba(251,191,36,0.3)] group/card overflow-hidden">
+    <div className="bg-[#FACC15] p-10 md:p-12 rounded-[2.5rem] border border-[#FACC15] shadow-[0_10px_40px_rgba(250,204,21,0.15)] relative w-[350px] md:w-[450px] flex-shrink-0 flex flex-col justify-between transition-all duration-300 hover:border-white/50 hover:shadow-[0_20px_60px_rgba(250,204,21,0.3)] group/card overflow-hidden">
         <Quote size={60} className="absolute top-8 right-8 text-[#0A192F]/5 group-hover/card:text-[#0A192F]/10 transition-colors duration-500" />
 
         <div>
@@ -73,7 +73,7 @@ const Testimonials = () => {
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 bg-[#FF6F00]/5 text-[#FF6F00] px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.3em] mb-8 border border-[#FF6F00]/10"
+                        className="inline-flex items-center gap-2 bg-[#FACC15]/15 text-[#0A192F] px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.3em] mb-8 border border-[#FACC15]/30"
                     >
                         Community Trust
                     </motion.div>
@@ -83,7 +83,7 @@ const Testimonials = () => {
                         viewport={{ once: true }}
                         className="text-5xl md:text-7xl font-black text-[#1F2933] mb-8 tracking-tighter leading-[1.1]"
                     >
-                        Voices of <span className="text-[#FF6F00]">Airlink.</span>
+                        Voices of <span className="text-[#FACC15]">Airlink.</span>
                     </motion.h2>
                     <p className="text-[#1F2933]/50 font-medium text-xl leading-relaxed">
                         Join thousands of high-performance users who trust our fiber backbone for their digital success.

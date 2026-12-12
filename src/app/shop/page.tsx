@@ -165,12 +165,12 @@ const ProductCard = ({ product, type }: { product: any; type: 'cctv' | 'router' 
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="flex flex-col bg-white rounded-3xl border border-[#0A192F]/10 overflow-hidden hover:shadow-2xl hover:shadow-[#0A192F]/10 hover:border-[#FBBF24]/40 transition-all duration-300 group"
+        className="flex flex-col bg-white rounded-3xl border border-[#0A192F]/10 overflow-hidden hover:shadow-2xl hover:shadow-[#0A192F]/10 hover:border-[#FACC15]/40 transition-all duration-300 group"
     >
         {/* Image Area */}
         <div className="bg-white aspect-[4/3] sm:aspect-square p-2 flex flex-col items-center justify-center relative border-b border-[#0A192F]/10 overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-transparent to-[#0A192F]/05 group-hover:opacity-0 transition-opacity" />
-            <div className="absolute inset-0 bg-gradient-to-br from-[#FBBF24]/05 to-[#0A192F]/05 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#FACC15]/05 to-[#0A192F]/05 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
             <div className="relative w-full h-full z-10 p-4 transform group-hover:scale-105 transition-transform duration-500">
                 <Image 
@@ -182,14 +182,14 @@ const ProductCard = ({ product, type }: { product: any; type: 'cctv' | 'router' 
             </div>
 
             {/* Brand Badge */}
-            <span className="absolute top-4 left-4 bg-[#0A192F] text-[#FBBF24] text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow z-20">
+            <span className="absolute top-4 left-4 bg-[#0A192F] text-[#FACC15] text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow z-20">
                 {type === 'cctv' ? 'Hikvision' : 'TP-Link'}
             </span>
         </div>
 
         {/* Content */}
         <div className="p-6 flex flex-col flex-grow">
-            <h3 className="text-base font-black text-[#0A192F] mb-2 leading-tight line-clamp-2 min-h-[2.5rem] group-hover:text-[#FBBF24] transition-colors">
+            <h3 className="text-base font-black text-[#0A192F] mb-2 leading-tight line-clamp-2 min-h-[2.5rem] group-hover:text-[#FACC15] transition-colors">
                 {product.name}
             </h3>
             <p className="text-xs text-[#0A192F]/50 font-medium mb-4 line-clamp-2">
@@ -201,7 +201,7 @@ const ProductCard = ({ product, type }: { product: any; type: 'cctv' | 'router' 
                 <ul className="space-y-1.5 mb-6 text-[11px] text-[#0A192F]/60 font-medium">
                     {product.features.map((feature: string, idx: number) => (
                         <li key={idx} className="flex items-start gap-2">
-                            <CheckCircle2 size={11} className="text-[#FBBF24] mt-0.5 shrink-0" />
+                            <CheckCircle2 size={11} className="text-[#FACC15] mt-0.5 shrink-0" />
                             <span className="line-clamp-1" title={feature}>{feature}</span>
                         </li>
                     ))}
@@ -217,7 +217,7 @@ const ProductCard = ({ product, type }: { product: any; type: 'cctv' | 'router' 
 
                 <Link
                     href={`/contact?product=${encodeURIComponent(product.name)}`}
-                    className="w-full py-3 px-4 bg-[#0A192F] hover:bg-[#FBBF24] text-white hover:text-[#0A192F] text-xs font-black rounded-xl flex items-center justify-center gap-2 transition-all uppercase tracking-wider"
+                    className="w-full py-3 px-4 bg-[#0A192F] hover:bg-[#FACC15] text-white hover:text-[#0A192F] text-xs font-black rounded-xl flex items-center justify-center gap-2 transition-all uppercase tracking-wider"
                 >
                     Enquire Now <MessageSquare size={14} />
                 </Link>
@@ -242,13 +242,13 @@ export default function ShopPage() {
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            <div className="inline-flex items-center gap-3 py-2 px-5 sm:px-6 rounded-full bg-[#FBBF24]/10 text-[#FBBF24] uppercase text-xs font-black tracking-[0.16em] sm:tracking-[0.2em] mb-5 sm:mb-6 border border-[#FBBF24]/20">
-                                <span className="w-2 h-2 rounded-full bg-[#FBBF24] animate-pulse" />
+                            <div className="inline-flex items-center gap-3 py-2 px-5 sm:px-6 rounded-full bg-[#FACC15]/10 text-[#FACC15] uppercase text-xs font-black tracking-[0.16em] sm:tracking-[0.2em] mb-5 sm:mb-6 border border-[#FACC15]/20">
+                                <span className="w-2 h-2 rounded-full bg-[#FACC15] animate-pulse" />
                                 Airlink Device Store
                             </div>
                             <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-[#0A192F] mb-4 sm:mb-6 tracking-tight leading-[1.08]">
                                 Premium Devices for <br />
-                                <span className="text-[#FBBF24]">Smart Connectivity.</span>
+                                <span className="text-[#FACC15]">Smart Connectivity.</span>
                             </h1>
                             <p className="text-base sm:text-xl text-[#0A192F]/55 max-w-2xl font-medium leading-relaxed mb-8 sm:mb-10">
                                 Handpicked TP-Link routers and Hikvision CCTV security systems to upgrade your home or office infrastructure.
@@ -308,16 +308,16 @@ export default function ShopPage() {
             </section>
 
             {/* Footer CTA */}
-            <section className="py-14 md:py-24 bg-[#FBBF24] relative overflow-hidden">
+            <section className="py-14 md:py-24 bg-[#FACC15] relative overflow-hidden">
                 <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: 'repeating-linear-gradient(-45deg, #0A192F 0px, #0A192F 1px, transparent 1px, transparent 24px)' }} />
                 <div className="container mx-auto px-4 sm:px-6 relative z-10">
                     <div className="bg-[#0A192F] rounded-3xl md:rounded-[4rem] p-7 sm:p-14 md:p-24 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-8 md:gap-12">
                         <div className="max-w-2xl">
-                            <div className="inline-flex items-center gap-2 py-1.5 px-4 sm:px-5 rounded-full bg-[#FBBF24]/10 text-[#FBBF24] text-xs font-black uppercase tracking-[0.16em] sm:tracking-[0.2em] mb-4 sm:mb-6 border border-[#FBBF24]/20">
+                            <div className="inline-flex items-center gap-2 py-1.5 px-4 sm:px-5 rounded-full bg-[#FACC15]/10 text-[#FACC15] text-xs font-black uppercase tracking-[0.16em] sm:tracking-[0.2em] mb-4 sm:mb-6 border border-[#FACC15]/20">
                                 <ShieldCheck size={14} /> Expert Advice
                             </div>
                             <h2 className="text-2xl sm:text-4xl md:text-6xl font-black text-white mb-4 tracking-tight leading-tight uppercase">
-                                Need Help Choosing the <span className="text-[#FBBF24]">Right Device?</span>
+                                Need Help Choosing the <span className="text-[#FACC15]">Right Device?</span>
                             </h2>
                             <p className="text-white/65 text-sm sm:text-base md:text-lg font-medium">
                                 Contact our experts to find the best CCTV cameras and WiFi routers for your home or office.
@@ -325,7 +325,7 @@ export default function ShopPage() {
                         </div>
                         <Link
                             href="/contact"
-                            className="w-full md:w-auto justify-center bg-[#FBBF24] text-[#0A192F] px-7 sm:px-12 py-4 sm:py-6 rounded-2xl sm:rounded-3xl font-black uppercase tracking-[0.16em] sm:tracking-[0.2em] text-xs sm:text-sm hover:scale-105 transition-transform duration-300 shadow-2xl shadow-[#0A192F]/50 flex items-center gap-3 whitespace-nowrap"
+                            className="w-full md:w-auto justify-center bg-[#FACC15] text-[#0A192F] px-7 sm:px-12 py-4 sm:py-6 rounded-2xl sm:rounded-3xl font-black uppercase tracking-[0.16em] sm:tracking-[0.2em] text-xs sm:text-sm hover:scale-105 transition-transform duration-300 shadow-2xl shadow-[#0A192F]/50 flex items-center gap-3 whitespace-nowrap"
                         >
                             Talk to Our Experts <ArrowRight size={18} />
                         </Link>

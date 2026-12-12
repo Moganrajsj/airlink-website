@@ -26,7 +26,7 @@ function TrendChart({ points }: { points: IntelligenceMetrics["trends"] }) {
                             className="group relative flex-1 min-w-[4px] h-full flex flex-col justify-end"
                             title={`${point.date}: ${point.total} lead${point.total === 1 ? "" : "s"}, ${point.spam} spam, ${point.converted} converted`}
                         >
-                            <div className="w-full rounded-t-sm bg-[#FBBF24]/70" style={{ height: `${totalHeight}%` }}>
+                            <div className="w-full rounded-t-sm bg-[#FACC15]/70" style={{ height: `${totalHeight}%` }}>
                                 <div className="w-full bg-red-500/80 rounded-t-sm" style={{ height: `${(spamHeight / totalHeight) * 100}%` }} />
                             </div>
                         </div>
@@ -39,7 +39,7 @@ function TrendChart({ points }: { points: IntelligenceMetrics["trends"] }) {
                 <span>{points[points.length - 1]?.date}</span>
             </div>
             <div className="flex items-center gap-4 mt-2 text-[10px] font-bold text-white/40">
-                <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-[#FBBF24]/70" /> Leads</span>
+                <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-[#FACC15]/70" /> Leads</span>
                 <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-red-500/80" /> Spam / invalid</span>
             </div>
         </div>
@@ -133,7 +133,7 @@ export default function OverviewPanel({ metrics }: { metrics: IntelligenceMetric
                             <p className="text-sm font-black text-white">Lead volume, last 30 days</p>
                             <p className="text-[10px] text-white/30 mt-0.5">Counted from real submission timestamps. Spam is shown in red inside each day.</p>
                         </div>
-                        <TrendingUp size={16} className="text-[#FBBF24]" />
+                        <TrendingUp size={16} className="text-[#FACC15]" />
                     </div>
                     <TrendChart points={metrics.trends} />
                 </div>
@@ -142,7 +142,7 @@ export default function OverviewPanel({ metrics }: { metrics: IntelligenceMetric
                 <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                     <div className="flex items-center justify-between mb-3">
                         <p className="text-sm font-black text-white">Review quality</p>
-                        <Activity size={16} className="text-[#FBBF24]" />
+                        <Activity size={16} className="text-[#FACC15]" />
                     </div>
                     <MetricRow
                         label="False-positive rate"
@@ -198,11 +198,11 @@ export default function OverviewPanel({ metrics }: { metrics: IntelligenceMetric
                 <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                     <p className="text-sm font-black text-white mb-3">AI quota</p>
                     <div className="flex items-baseline gap-2 mb-2">
-                        <span className="text-3xl font-black text-[#FBBF24] tabular-nums">{aiUsage.requests}</span>
+                        <span className="text-3xl font-black text-[#FACC15] tabular-nums">{aiUsage.requests}</span>
                         <span className="text-xs font-bold text-white/40">/ {aiUsage.limit} free requests today</span>
                     </div>
                     <div className="h-2 rounded-full bg-white/10 overflow-hidden">
-                        <div className="h-full bg-[#FBBF24]" style={{ width: `${Math.min(100, (aiUsage.requests / Math.max(1, aiUsage.limit)) * 100)}%` }} />
+                        <div className="h-full bg-[#FACC15]" style={{ width: `${Math.min(100, (aiUsage.requests / Math.max(1, aiUsage.limit)) * 100)}%` }} />
                     </div>
                     <p className="text-[10px] text-white/30 mt-3 leading-relaxed">
                         Rule-based scoring is unlimited and always runs. The free LLM only adds a summary and next action when quota allows.

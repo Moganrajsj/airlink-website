@@ -39,7 +39,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <ul key={i} className="space-y-3 mb-6">
             {block.split('\n').map((item, j) => (
               <li key={j} className="flex items-start gap-3 text-[#0A192F]/70 font-medium leading-relaxed">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#FBBF24] mt-2.5 flex-shrink-0" />
+                <div className="w-1.5 h-1.5 rounded-full bg-[#FACC15] mt-2.5 flex-shrink-0" />
                 <span>{item.replace('- ', '')}</span>
               </li>
             ))}
@@ -82,9 +82,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Breadcrumbs */}
         <div className="flex flex-wrap items-center gap-2 text-[10px] font-black text-[#0A192F]/45 uppercase tracking-widest mb-8 sm:mb-12">
-          <Link href="/" className="hover:text-[#FBBF24] transition-colors">Home</Link>
+          <Link href="/" className="hover:text-[#FACC15] transition-colors">Home</Link>
           <ChevronRight size={10} />
-          <Link href="/blogs" className="hover:text-[#FBBF24] transition-colors">Blogs</Link>
+          <Link href="/blogs" className="hover:text-[#FACC15] transition-colors">Blogs</Link>
           <ChevronRight size={10} />
           <span className="text-[#0A192F]/80">Post Details</span>
         </div>
@@ -98,7 +98,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
             <div className="flex flex-wrap items-center gap-6 py-6 border-y border-[#0A192F]/05">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-[#FBBF24] flex items-center justify-center text-[#0A192F] font-black text-lg">
+                <div className="w-12 h-12 rounded-full bg-[#FACC15] flex items-center justify-center text-[#0A192F] font-black text-lg">
                   A
                 </div>
                 <div>
@@ -111,10 +111,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
               <div className="flex items-center gap-4 text-[10px] font-black text-[#0A192F]/40 uppercase tracking-widest">
                 <span className="flex items-center gap-1.5">
-                  <Calendar size={14} className="text-[#FBBF24]" /> {post.date}
+                  <Calendar size={14} className="text-[#FACC15]" /> {post.date}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Clock size={14} className="text-[#FBBF24]" /> 5 min read
+                  <Clock size={14} className="text-[#FACC15]" /> 5 min read
                 </span>
               </div>
             </div>
@@ -139,18 +139,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           {/* Post Footer / CTA */}
           <div className="bg-[#0A192F] rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-12 text-white relative overflow-hidden mb-12 sm:mb-20 shadow-2xl group">
-             <div className="absolute top-0 right-0 w-64 h-64 bg-[#FBBF24]/10 rounded-full blur-3xl -mr-32 -mt-32 transition-transform duration-700 group-hover:scale-150" />
+             <div className="absolute top-0 right-0 w-64 h-64 bg-[#FACC15]/10 rounded-full blur-3xl -mr-32 -mt-32 transition-transform duration-700 group-hover:scale-150" />
              
              <div className="relative z-10">
                 <h3 className="text-2xl md:text-3xl font-black mb-6 tracking-tight">Need a Connection Today?</h3>
                 <div className="flex flex-col md:flex-row gap-6 mb-10">
                     <a href="tel:+919344584000" className="flex items-center gap-4 group/item">
-                        <div className="w-12 h-12 rounded-2xl bg-[#FBBF24] flex items-center justify-center text-[#0A192F] transition-transform group-hover/item:scale-110">
+                        <div className="w-12 h-12 rounded-2xl bg-[#FACC15] flex items-center justify-center text-[#0A192F] transition-transform group-hover/item:scale-110">
                             <Phone size={20} />
                         </div>
                         <div>
                             <p className="text-[10px] font-black uppercase tracking-widest text-white/40">Call Us Now</p>
-                            <p className="text-lg font-black text-[#FBBF24] tracking-tight">+91 93445 84000</p>
+                            <p className="text-lg font-black text-[#FACC15] tracking-tight">+91 93445 84000</p>
                         </div>
                     </a>
                     <a href="https://www.srirambroadband.com" className="flex items-center gap-4 group/item">
@@ -165,13 +165,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-10 border-t border-white/10">
-                    <Link href="/" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-[#FBBF24] transition-colors">
+                    <Link href="/" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-[#FACC15] transition-colors">
                         Home <ExternalLink size={12} />
                     </Link>
-                    <Link href="/plans" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-[#FBBF24] transition-colors">
+                    <Link href="/plans" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-[#FACC15] transition-colors">
                         View Plans <ExternalLink size={12} />
                     </Link>
-                    <Link href="/contact" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-[#FBBF24] transition-colors">
+                    <Link href="/contact" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-[#FACC15] transition-colors">
                         Contact <ExternalLink size={12} />
                     </Link>
                 </div>

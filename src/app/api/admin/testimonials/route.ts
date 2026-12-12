@@ -17,7 +17,7 @@ export async function GET() {
             status: Boolean(r.isActive),
             person: r.person || r.name,
             city: r.city || 'Tamil Nadu',
-            color: r.color || '#FBBF24',
+            color: r.color || '#FACC15',
         })));
     } catch {
         return NextResponse.json({ error: 'Failed to load testimonials.' }, { status: 500 });
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
             city: data.city || 'Tamil Nadu',
             tag: data.tag || '',
             metric: data.metric || '',
-            color: data.color || '#FBBF24'
+            color: data.color || '#FACC15'
         };
 
         if (data.id) {

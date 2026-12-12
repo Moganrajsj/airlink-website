@@ -37,7 +37,7 @@ export default function HeroBanner({ banner }: HeroBannerProps) {
                         {banner.title.split(" ").map((word, i) => (
                             <React.Fragment key={i}>
                                 {i === banner.title.split(" ").length - 1 ? (
-                                    <span className="text-[#FBBF24] drop-shadow-[0_0_20px_rgba(251,191,36,0.2)]">{word}</span>
+                                    <span className="text-[#FACC15] drop-shadow-[0_0_20px_rgba(250,204,21,0.2)]">{word}</span>
                                 ) : (
                                     `${word} `
                                 )}
@@ -66,7 +66,7 @@ export default function HeroBanner({ banner }: HeroBannerProps) {
                         {banner.ctaText && banner.ctaLink && (
                             <Link
                                 href={banner.ctaLink}
-                                className="bg-[#FBBF24] text-[#0A192F] py-4 px-10 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-white transition-all transform hover:-translate-y-1 shadow-[0_10px_30px_rgba(251,191,36,0.3)] flex items-center gap-2"
+                                className="bg-[#FACC15] text-[#0A192F] py-4 px-10 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-white transition-all transform hover:-translate-y-1 shadow-[0_10px_30px_rgba(250,204,21,0.3)] flex items-center gap-2"
                             >
                                 {banner.ctaText} <ArrowUpRight size={18} />
                             </Link>

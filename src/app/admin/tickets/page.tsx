@@ -24,7 +24,7 @@ export default async function AdminTicketsPage({
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                     <div>
-                        <div className="inline-flex items-center gap-2 text-[#FBBF24] text-xs font-black uppercase tracking-widest mb-1">
+                        <div className="inline-flex items-center gap-2 text-[#FACC15] text-xs font-black uppercase tracking-widest mb-1">
                             <LifeBuoy size={14} /> 24/7 NOC &amp; Customer Support
                         </div>
                         <h1 className="text-3xl font-black tracking-tight">Support Tickets</h1>
@@ -38,7 +38,7 @@ export default async function AdminTicketsPage({
                                 {stats.urgent} Urgent
                             </span>
                         )}
-                        <span className="px-3 py-1.5 rounded-full bg-[#FBBF24]/20 text-[#FBBF24] text-xs font-black uppercase tracking-widest">
+                        <span className="px-3 py-1.5 rounded-full bg-[#FACC15]/20 text-[#FACC15] text-xs font-black uppercase tracking-widest">
                             {stats.total} Total Tickets
                         </span>
                     </div>
@@ -49,7 +49,7 @@ export default async function AdminTicketsPage({
                     <div className="rounded-2xl bg-white/5 border border-white/10 p-5">
                         <div className="flex items-center justify-between text-white/50 text-xs font-bold uppercase tracking-wider mb-2">
                             <span>Open Queue</span>
-                            <Clock size={16} className="text-[#FBBF24]" />
+                            <Clock size={16} className="text-[#FACC15]" />
                         </div>
                         <p className="text-3xl font-black tabular-nums text-white">{stats.open}</p>
                         <p className="text-[11px] text-white/40 mt-1">Awaiting assignment or action</p>
@@ -90,17 +90,17 @@ export default async function AdminTicketsPage({
                 {/* Graceful DB-offline notice */}
                 {showDbBanner && (
                     <div className="mb-6 rounded-2xl border border-amber-400/40 bg-amber-500/10 p-5 flex items-start gap-3">
-                        <Database size={20} className="text-[#FBBF24] shrink-0 mt-0.5" />
+                        <Database size={20} className="text-[#FACC15] shrink-0 mt-0.5" />
                         <div className="text-sm text-amber-100/90 space-y-1">
-                            <p className="font-bold text-[#FBBF24]">
+                            <p className="font-bold text-[#FACC15]">
                                 MySQL database is currently offline or the SupportTicket table has not been migrated yet.
                             </p>
                             <p className="text-xs text-white/70">
                                 Once MySQL is running, apply the additive migration with{" "}
-                                <code className="px-1.5 py-0.5 rounded bg-black/40 text-[#FBBF24]">
+                                <code className="px-1.5 py-0.5 rounded bg-black/40 text-[#FACC15]">
                                     npx prisma db execute --file prisma/sql/20261211_support_tickets.sql --schema prisma/schema.prisma
                                 </code>{" "}
-                                or <code className="px-1.5 py-0.5 rounded bg-black/40 text-[#FBBF24]">npx prisma db push</code>.
+                                or <code className="px-1.5 py-0.5 rounded bg-black/40 text-[#FACC15]">npx prisma db push</code>.
                             </p>
                         </div>
                     </div>

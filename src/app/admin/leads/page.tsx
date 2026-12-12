@@ -36,7 +36,7 @@ export default async function AdminLeadsPage({
                                 </span>
                             </>
                         )}
-                        <span className="px-3 py-1 rounded-full bg-[#FBBF24]/20 text-[#FBBF24] text-xs font-black uppercase tracking-widest">
+                        <span className="px-3 py-1 rounded-full bg-[#FACC15]/20 text-[#FACC15] text-xs font-black uppercase tracking-widest">
                             {leads.length} Leads
                         </span>
                     </div>

@@ -58,7 +58,7 @@ const Features = () => {
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="inline-block bg-[#FBBF24]/10 text-[#0A192F] uppercase text-[10px] font-black tracking-[0.25em] sm:tracking-[0.3em] py-2 px-5 sm:px-6 rounded-full mb-4 md:mb-6 border border-[#FBBF24]/20"
+                        className="inline-block bg-[#FACC15]/10 text-[#0A192F] uppercase text-[10px] font-black tracking-[0.25em] sm:tracking-[0.3em] py-2 px-5 sm:px-6 rounded-full mb-4 md:mb-6 border border-[#FACC15]/20"
                     >
                         Why Choose Us
                     </motion.div>
@@ -69,7 +69,7 @@ const Features = () => {
                         className="text-3xl sm:text-5xl md:text-7xl font-black text-[#0A192F] mb-4 md:mb-6 tracking-tighter uppercase leading-[1.05]"
                     >
                         Enterprise-Grade Infrastructure <br className="hidden md:block" />
-                        <span className="text-[#FBBF24]">Delivered to You.</span>
+                        <span className="text-[#FACC15]">Delivered to You.</span>
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
@@ -95,14 +95,14 @@ const Features = () => {
                                 whileHover={{ y: -8 }}
                                 className={`p-5 sm:p-6 md:p-10 rounded-2xl sm:rounded-[2rem] md:rounded-[3rem] transition-all duration-500 group cursor-default ${
                                     isBlue 
-                                    ? "bg-[#0A192F] border border-[#0A192F] shadow-[0_20px_40px_rgba(10,25,47,0.22)] hover:border-[#FBBF24]/30" 
-                                    : "bg-white/80 backdrop-blur-md border border-gray-100 shadow-[0_8px_32px_rgba(10,25,47,0.04)] hover:shadow-2xl hover:border-[#FBBF24]/30"
+                                    ? "bg-[#0A192F] border border-[#0A192F] shadow-[0_20px_40px_rgba(10,25,47,0.22)] hover:border-[#FACC15]/30" 
+                                    : "bg-white/80 backdrop-blur-md border border-gray-100 shadow-[0_8px_32px_rgba(10,25,47,0.04)] hover:shadow-2xl hover:border-[#FACC15]/30"
                                 }`}
                             >
                                 <div className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl md:rounded-[1.5rem] flex items-center justify-center mb-4 sm:mb-6 md:mb-8 transition-all duration-500 shadow-lg ${
                                     isBlue 
-                                    ? "bg-[#FBBF24] group-hover:bg-white shadow-[#FBBF24]/20 group-hover:shadow-white/20" 
-                                    : "bg-[#0A192F] group-hover:bg-[#FBBF24] shadow-[#0A192F]/10 group-hover:shadow-[#FBBF24]/20"
+                                    ? "bg-[#FACC15] group-hover:bg-white shadow-[#FACC15]/20 group-hover:shadow-white/20" 
+                                    : "bg-[#0A192F] group-hover:bg-[#FACC15] shadow-[#0A192F]/10 group-hover:shadow-[#FACC15]/20"
                                 }`}>
                                     {React.cloneElement(feature.icon as React.ReactElement<any>, {
                                         className: isBlue ? "text-[#0A192F] transition-colors duration-500" : "text-white group-hover:text-[#0A192F] transition-colors duration-500"

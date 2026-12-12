@@ -9,7 +9,7 @@ import TrueFocus from '../animations/TrueFocus';
 
 const CTA = () => {
     return (
-        <section className="py-16 md:py-28 bg-[#FBBF24] relative overflow-hidden" id="cta">
+        <section className="py-16 md:py-28 bg-[#FACC15] relative overflow-hidden" id="cta">
             <YellowAccentBg />
 
             <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center">

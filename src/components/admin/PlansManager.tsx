@@ -151,7 +151,7 @@ export default function PlansManager({ initialPlans }: { initialPlans: Plan[] })
                     <h1 className="text-3xl font-black text-[#0A192F] tracking-tight">Broadband Plans</h1>
                     <p className="text-[#0A192F]/40 text-sm mt-1">Changes apply to the live website instantly</p>
                 </div>
-                <button onClick={openCreate} className="flex items-center gap-2 px-5 py-2.5 bg-[#FBBF24] hover:bg-[#0A192F] hover:text-white text-[#0A192F] font-black text-sm rounded-xl transition-all">
+                <button onClick={openCreate} className="flex items-center gap-2 px-5 py-2.5 bg-[#FACC15] hover:bg-[#0A192F] hover:text-white text-[#0A192F] font-black text-sm rounded-xl transition-all">
                     <Plus size={16} /> Add Plan
                 </button>
             </div>
@@ -163,7 +163,7 @@ export default function PlansManager({ initialPlans }: { initialPlans: Plan[] })
                     return (
                         <div key={plan.id} className={`rounded-2xl border p-5 bg-white relative ${plan.status ? 'border-gray-200' : 'border-gray-100 opacity-50'}`}>
                             {plan.tag && (
-                                <span className="absolute top-4 right-4 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-full bg-[#FBBF24]/20 text-[#92400e]">{plan.tag}</span>
+                                <span className="absolute top-4 right-4 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-full bg-[#FACC15]/25 text-[#854D0E]">{plan.tag}</span>
                             )}
                             <div className="flex items-center gap-2 mb-3">
                                 <div className="w-8 h-8 rounded-lg bg-[#0A192F]/10 flex items-center justify-center">
@@ -214,7 +214,7 @@ export default function PlansManager({ initialPlans }: { initialPlans: Plan[] })
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">Plan Title</label>
                                 <input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
                                     placeholder="e.g. 100 Mbps"
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]" />
                             </div>
 
                             {/* Speed */}
@@ -222,7 +222,7 @@ export default function PlansManager({ initialPlans }: { initialPlans: Plan[] })
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">Speed (Mbps)</label>
                                 <input type="number" value={form.speed} onChange={e => setForm(f => ({ ...f, speed: e.target.value }))}
                                     placeholder="100"
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]" />
                             </div>
 
                             {/* Price */}
@@ -230,7 +230,7 @@ export default function PlansManager({ initialPlans }: { initialPlans: Plan[] })
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">Price (₹/month)</label>
                                 <input type="number" value={form.price} onChange={e => setForm(f => ({ ...f, price: e.target.value }))}
                                     placeholder="799"
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]" />
                             </div>
 
                             {/* Tag */}
@@ -238,7 +238,7 @@ export default function PlansManager({ initialPlans }: { initialPlans: Plan[] })
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">Tag (optional)</label>
                                 <input value={form.tag} onChange={e => setForm(f => ({ ...f, tag: e.target.value }))}
                                     placeholder="Most Popular"
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]" />
                             </div>
 
                             {/* Support */}
@@ -246,7 +246,7 @@ export default function PlansManager({ initialPlans }: { initialPlans: Plan[] })
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">Support</label>
                                 <input value={form.support} onChange={e => setForm(f => ({ ...f, support: e.target.value }))}
                                     placeholder="24/7 Online Support"
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]" />
                             </div>
 
                             {/* Best For */}
@@ -254,7 +254,7 @@ export default function PlansManager({ initialPlans }: { initialPlans: Plan[] })
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">Best For</label>
                                 <input value={form.bestFor} onChange={e => setForm(f => ({ ...f, bestFor: e.target.value }))}
                                     placeholder="Families + Work From Home"
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]" />
                             </div>
 
                             {/* Positioning Line */}
@@ -262,7 +262,7 @@ export default function PlansManager({ initialPlans }: { initialPlans: Plan[] })
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">Plan Tagline</label>
                                 <input value={form.positioningLine} onChange={e => setForm(f => ({ ...f, positioningLine: e.target.value }))}
                                     placeholder="Balanced Speed & Premium Streaming Experience."
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]" />
                             </div>
 
                             {/* Benefits */}
@@ -270,7 +270,7 @@ export default function PlansManager({ initialPlans }: { initialPlans: Plan[] })
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">Benefits (one per line)</label>
                                 <textarea rows={4} value={form.benefits} onChange={e => setForm(f => ({ ...f, benefits: e.target.value }))}
                                     placeholder={"Buffer-free 4K streaming\nSmooth Zoom / Teams calls\nOnline gaming (casual)"}
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24] resize-none" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15] resize-none" />
                             </div>
 
                             {/* OTT Apps */}
@@ -278,7 +278,7 @@ export default function PlansManager({ initialPlans }: { initialPlans: Plan[] })
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">OTT Apps (comma separated)</label>
                                 <input value={form.ottApps} onChange={e => setForm(f => ({ ...f, ottApps: e.target.value }))}
                                     placeholder="Sun NXT, Zee5, SonyLIV, Aha"
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]" />
                             </div>
 
                             {/* Flags */}
@@ -292,7 +292,7 @@ export default function PlansManager({ initialPlans }: { initialPlans: Plan[] })
                                     <label key={key} className="flex items-center gap-2 cursor-pointer text-sm font-semibold text-[#0A192F]/70">
                                         <input type="checkbox" checked={Boolean(form[key])}
                                             onChange={e => setForm(f => ({ ...f, [key]: e.target.checked }))}
-                                            className="accent-[#FBBF24] w-4 h-4" />
+                                            className="accent-[#FACC15] w-4 h-4" />
                                         {label}
                                     </label>
                                 ))}
@@ -301,7 +301,7 @@ export default function PlansManager({ initialPlans }: { initialPlans: Plan[] })
 
                         <div className="flex gap-3 mt-6">
                             <button onClick={handleSave} disabled={isPending || !form.title || !form.speed || !form.price}
-                                className="flex-1 py-3 bg-[#0A192F] text-white font-black text-sm rounded-xl hover:bg-[#FBBF24] hover:text-[#0A192F] transition-all disabled:opacity-50 flex items-center justify-center gap-2">
+                                className="flex-1 py-3 bg-[#0A192F] text-white font-black text-sm rounded-xl hover:bg-[#FACC15] hover:text-[#0A192F] transition-all disabled:opacity-50 flex items-center justify-center gap-2">
                                 <Check size={16} /> {isPending ? "Saving..." : (editingId ? "Update Plan" : "Create Plan")}
                             </button>
                             <button onClick={closeForm} className="px-6 py-3 border border-gray-200 text-[#0A192F]/60 font-bold text-sm rounded-xl hover:bg-gray-50 transition-all">

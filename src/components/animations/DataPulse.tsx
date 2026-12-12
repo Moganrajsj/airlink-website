@@ -10,7 +10,7 @@ interface DataPulseProps {
 }
 
 const DataPulse: React.FC<DataPulseProps> = ({
-    pulseColor = "#FBBF24",
+    pulseColor = "#FACC15",
     speed = 1,
     opacity = 0.2,
     intensity = 3

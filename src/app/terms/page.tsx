@@ -12,7 +12,7 @@ export default function TermsPage() {
     <main className="min-h-screen bg-[#F7F8FA] pt-28 pb-16 sm:py-28 px-4 sm:px-6">
       <div className="container mx-auto max-w-3xl">
         <div className="mb-8 sm:mb-12">
-          <span className="text-[#FBBF24] font-black text-xs tracking-[0.3em] uppercase mb-3 sm:mb-4 block">Legal</span>
+          <span className="text-[#FACC15] font-black text-xs tracking-[0.3em] uppercase mb-3 sm:mb-4 block">Legal</span>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0A192F] tracking-tight mb-3 sm:mb-4">Terms of Service</h1>
           <p className="text-[#0A192F]/55 text-xs sm:text-sm font-medium">Last updated: July 2026 · Sriram Broadband Services Pvt. Ltd.</p>
         </div>
@@ -23,7 +23,7 @@ export default function TermsPage() {
             <h2 className="text-lg font-black text-[#0A192F] mb-3">1. Acceptance of Terms</h2>
             <p>
               By accessing and using the website{' '}
-              <a href="https://www.srirambroadband.com" className="text-[#FBBF24] font-semibold hover:underline">www.srirambroadband.com</a>{' '}
+              <a href="https://www.srirambroadband.com" className="text-[#FACC15] font-semibold hover:underline">www.srirambroadband.com</a>{' '}
               or subscribing to any service provided by Sriram Broadband Services Private Limited ("Airlink Broadband"), you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using this site or our services.
             </p>
           </section>
@@ -94,15 +94,15 @@ export default function TermsPage() {
             <div className="bg-[#F7F8FA] rounded-xl p-5 space-y-1">
               <p className="font-black text-[#0A192F]">Sriram Broadband Services Private Limited</p>
               <p>Dharmapuri &amp; Chennai, Tamil Nadu, India</p>
-              <p>Email: <a href="mailto:info@srirambroadband.com" className="text-[#FBBF24] font-semibold hover:underline">info@srirambroadband.com</a></p>
-              <p>Phone: <a href="tel:+919344584000" className="text-[#FBBF24] font-semibold hover:underline">+91 93445 84000</a></p>
+              <p>Email: <a href="mailto:info@srirambroadband.com" className="text-[#FACC15] font-semibold hover:underline">info@srirambroadband.com</a></p>
+              <p>Phone: <a href="tel:+919344584000" className="text-[#FACC15] font-semibold hover:underline">+91 93445 84000</a></p>
             </div>
           </section>
         </div>
 
         <div className="mt-8 flex gap-6">
-          <Link href="/privacy" className="text-sm font-black text-[#0A192F]/40 hover:text-[#FBBF24] transition-colors uppercase tracking-widest">Privacy Policy</Link>
-          <Link href="/cookies" className="text-sm font-black text-[#0A192F]/40 hover:text-[#FBBF24] transition-colors uppercase tracking-widest">Cookie Policy</Link>
+          <Link href="/privacy" className="text-sm font-black text-[#0A192F]/40 hover:text-[#FACC15] transition-colors uppercase tracking-widest">Privacy Policy</Link>
+          <Link href="/cookies" className="text-sm font-black text-[#0A192F]/40 hover:text-[#FACC15] transition-colors uppercase tracking-widest">Cookie Policy</Link>
         </div>
       </div>
     </main>

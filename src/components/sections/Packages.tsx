@@ -66,7 +66,7 @@ const Packages = ({ plans }: { plans?: Plan[] }) => {
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="inline-block bg-[#FBBF24]/10 text-[#FBBF24] px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.25em] sm:tracking-[0.3em] mb-4 md:mb-6 border border-[#FBBF24]/20"
+                        className="inline-block bg-[#FACC15]/10 text-[#FACC15] px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.25em] sm:tracking-[0.3em] mb-4 md:mb-6 border border-[#FACC15]/20"
                     >
                         Best Value Guaranteed
                     </motion.div>
@@ -77,7 +77,7 @@ const Packages = ({ plans }: { plans?: Plan[] }) => {
                         className="text-3xl sm:text-5xl md:text-7xl font-black text-white mb-4 md:mb-8 tracking-[-0.04em] leading-[1.05]"
                     >
                         Extreme Speed. <br />
-                        <span className="text-[#FBBF24]">Unbeatable Value.</span>
+                        <span className="text-[#FACC15]">Unbeatable Value.</span>
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
@@ -160,7 +160,7 @@ const Packages = ({ plans }: { plans?: Plan[] }) => {
                 >
                     <a
                         href="/plans"
-                        className="inline-flex items-center gap-2 bg-transparent border border-[#FBBF24]/30 text-[#FBBF24] hover:bg-[#FBBF24] hover:text-[#0A192F] px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.25em] transition-all duration-300 group"
+                        className="inline-flex items-center gap-2 bg-transparent border border-[#FACC15]/30 text-[#FACC15] hover:bg-[#FACC15] hover:text-[#0A192F] px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.25em] transition-all duration-300 group"
                     >
                         View All Plans
                         <svg width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" className="transition-transform duration-200 group-hover:translate-x-1">

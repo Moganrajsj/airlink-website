@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <div className="container mx-auto max-w-3xl">
         {/* Header */}
         <div className="mb-8 sm:mb-12">
-          <span className="text-[#FBBF24] font-black text-xs tracking-[0.3em] uppercase mb-3 sm:mb-4 block">Legal</span>
+          <span className="text-[#FACC15] font-black text-xs tracking-[0.3em] uppercase mb-3 sm:mb-4 block">Legal</span>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0A192F] tracking-tight mb-3 sm:mb-4">Privacy Policy</h1>
           <p className="text-[#0A192F]/55 text-xs sm:text-sm font-medium">Last updated: 27 October 2026 · Sri Ram Broadband Services Pvt. Ltd. | Airlink Broadband</p>
         </div>
@@ -154,23 +154,23 @@ export default function PrivacyPage() {
               <p>Near Ranga Department Store,</p>
               <p>Dharmapuri &ndash; 636701, Tamil Nadu, India.</p>
               <p className="pt-2">Phone:{' '}
-                <a href="tel:+919344584000" className="text-[#FBBF24] font-semibold hover:underline">93445 84000</a>
+                <a href="tel:+919344584000" className="text-[#FACC15] font-semibold hover:underline">93445 84000</a>
                 {' / '}
-                <a href="tel:+919345217979" className="text-[#FBBF24] font-semibold hover:underline">93452 17979</a>
+                <a href="tel:+919345217979" className="text-[#FACC15] font-semibold hover:underline">93452 17979</a>
               </p>
               <p>Email:{' '}
-                <a href="mailto:info@srirambroadband.com" className="text-[#FBBF24] font-semibold hover:underline">info@srirambroadband.com</a>
+                <a href="mailto:info@srirambroadband.com" className="text-[#FACC15] font-semibold hover:underline">info@srirambroadband.com</a>
               </p>
               <p>Website:{' '}
-                <a href="https://www.srirambroadband.com" target="_blank" rel="noopener noreferrer" className="text-[#FBBF24] font-semibold hover:underline">www.srirambroadband.com</a>
+                <a href="https://www.srirambroadband.com" target="_blank" rel="noopener noreferrer" className="text-[#FACC15] font-semibold hover:underline">www.srirambroadband.com</a>
               </p>
             </div>
           </section>
         </div>
 
         <div className="mt-8 flex gap-6">
-          <Link href="/terms" className="text-sm font-black text-[#0A192F]/40 hover:text-[#FBBF24] transition-colors uppercase tracking-widest">Terms of Service</Link>
-          <Link href="/cookies" className="text-sm font-black text-[#0A192F]/40 hover:text-[#FBBF24] transition-colors uppercase tracking-widest">Cookie Policy</Link>
+          <Link href="/terms" className="text-sm font-black text-[#0A192F]/40 hover:text-[#FACC15] transition-colors uppercase tracking-widest">Terms of Service</Link>
+          <Link href="/cookies" className="text-sm font-black text-[#0A192F]/40 hover:text-[#FACC15] transition-colors uppercase tracking-widest">Cookie Policy</Link>
         </div>
       </div>
     </main>

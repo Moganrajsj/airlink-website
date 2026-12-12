@@ -78,12 +78,12 @@ export default function StickyCallBar() {
                         style={{ background: '#0A192F' }}
                     >
                         {/* Top accent */}
-                        <div className="absolute top-0 left-0 right-0 h-1 bg-[#FBBF24]" />
+                        <div className="absolute top-0 left-0 right-0 h-1 bg-[#FACC15]" />
 
                         <div className="flex justify-between items-center mb-4 mt-1">
                             <div>
                                 <h3 className="text-[18px] font-semibold text-white leading-tight">Airlink Broadband</h3>
-                                <span className="text-[12px] text-[#FFD54F] font-bold tracking-widest mt-0.5 block">FREE INSTALLATION AVAILABLE</span>
+                                <span className="text-[12px] text-[#FACC15] font-bold tracking-widest mt-0.5 block">FREE INSTALLATION AVAILABLE</span>
                             </div>
                             <button
                                 onClick={handleDismiss}
@@ -100,8 +100,8 @@ export default function StickyCallBar() {
                         <div className="flex flex-col gap-2.5">
                             <a
                                 href="tel:+919345217979"
-                                className="flex items-center justify-center gap-2 bg-[#FBBF24] text-[#0A192F] font-black py-3 px-4 rounded-xl text-xs uppercase tracking-widest hover:-translate-y-0.5 transition-all"
-                                style={{ boxShadow: '0 6px 16px rgba(251,191,36,0.3)' }}
+                                className="flex items-center justify-center gap-2 bg-[#FACC15] text-[#0A192F] font-black py-3 px-4 rounded-xl text-xs uppercase tracking-widest hover:-translate-y-0.5 transition-all"
+                                style={{ boxShadow: '0 6px 16px rgba(250,204,21,0.3)' }}
                             >
                                 <Phone size={14} /> Call +91 93452 17979
                             </a>
@@ -116,7 +116,7 @@ export default function StickyCallBar() {
                             </a>
                             <Link
                                 href="/contact"
-                                className="flex items-center justify-center gap-2 border border-white/10 text-gray-300 font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-widest hover:border-[#FBBF24]/40 hover:text-[#FBBF24] transition-all"
+                                className="flex items-center justify-center gap-2 border border-white/10 text-gray-300 font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-widest hover:border-[#FACC15]/40 hover:text-[#FACC15] transition-all"
                             >
                                 Book Online <ArrowRight size={13} />
                             </Link>

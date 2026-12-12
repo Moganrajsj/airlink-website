@@ -116,13 +116,13 @@ const CareersPage = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        <span className="inline-flex items-center gap-2 py-2 px-4 sm:px-5 rounded-full bg-[#FBBF24]/20 text-[#FBBF24] text-xs font-black tracking-[0.2em] uppercase mb-6 sm:mb-10 border border-[#FBBF24]/30 backdrop-blur-xl shadow-lg">
-                            <span className="w-2 h-2 rounded-full bg-[#FBBF24] animate-pulse"></span>
+                        <span className="inline-flex items-center gap-2 py-2 px-4 sm:px-5 rounded-full bg-[#FACC15]/20 text-[#FACC15] text-xs font-black tracking-[0.2em] uppercase mb-6 sm:mb-10 border border-[#FACC15]/30 backdrop-blur-xl shadow-lg">
+                            <span className="w-2 h-2 rounded-full bg-[#FACC15] animate-pulse"></span>
                             Join The Network
                         </span>
                         <h1 className="text-4xl sm:text-6xl md:text-[6.5rem] font-black text-white mb-5 sm:mb-8 tracking-[-0.04em] leading-[1.05] md:leading-[0.95]">
                             Build the Future <br />
-                            <span className="text-[#FBBF24]">of Connectivity.</span>
+                            <span className="text-[#FACC15]">of Connectivity.</span>
                         </h1>
                         <p className="text-base sm:text-xl md:text-2xl text-white/85 max-w-3xl mx-auto font-medium leading-relaxed mb-8 sm:mb-12 shadow-sm">
                             Join a team of visionaries engineering the digital infrastructure for Tamil Nadu's enterprises and homes.
@@ -132,7 +132,7 @@ const CareersPage = () => {
                             onClick={() => document.getElementById('open-positions')?.scrollIntoView({ behavior: 'smooth' })}
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
-                            className="px-8 sm:px-12 py-4 sm:py-5 bg-[#FBBF24] text-[#0A192F] font-black rounded-full hover:bg-white shadow-[0_20px_50px_rgba(251,191,36,0.3)] text-base sm:text-lg transition-all"
+                            className="px-8 sm:px-12 py-4 sm:py-5 bg-[#FACC15] text-[#0A192F] font-black rounded-full hover:bg-white shadow-[0_20px_50px_rgba(250,204,21,0.3)] text-base sm:text-lg transition-all"
                         >
                             View Open Roles
                         </motion.button>
@@ -151,7 +151,7 @@ const CareersPage = () => {
                             viewport={{ once: true }}
                         >
                             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0A192F] mb-4 md:mb-6 tracking-tight">
-                                Life at <span className="text-[#FBBF24]">Airlink.</span>
+                                Life at <span className="text-[#FACC15]">Airlink.</span>
                             </h2>
                             <p className="text-base sm:text-lg text-[#0A192F]/60 font-medium leading-relaxed">
                                 We believe great network infrastructure starts with great people. We focus on engineering excellence, professional growth, and delivering real impact.
@@ -171,12 +171,12 @@ const CareersPage = () => {
                                 key={index}
                                 variants={itemVariants}
                                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                                className="bg-white p-6 sm:p-10 rounded-3xl sm:rounded-[2rem] border border-[#E5E7EB] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_15px_45px_rgb(251,191,36,0.15)] hover:border-[#FBBF24]/30 transition-all duration-500 overflow-hidden group"
+                                className="bg-white p-6 sm:p-10 rounded-3xl sm:rounded-[2rem] border border-[#E5E7EB] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_15px_45px_rgb(250,204,21,0.15)] hover:border-[#FACC15]/30 transition-all duration-500 overflow-hidden group"
                             >
-                                <div className="w-16 h-16 rounded-2xl bg-[#F7F8FA] flex items-center justify-center text-[#0A192F] mb-8 group-hover:bg-[#0A192F] group-hover:text-[#FBBF24] transition-all duration-500 shadow-sm">
+                                <div className="w-16 h-16 rounded-2xl bg-[#F7F8FA] flex items-center justify-center text-[#0A192F] mb-8 group-hover:bg-[#0A192F] group-hover:text-[#FACC15] transition-all duration-500 shadow-sm">
                                     {card.icon}
                                 </div>
-                                <h3 className="text-2xl font-bold text-[#0A192F] mb-4 leading-tight group-hover:text-[#FBBF24] transition-colors">
+                                <h3 className="text-2xl font-bold text-[#0A192F] mb-4 leading-tight group-hover:text-[#FACC15] transition-colors">
                                     {card.title}
                                 </h3>
                                 <p className="text-[#0A192F]/60 leading-relaxed font-medium">
@@ -200,11 +200,11 @@ const CareersPage = () => {
                                 viewport={{ once: true }}
                             >
                                 <div className="inline-flex items-center gap-4 mb-6 md:mb-8">
-                                    <div className="w-12 h-[1px] bg-[#FBBF24]"></div>
-                                    <span className="text-xs font-black uppercase tracking-[0.2em] text-[#FBBF24]">Our Commitment</span>
+                                    <div className="w-12 h-[1px] bg-[#FACC15]"></div>
+                                    <span className="text-xs font-black uppercase tracking-[0.2em] text-[#FACC15]">Our Commitment</span>
                                 </div>
                                 <h2 className="text-3xl sm:text-4xl md:text-6xl font-black text-[#0A192F] mb-6 md:mb-10 leading-[1.1] tracking-tight">
-                                    Why You'll <span className="text-[#FBBF24]">Excel</span> <br />
+                                    Why You'll <span className="text-[#FACC15]">Excel</span> <br />
                                     Working Here.
                                 </h2>
                                 <p className="text-base sm:text-xl text-[#0A192F]/60 mb-8 md:mb-12 leading-relaxed font-medium">
@@ -221,8 +221,8 @@ const CareersPage = () => {
                                             transition={{ delay: index * 0.1 }}
                                             className="flex items-center gap-4 font-semibold text-[#0A192F] text-lg group"
                                         >
-                                            <div className="w-8 h-8 rounded-full bg-[#FBBF24]/10 flex items-center justify-center shrink-0 group-hover:bg-[#FBBF24] transition-colors border border-[#FBBF24]/20">
-                                                <Star className="w-4 h-4 text-[#FBBF24] group-hover:text-white" fill="currentColor" />
+                                            <div className="w-8 h-8 rounded-full bg-[#FACC15]/10 flex items-center justify-center shrink-0 group-hover:bg-[#FACC15] transition-colors border border-[#FACC15]/20">
+                                                <Star className="w-4 h-4 text-[#FACC15] group-hover:text-white" fill="currentColor" />
                                             </div>
                                             {reason}
                                         </motion.div>
@@ -247,7 +247,7 @@ const CareersPage = () => {
                                 </div>
                             </motion.div>
                             {/* Decorative background blob */}
-                            <div className="absolute -top-10 -right-10 w-72 h-72 bg-[#FBBF24]/10 blur-3xl rounded-full z-0"></div>
+                            <div className="absolute -top-10 -right-10 w-72 h-72 bg-[#FACC15]/10 blur-3xl rounded-full z-0"></div>
                         </div>
                     </div>
                 </div>
@@ -264,7 +264,7 @@ const CareersPage = () => {
                             viewport={{ once: true }}
                         >
                             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0A192F] mb-4 md:mb-6 tracking-tight">
-                                Current <span className="text-[#FBBF24]">Openings.</span>
+                                Current <span className="text-[#FACC15]">Openings.</span>
                             </h2>
                             <p className="text-base sm:text-lg text-[#0A192F]/60 font-medium leading-relaxed">
                                 Discover your next career move and help us engineer the future.
@@ -280,7 +280,7 @@ const CareersPage = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
-                                className="bg-white p-6 sm:p-8 md:p-10 rounded-3xl sm:rounded-[2rem] border border-[#E5E7EB] hover:shadow-[0_15px_45px_rgb(251,191,36,0.1)] hover:border-[#FBBF24]/40 transition-all duration-300 group"
+                                className="bg-white p-6 sm:p-8 md:p-10 rounded-3xl sm:rounded-[2rem] border border-[#E5E7EB] hover:shadow-[0_15px_45px_rgb(250,204,21,0.1)] hover:border-[#FACC15]/40 transition-all duration-300 group"
                             >
                                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8">
                                     <div className="flex-1">
@@ -289,16 +289,16 @@ const CareersPage = () => {
                                         </h3>
                                         <div className="flex items-center gap-3 sm:gap-4 text-[#0A192F]/60 mb-4 sm:mb-6 flex-wrap">
                                             <div className="flex items-center gap-2">
-                                                <MapPin className="w-4 h-4 text-[#FBBF24]" />
+                                                <MapPin className="w-4 h-4 text-[#FACC15]" />
                                                 <span className="font-semibold text-xs sm:text-sm uppercase tracking-wide">{job.location}</span>
                                             </div>
                                             <div className="flex items-center gap-2">
-                                                <Briefcase className="w-4 h-4 text-[#FBBF24]" />
+                                                <Briefcase className="w-4 h-4 text-[#FACC15]" />
                                                 <span className="font-semibold text-xs sm:text-sm uppercase tracking-wide">Full-time</span>
                                             </div>
                                             {job.gender && (
-                                                <div className="flex items-center gap-2 bg-[#FBBF24]/10 text-[#0A192F] px-3.5 py-1 rounded-full border border-[#FBBF24]/20">
-                                                    <Users className="w-4 h-4 text-[#FBBF24]" />
+                                                <div className="flex items-center gap-2 bg-[#FACC15]/10 text-[#0A192F] px-3.5 py-1 rounded-full border border-[#FACC15]/20">
+                                                    <Users className="w-4 h-4 text-[#FACC15]" />
                                                     <span className="font-bold text-xs tracking-widest uppercase">{job.gender}</span>
                                                 </div>
                                             )}
@@ -323,7 +323,7 @@ const CareersPage = () => {
             </section>
 
             {/* 5. CTA / Send Resume */}
-            <section className="py-16 md:py-32 bg-[#FBBF24] relative overflow-hidden">
+            <section className="py-16 md:py-32 bg-[#FACC15] relative overflow-hidden">
                 <div className="container mx-auto px-4 sm:px-6">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}

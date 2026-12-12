@@ -138,7 +138,7 @@ export default function DashboardView({
 
     const urgentCount = serverStats.urgentTickets ?? 0;
     const stats = [
-        { icon: <BarChart3 size={24} />, label: "Total Leads", value: serverStats.totalLeads, trend: "Capture", isUp: true, color: "text-[#FBBF24]" },
+        { icon: <BarChart3 size={24} />, label: "Total Leads", value: serverStats.totalLeads, trend: "Capture", isUp: true, color: "text-[#FACC15]" },
         {
             icon: <LifeBuoy size={24} />,
             label: "Open Tickets",
@@ -178,7 +178,7 @@ export default function DashboardView({
             {/* Header */}
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div>
-                    <h1 className="text-4xl font-black text-[#0A192F] tracking-tighter mb-2">Network Dashboard<span className="text-[#FBBF24]">.</span></h1>
+                    <h1 className="text-4xl font-black text-[#0A192F] tracking-tighter mb-2">Network Dashboard<span className="text-[#FACC15]">.</span></h1>
                     <p className="text-[#0A192F]/40 font-bold text-sm uppercase tracking-widest">Real-time infrastructure & business monitoring</p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -193,7 +193,7 @@ export default function DashboardView({
             {aiStats && (
                 <div className="bg-white rounded-3xl border border-[#0A192F]/10 shadow-[0_8px_32px_rgba(10,25,47,0.04)] px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 rounded-2xl bg-[#FBBF24]/15 text-[#FBBF24] flex items-center justify-center shrink-0">
+                        <div className="w-11 h-11 rounded-2xl bg-[#FACC15]/15 text-[#FACC15] flex items-center justify-center shrink-0">
                             <Brain size={20} />
                         </div>
                         <div>
@@ -218,7 +218,7 @@ export default function DashboardView({
                             disabled={busy}
                             className="inline-flex items-center gap-2 bg-[#0A192F] hover:bg-[#0A192F]/90 disabled:opacity-50 text-white px-5 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all"
                         >
-                            {busy ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} className="text-[#FBBF24]" />}
+                            {busy ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} className="text-[#FACC15]" />}
                             Score new leads
                         </button>
                     </div>
@@ -262,20 +262,20 @@ export default function DashboardView({
                                     </tr>
                                 ) : (
                                     leads.map((lead, idx) => (
-                                        <tr key={idx} className="group hover:bg-[#FBBF24]/03 transition-colors">
+                                        <tr key={idx} className="group hover:bg-[#FACC15]/03 transition-colors">
                                             <td className="py-6">
                                                 <p className="text-sm font-black text-[#0A192F]">{lead.name}</p>
                                                 <p className="text-[10px] font-bold text-[#0A192F]/30">{lead.phone} • {lead.email || 'No Email'}</p>
                                             </td>
                                             <td className="py-6">
                                                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#0A192F]/60">
-                                                    <MapPin size={12} className="text-[#FBBF24]" />
+                                                    <MapPin size={12} className="text-[#FACC15]" />
                                                     {lead.city}
                                                 </div>
                                             </td>
                                             <td className="py-6">
                                                 <div className="flex items-center gap-1.5">
-                                                    <div className={`w-2 h-2 rounded-full ${lead.status === 'new' ? 'bg-[#FBBF24]' : 'bg-blue-500'} animate-pulse`} />
+                                                    <div className={`w-2 h-2 rounded-full ${lead.status === 'new' ? 'bg-[#FACC15]' : 'bg-blue-500'} animate-pulse`} />
                                                     <span className="text-[11px] font-black leading-none text-[#0A192F]/60 uppercase">{lead.status}</span>
                                                 </div>
                                             </td>
@@ -293,13 +293,13 @@ export default function DashboardView({
                 <div className="space-y-10">
                     {/* Active Support Tickets Queue */}
                     <div className="bg-[#0A192F] rounded-[2.5rem] p-8 text-white shadow-xl relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-48 h-48 bg-[#FBBF24]/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
+                        <div className="absolute top-0 right-0 w-48 h-48 bg-[#FACC15]/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
                         <div className="flex items-center justify-between mb-6 relative z-10">
                             <h3 className="text-xl font-black text-white tracking-tighter flex items-center gap-2.5">
-                                <LifeBuoy size={20} className="text-[#FBBF24]" />
+                                <LifeBuoy size={20} className="text-[#FACC15]" />
                                 Support Queue
                             </h3>
-                            <Link href="/admin/tickets" className="text-[9px] font-black uppercase tracking-widest text-white/50 hover:text-[#FBBF24] transition-colors">
+                            <Link href="/admin/tickets" className="text-[9px] font-black uppercase tracking-widest text-white/50 hover:text-[#FACC15] transition-colors">
                                 Manage all
                             </Link>
                         </div>
@@ -315,7 +315,7 @@ export default function DashboardView({
                                     <div key={ticket.id} className="p-4 bg-white/5 border border-white/10 rounded-2xl">
                                         <div className="flex items-start justify-between gap-2">
                                             <div className="min-w-0">
-                                                <p className="text-[11px] font-mono font-black text-[#FBBF24]">
+                                                <p className="text-[11px] font-mono font-black text-[#FACC15]">
                                                     {ticket.ticketNumber}
                                                 </p>
                                                 <p className="text-sm font-black text-white truncate">
@@ -325,7 +325,7 @@ export default function DashboardView({
                                                     {ticket.city} · {getCategoryMeta(ticket.category).shortLabel}
                                                 </p>
                                             </div>
-                                            <span className={`shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-black uppercase ${isUrgent ? 'bg-red-500/20 text-red-300' : 'bg-[#FBBF24]/20 text-[#FBBF24]'}`}>
+                                            <span className={`shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-black uppercase ${isUrgent ? 'bg-red-500/20 text-red-300' : 'bg-[#FACC15]/20 text-[#FACC15]'}`}>
                                                 {isUrgent && <AlertTriangle size={10} />}
                                                 {getPriorityLabel(ticket.priority)}
                                             </span>
@@ -338,13 +338,13 @@ export default function DashboardView({
                                         <div className="mt-3 flex items-center justify-between gap-2">
                                             <a
                                                 href={`tel:+91${last10}`}
-                                                className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#FBBF24] hover:text-white transition-colors"
+                                                className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#FACC15] hover:text-white transition-colors"
                                             >
                                                 <Phone size={11} /> Call
                                             </a>
                                             <Link
                                                 href={`/admin/tickets?search=${encodeURIComponent(ticket.ticketNumber)}`}
-                                                className="text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-[#FBBF24] transition-colors"
+                                                className="text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-[#FACC15] transition-colors"
                                             >
                                                 Open ticket →
                                             </Link>
@@ -357,13 +357,13 @@ export default function DashboardView({
 
                     {/* Hot leads */}
                     <div className="bg-[#0A192F] rounded-[2.5rem] p-8 text-white shadow-xl relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-48 h-48 bg-[#FBBF24]/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
+                        <div className="absolute top-0 right-0 w-48 h-48 bg-[#FACC15]/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
                         <div className="flex items-center justify-between mb-6 relative z-10">
                             <h3 className="text-xl font-black text-white tracking-tighter flex items-center gap-2.5">
                                 <Flame size={20} className="text-red-400" />
                                 Hot Leads
                             </h3>
-                            <Link href="/admin/leads" className="text-[9px] font-black uppercase tracking-widest text-white/40 hover:text-[#FBBF24] transition-colors">
+                            <Link href="/admin/leads" className="text-[9px] font-black uppercase tracking-widest text-white/40 hover:text-[#FACC15] transition-colors">
                                 View all
                             </Link>
                         </div>
@@ -390,7 +390,7 @@ export default function DashboardView({
                                     )}
                                     <a
                                         href={`tel:+91${String(lead.mobile || lead.phone || '').replace(/\D/g, '').slice(-10)}`}
-                                        className="mt-3 inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#FBBF24] hover:text-white transition-colors"
+                                        className="mt-3 inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#FACC15] hover:text-white transition-colors"
                                     >
                                         <Phone size={11} /> Call now
                                     </a>
@@ -400,9 +400,9 @@ export default function DashboardView({
                     </div>
 
                     <div className="bg-[#0A192F] rounded-[2.5rem] p-10 text-white shadow-xl relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-48 h-48 bg-[#FBBF24]/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
+                        <div className="absolute top-0 right-0 w-48 h-48 bg-[#FACC15]/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
                         <h3 className="text-xl font-black text-white tracking-tighter mb-8 relative z-10 flex items-center gap-2.5">
-                            <Sparkles size={20} className="text-[#FBBF24]" />
+                            <Sparkles size={20} className="text-[#FACC15]" />
                             Animation Engine
                         </h3>
                         <div className="space-y-6 relative z-10">
@@ -411,10 +411,10 @@ export default function DashboardView({
                             ) : activeAssets.map((asset, idx) => (
                                 <div key={idx} className="flex items-center justify-between p-5 bg-white/05 border border-white/05 rounded-2xl">
                                     <div className="flex items-center gap-3">
-                                        <div className="w-2.5 h-2.5 rounded-full bg-[#FBBF24] shadow-[0_0_10px_rgba(251,191,36,0.5)]" />
+                                        <div className="w-2.5 h-2.5 rounded-full bg-[#FACC15] shadow-[0_0_10px_rgba(250,204,21,0.5)]" />
                                         <span className="text-sm font-bold text-white/90 uppercase">{asset.sectionName}</span>
                                     </div>
-                                    <span className="text-[10px] font-black text-[#FBBF24]/50">{asset.animationType}</span>
+                                    <span className="text-[10px] font-black text-[#FACC15]/50">{asset.animationType}</span>
                                 </div>
                             ))}
                         </div>

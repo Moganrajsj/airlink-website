@@ -35,7 +35,7 @@ const Sidebar = () => {
             {/* Logo area */}
             <div className="p-8 pb-4">
                 <Link href="/" className="flex flex-col">
-                    <span className="text-xl font-black text-white tracking-tight">AIRLINK<span className="text-[#FBBF24]">.</span></span>
+                    <span className="text-xl font-black text-white tracking-tight">AIRLINK<span className="text-[#FACC15]">.</span></span>
                     <span className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em] mt-1 italic">Admin Console</span>
                 </Link>
             </div>
@@ -49,12 +49,12 @@ const Sidebar = () => {
                             key={idx}
                             href={item.href}
                             className={`flex items-center justify-between group px-4 py-3.5 rounded-xl transition-all duration-300 ${isActive
-                                ? "bg-[#FBBF24] text-[#0A192F] font-bold shadow-[0_4px_12px_rgba(251,191,36,0.3)]"
+                                ? "bg-[#FACC15] text-[#0A192F] font-bold shadow-[0_4px_12px_rgba(250,204,21,0.3)]"
                                 : "text-white/60 hover:text-white hover:bg-white/5"
                                 }`}
                         >
                             <div className="flex items-center gap-3">
-                                <span className={`${isActive ? "text-[#0A192F]" : "text-white/40 group-hover:text-[#FBBF24]"}`}>
+                                <span className={`${isActive ? "text-[#0A192F]" : "text-white/40 group-hover:text-[#FACC15]"}`}>
                                     {item.icon}
                                 </span>
                                 <span className="text-sm">{item.label}</span>

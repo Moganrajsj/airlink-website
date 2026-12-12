@@ -139,13 +139,13 @@ const ServiceCard = ({ service, index }: { service: ServiceDetail; index: number
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
-            className="bg-white rounded-[2rem] border border-[#E5E7EB] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_15px_45px_rgb(255,111,0,0.1)] hover:border-[#FF6F00]/20 transition-all duration-500 overflow-hidden group"
+            className="bg-white rounded-[2rem] border border-[#E5E7EB] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_15px_45px_rgb(250,204,21,0.14)] hover:border-[#FACC15]/40 transition-all duration-500 overflow-hidden group"
         >
             <div className="p-6 sm:p-10">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#F7F7F8] flex items-center justify-center text-[#FF6F00] mb-6 sm:mb-8 group-hover:bg-[#FF6F00] group-hover:text-white transition-all duration-500 shadow-sm">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#F7F7F8] flex items-center justify-center text-[#EAB308] mb-6 sm:mb-8 group-hover:bg-[#FACC15] group-hover:text-[#0A192F] transition-all duration-500 shadow-sm">
                     {service.icon}
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#1F2933] mb-3 sm:mb-4 leading-tight group-hover:text-[#FF6F00] transition-colors">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#1F2933] mb-3 sm:mb-4 leading-tight group-hover:text-[#EAB308] transition-colors">
                     {service.title}
                 </h3>
                 <p className="text-[#1F2933]/70 leading-relaxed mb-6 sm:mb-8 text-base sm:text-lg font-medium">
@@ -154,7 +154,7 @@ const ServiceCard = ({ service, index }: { service: ServiceDetail; index: number
 
                 <button
                     onClick={() => setIsExpanded(!isExpanded)}
-                    className="flex items-center gap-3 text-[#FF6F00] font-bold text-sm tracking-wider uppercase group/btn"
+                    className="flex items-center gap-3 text-[#EAB308] font-bold text-sm tracking-wider uppercase group/btn"
                 >
                     {isExpanded ? "Close features" : "Explore features"}
                     <motion.div
@@ -177,13 +177,13 @@ const ServiceCard = ({ service, index }: { service: ServiceDetail; index: number
                     >
                         <div className="p-10">
                             <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1F2933]/40 mb-6 flex items-center gap-3">
-                                <span className="w-6 h-[1px] bg-[#FF6F00]"></span> Key Specifications
+                                <span className="w-6 h-[1px] bg-[#FACC15]"></span> Key Specifications
                             </h4>
                             <ul className="grid gap-4">
                                 {service.features.map((feature, i) => (
                                     <li key={i} className="flex items-start gap-4 text-[#1F2933]/80 font-medium">
-                                        <div className="mt-1 w-5 h-5 rounded-full bg-[#FF6F00]/10 flex items-center justify-center shrink-0">
-                                            <CheckCircle2 className="w-3 h-3 text-[#FF6F00]" />
+                                        <div className="mt-1 w-5 h-5 rounded-full bg-[#FACC15]/15 flex items-center justify-center shrink-0">
+                                            <CheckCircle2 className="w-3 h-3 text-[#EAB308]" />
                                         </div>
                                         {feature}
                                     </li>
@@ -199,31 +199,31 @@ const ServiceCard = ({ service, index }: { service: ServiceDetail; index: number
 
 const ServicesPage = () => {
     return (
-        <div className="min-h-screen bg-white text-[#1F2933] font-inter selection:bg-[#FF6F00]/30 selection:text-white">
+        <div className="min-h-screen bg-white text-[#1F2933] font-inter selection:bg-[#FACC15]/40 selection:text-[#0A192F]">
             {/* 1. Light Hero Section */}
             <section className="relative pt-32 sm:pt-44 pb-16 sm:pb-32 overflow-hidden bg-white">
-                {/* Subtle Saffron Gradient Shapes */}
+                {/* Subtle Yellow Gradient Shapes */}
                 <div className="absolute inset-0 z-0 pointer-events-none">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 0.4, scale: 1 }}
                         transition={{ duration: 2.5, ease: "easeOut" }}
-                        className="absolute top-[-15%] right-[-5%] w-[60%] h-[70%] bg-gradient-to-br from-[#FF6F00]/10 to-transparent blur-[140px] rounded-full"
+                        className="absolute top-[-15%] right-[-5%] w-[60%] h-[70%] bg-gradient-to-br from-[#FACC15]/15 to-transparent blur-[140px] rounded-full"
                     />
                     <motion.div
                         initial={{ opacity: 0, x: -50 }}
                         animate={{ opacity: 0.2, x: 0 }}
                         transition={{ duration: 3, delay: 0.5 }}
-                        className="absolute bottom-[-10%] left-[-5%] w-[45%] h-[55%] bg-[#FF8F00]/5 blur-[100px] rounded-full"
+                        className="absolute bottom-[-10%] left-[-5%] w-[45%] h-[55%] bg-[#EAB308]/10 blur-[100px] rounded-full"
                     />
                     {/* Abstract Network Element (SVG) */}
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-[0.03]">
                         <svg width="100%" height="100%" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="500" cy="500" r="150" stroke="#FF6F00" strokeWidth="1" fill="none" />
-                            <circle cx="500" cy="500" r="300" stroke="#FF6F00" strokeWidth="1" fill="none" />
-                            <circle cx="500" cy="500" r="450" stroke="#FF6F00" strokeWidth="1" fill="none" />
-                            <line x1="0" y1="500" x2="1000" y2="500" stroke="#FF6F00" strokeWidth="1" />
-                            <line x1="500" y1="0" x2="500" y2="1000" stroke="#FF6F00" strokeWidth="1" />
+                            <circle cx="500" cy="500" r="150" stroke="#FACC15" strokeWidth="1" fill="none" />
+                            <circle cx="500" cy="500" r="300" stroke="#FACC15" strokeWidth="1" fill="none" />
+                            <circle cx="500" cy="500" r="450" stroke="#FACC15" strokeWidth="1" fill="none" />
+                            <line x1="0" y1="500" x2="1000" y2="500" stroke="#FACC15" strokeWidth="1" />
+                            <line x1="500" y1="0" x2="500" y2="1000" stroke="#FACC15" strokeWidth="1" />
                         </svg>
                     </div>
                 </div>
@@ -235,12 +235,12 @@ const ServicesPage = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            <span className="inline-flex items-center gap-2 py-2 px-5 rounded-full bg-[#FF6F00]/5 text-[#FF6F00] text-xs font-black tracking-[0.2em] uppercase mb-8 border border-[#FF6F00]/10">
-                                <span className="w-2 h-2 rounded-full bg-[#FF6F00] animate-pulse"></span>
+                            <span className="inline-flex items-center gap-2 py-2 px-5 rounded-full bg-[#FACC15]/15 text-[#0A192F] text-xs font-black tracking-[0.2em] uppercase mb-8 border border-[#FACC15]/30">
+                                <span className="w-2 h-2 rounded-full bg-[#FACC15] animate-pulse"></span>
                                 Next-Gen Solutions
                             </span>
                             <h1 className="text-4xl sm:text-6xl md:text-[5.5rem] font-black text-[#1F2933] mb-5 sm:mb-8 tracking-[-0.04em] leading-[1.02] sm:leading-[0.95]">
-                                Enterprise <span className="text-[#FF6F00]">Connectivity</span> <br />
+                                Enterprise <span className="text-[#FACC15]">Connectivity</span> <br />
                                 & Infrastructure.
                             </h1>
                             <p className="text-base sm:text-xl md:text-2xl text-[#1F2933]/60 max-w-2xl font-medium leading-relaxed">
@@ -263,14 +263,14 @@ const ServicesPage = () => {
                         <div className="max-w-xl">
                             <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">
                                 Solutions built for <br />
-                                <span className="text-[#FF6F00]">Scale & Performance.</span>
+                                <span className="text-[#FACC15]">Scale & Performance.</span>
                             </h2>
                             <p className="text-[#1F2933]/50 font-medium text-lg">
                                 Explore our comprehensive suite of enterprise-grade networking and infrastructure services.
                             </p>
                         </div>
                         <div className="hidden md:block">
-                            <div className="w-32 h-[1px] bg-[#FF6F00]/20 mb-4"></div>
+                            <div className="w-32 h-[1px] bg-[#FACC15]/40 mb-4"></div>
                             <span className="text-xs font-black uppercase tracking-widest text-[#1F2933]/30">8 Core Solutions</span>
                         </div>
                     </motion.div>
@@ -294,12 +294,12 @@ const ServicesPage = () => {
                             className="lg:w-1/2"
                         >
                             <div className="inline-flex items-center gap-4 mb-8">
-                                <div className="w-12 h-[1px] bg-[#FF6F00]"></div>
-                                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#FF6F00]">Infrastructure</span>
+                                <div className="w-12 h-[1px] bg-[#FACC15]"></div>
+                                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#EAB308]">Infrastructure</span>
                             </div>
                             <h2 className="text-4xl md:text-6xl font-black text-[#1F2933] mb-8 leading-[1.1] tracking-tight">
                                 Tier-3 Data Center <br />
-                                <span className="text-[#FF6F00]">Global Ecosystem.</span>
+                                <span className="text-[#FACC15]">Global Ecosystem.</span>
                             </h2>
                             <p className="text-xl text-[#1F2933]/60 mb-12 leading-relaxed font-medium">
                                 Our core infrastructure operates from a Tier-3 environment engineered for maximum uptime, serving as the heartbeat of your digital operations.
@@ -317,9 +317,9 @@ const ServicesPage = () => {
                                         whileInView={{ opacity: 1, y: 0 }}
                                         viewport={{ once: true }}
                                         transition={{ delay: i * 0.1 }}
-                                        className="flex gap-6 p-6 rounded-3xl bg-[#F7F7F8] border border-[#E5E7EB] hover:border-[#FF6F00]/20 transition-all group"
+                                        className="flex gap-6 p-6 rounded-3xl bg-[#F7F7F8] border border-[#E5E7EB] hover:border-[#FACC15]/40 transition-all group"
                                     >
-                                        <div className="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-[#FF6F00] shadow-sm group-hover:bg-[#FF6F00] group-hover:text-white transition-all">
+                                        <div className="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-[#EAB308] shadow-sm group-hover:bg-[#FACC15] group-hover:text-[#0A192F] transition-all">
                                             {item.icon}
                                         </div>
                                         <div>
@@ -339,16 +339,16 @@ const ServicesPage = () => {
                         >
                             <div className="relative p-2 bg-[#F7F7F8] rounded-[3rem] border border-[#E5E7EB]">
                                 <div className="bg-white rounded-3xl sm:rounded-[2.5rem] p-7 sm:p-16 shadow-[0_20px_60px_rgb(0,0,0,0.03)] relative overflow-hidden text-center">
-                                    <div className="absolute top-0 right-0 w-48 h-48 bg-[#FF6F00]/5 rounded-full -mr-24 -mt-24 blur-3xl"></div>
+                                    <div className="absolute top-0 right-0 w-48 h-48 bg-[#FACC15]/10 rounded-full -mr-24 -mt-24 blur-3xl"></div>
                                     <div className="relative z-10 flex flex-col items-center">
-                                        <div className="w-24 h-24 rounded-full bg-[#FF6F00]/5 flex items-center justify-center mb-8 border border-[#FF6F00]/10">
-                                            <Globe className="w-10 h-10 text-[#FF6F00]" />
+                                        <div className="w-24 h-24 rounded-full bg-[#FACC15]/15 flex items-center justify-center mb-8 border border-[#FACC15]/30">
+                                            <Globe className="w-10 h-10 text-[#EAB308]" />
                                         </div>
                                         <h3 className="text-3xl font-black text-[#1F2933] mb-6 tracking-tight">Enterprise Availability</h3>
                                         <p className="text-[#1F2933]/50 leading-relaxed mb-10 text-lg font-medium">
                                             Direct connectivity to Internet Exchange Points (IXPs) and CDNs ensuring ultra-low latency for your users nationwide.
                                         </p>
-                                        <button className="flex items-center gap-3 text-[#FF6F00] font-black text-sm tracking-widest uppercase hover:gap-5 transition-all">
+                                        <button className="flex items-center gap-3 text-[#EAB308] font-black text-sm tracking-widest uppercase hover:gap-5 transition-all">
                                             Technical Backbone <ArrowRight className="w-5 h-5" />
                                         </button>
                                     </div>
@@ -368,24 +368,24 @@ const ServicesPage = () => {
                         viewport={{ once: true }}
                         className="bg-white rounded-3xl md:rounded-[4rem] p-7 sm:p-16 md:p-24 text-center relative overflow-hidden shadow-[0_25px_80px_rgb(0,0,0,0.05)] border border-[#E5E7EB]"
                     >
-                        {/* Soft saffron accent glows */}
-                        <div className="absolute top-0 left-0 w-96 h-96 bg-[#FF6F00]/5 blur-[120px] rounded-full -ml-48 -mt-48"></div>
-                        <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#FF8F00]/5 blur-[120px] rounded-full -mr-48 -mb-48"></div>
+                        {/* Soft yellow accent glows */}
+                        <div className="absolute top-0 left-0 w-96 h-96 bg-[#FACC15]/10 blur-[120px] rounded-full -ml-48 -mt-48"></div>
+                        <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#EAB308]/10 blur-[120px] rounded-full -mr-48 -mb-48"></div>
 
                         <div className="relative z-10 max-w-3xl mx-auto">
-                            <span className="text-[#FF6F00] font-black text-xs tracking-[0.22em] sm:tracking-[0.3em] uppercase mb-5 md:mb-8 block">Partner with Excellence</span>
+                            <span className="text-[#EAB308] font-black text-xs tracking-[0.22em] sm:tracking-[0.3em] uppercase mb-5 md:mb-8 block">Partner with Excellence</span>
                             <h2 className="text-3xl sm:text-4xl md:text-7xl font-black text-[#1F2933] mb-6 md:mb-10 tracking-tight leading-[1.06]">
                                 Ready to Scale Your <br />
-                                <span className="text-[#FF6F00]">Infrastructure?</span>
+                                <span className="text-[#FACC15]">Infrastructure?</span>
                             </h2>
                             <p className="text-base sm:text-xl md:text-2xl text-[#1F2933]/55 mb-8 md:mb-14 font-medium leading-relaxed">
                                 Empower your business with connectivity that never compromises. Contact our solution architects for a tailored consultation.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 justify-center items-center">
-                                <button className="w-full sm:w-auto px-8 sm:px-14 py-4 sm:py-6 bg-[#FF6F00] text-white font-black rounded-2xl sm:rounded-3xl hover:bg-[#FF8F00] transition-all hover:scale-105 active:scale-95 shadow-xl shadow-[#FF6F00]/25 text-base sm:text-lg">
+                                <button className="w-full sm:w-auto px-8 sm:px-14 py-4 sm:py-6 bg-[#FACC15] text-[#0A192F] font-black rounded-2xl sm:rounded-3xl hover:bg-[#EAB308] transition-all hover:scale-105 active:scale-95 shadow-xl shadow-[#FACC15]/30 text-base sm:text-lg">
                                     Talk to an Expert
                                 </button>
-                                <button className="flex items-center gap-3 text-[#1F2933] font-bold text-lg hover:text-[#FF6F00] transition-colors group">
+                                <button className="flex items-center gap-3 text-[#1F2933] font-bold text-lg hover:text-[#EAB308] transition-colors group">
                                     Download Catalog
                                     <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                 </button>
@@ -396,7 +396,7 @@ const ServicesPage = () => {
             </section>
 
             {/* Clean Bottom Edge */}
-            <div className="h-4 bg-[#FF6F00]"></div>
+            <div className="h-4 bg-[#FACC15]"></div>
         </div>
     );
 };

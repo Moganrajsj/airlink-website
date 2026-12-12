@@ -36,11 +36,11 @@ const Footer = () => {
             <LightSectionBg variant="particles" />
 
             {/* Top accent line */}
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FBBF24]/50 to-transparent" />
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FACC15]/50 to-transparent" />
 
             {/* Background decorative rings */}
-            <div className="absolute right-[-100px] top-[-100px] w-[500px] h-[500px] rounded-full border border-[#FBBF24]/10 pointer-events-none" />
-            <div className="absolute right-[-60px] top-[-60px] w-[350px] h-[350px] rounded-full border border-[#FBBF24]/10 pointer-events-none" />
+            <div className="absolute right-[-100px] top-[-100px] w-[500px] h-[500px] rounded-full border border-[#FACC15]/10 pointer-events-none" />
+            <div className="absolute right-[-60px] top-[-60px] w-[350px] h-[350px] rounded-full border border-[#FACC15]/10 pointer-events-none" />
 
             <div className="container mx-auto px-4 sm:px-6 relative z-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-14 mb-12 md:mb-20">
@@ -66,7 +66,7 @@ const Footer = () => {
                             {socialLinks.length > 0 ? (
                                 socialLinks.map((link) => {
                                     const Icon = platformIcons[link.platform] || Globe;
-                                    const iconClass = "w-10 h-10 rounded-xl border border-[#0A192F]/10 flex items-center justify-center text-[#0A192F]/40 hover:border-[#FBBF24]/50 hover:text-[#FBBF24] transition-all duration-300 hover:-translate-y-1 bg-white";
+                                    const iconClass = "w-10 h-10 rounded-xl border border-[#0A192F]/10 flex items-center justify-center text-[#0A192F]/40 hover:border-[#FACC15]/50 hover:text-[#FACC15] transition-all duration-300 hover:-translate-y-1 bg-white";
                                     if (link.url) {
                                         return (
                                             <a
@@ -99,8 +99,8 @@ const Footer = () => {
                     <div className="grid grid-cols-2 gap-8 md:contents">
                     {/* Company links */}
                     <div>
-                        <h4 className="text-[#FBBF24] font-black mb-5 md:mb-7 uppercase tracking-[0.22em] text-[10px] flex items-center gap-2">
-                            <span className="w-5 md:w-6 h-px bg-[#FBBF24]/60 inline-block" /> Company
+                        <h4 className="text-[#FACC15] font-black mb-5 md:mb-7 uppercase tracking-[0.22em] text-[10px] flex items-center gap-2">
+                            <span className="w-5 md:w-6 h-px bg-[#FACC15]/60 inline-block" /> Company
                         </h4>
                         <ul className="space-y-3 md:space-y-4">
                             {[
@@ -120,7 +120,7 @@ const Footer = () => {
                                         href={link.href}
                                         className="text-[#0A192F]/60 hover:text-[#0A192F] text-sm font-semibold transition-colors flex items-center gap-2 group py-0.5"
                                     >
-                                        <span className="w-0 group-hover:w-3 h-px bg-[#FBBF24] transition-all duration-300 inline-block" />
+                                        <span className="w-0 group-hover:w-3 h-px bg-[#FACC15] transition-all duration-300 inline-block" />
                                         {link.name}
                                     </Link>
                                 </li>
@@ -130,14 +130,14 @@ const Footer = () => {
 
                     {/* Solutions */}
                     <div>
-                        <h4 className="text-[#FBBF24] font-black mb-5 md:mb-7 uppercase tracking-[0.22em] text-[10px] flex items-center gap-2">
-                            <span className="w-5 md:w-6 h-px bg-[#FBBF24]/60 inline-block" /> Solutions
+                        <h4 className="text-[#FACC15] font-black mb-5 md:mb-7 uppercase tracking-[0.22em] text-[10px] flex items-center gap-2">
+                            <span className="w-5 md:w-6 h-px bg-[#FACC15]/60 inline-block" /> Solutions
                         </h4>
                         <ul className="space-y-3 md:space-y-4">
                             {['Residential Fiber', 'Business Leased Line', 'SD-WAN Solutions', 'Cloud Connectivity', 'Managed Security', 'Colocation'].map((s) => (
                                 <li key={s}>
                                     <span className="text-[#0A192F]/60 hover:text-[#0A192F] text-sm font-semibold transition-colors flex items-center gap-2 group py-0.5">
-                                        <span className="w-0 group-hover:w-3 h-px bg-[#FBBF24] transition-all duration-300 inline-block" />
+                                        <span className="w-0 group-hover:w-3 h-px bg-[#FACC15] transition-all duration-300 inline-block" />
                                         {s}
                                     </span>
                                 </li>
@@ -148,8 +148,8 @@ const Footer = () => {
 
                     {/* Contact */}
                     <div>
-                        <h4 className="text-[#FBBF24] font-black mb-7 uppercase tracking-[0.25em] text-[10px] flex items-center gap-2">
-                            <span className="w-6 h-px bg-[#FBBF24]/60 inline-block" /> Get in Touch
+                        <h4 className="text-[#FACC15] font-black mb-7 uppercase tracking-[0.25em] text-[10px] flex items-center gap-2">
+                            <span className="w-6 h-px bg-[#FACC15]/60 inline-block" /> Get in Touch
                         </h4>
                         <ul className="space-y-5">
                             <li>
@@ -157,7 +157,7 @@ const Footer = () => {
                                     href="mailto:info@srirambroadband.com"
                                     className="flex items-start gap-3 group"
                                 >
-                                    <div className="w-9 h-9 rounded-xl bg-[#FBBF24]/10 border border-[#FBBF24]/20 flex items-center justify-center text-[#FBBF24] flex-shrink-0 group-hover:bg-[#FBBF24] group-hover:text-[#0A192F] transition-all duration-300">
+                                    <div className="w-9 h-9 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/20 flex items-center justify-center text-[#FACC15] flex-shrink-0 group-hover:bg-[#FACC15] group-hover:text-[#0A192F] transition-all duration-300">
                                         <Mail size={15} />
                                     </div>
                                     <span className="text-sm font-semibold text-[#0A192F]/60 group-hover:text-[#0A192F] transition-colors pt-1.5 break-all sm:break-normal">
@@ -170,7 +170,7 @@ const Footer = () => {
                                     href="tel:+919344584000"
                                     className="flex items-start gap-3 group"
                                 >
-                                    <div className="w-9 h-9 rounded-xl bg-[#FBBF24]/10 border border-[#FBBF24]/20 flex items-center justify-center text-[#FBBF24] flex-shrink-0 group-hover:bg-[#FBBF24] group-hover:text-[#0A192F] transition-all duration-300">
+                                    <div className="w-9 h-9 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/20 flex items-center justify-center text-[#FACC15] flex-shrink-0 group-hover:bg-[#FACC15] group-hover:text-[#0A192F] transition-all duration-300">
                                         <Phone size={15} />
                                     </div>
                                     <span className="text-sm font-semibold text-[#0A192F]/55 group-hover:text-[#0A192F] transition-colors pt-1.5">
@@ -180,7 +180,7 @@ const Footer = () => {
                             </li>
                             <li>
                                 <div className="flex items-start gap-3">
-                                    <div className="w-9 h-9 rounded-xl bg-[#FBBF24]/10 border border-[#FBBF24]/20 flex items-center justify-center text-[#FBBF24] flex-shrink-0">
+                                    <div className="w-9 h-9 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/20 flex items-center justify-center text-[#FACC15] flex-shrink-0">
                                         <MapPin size={15} />
                                     </div>
                                     <span className="text-sm font-semibold text-[#0A192F]/55 pt-1.5 leading-relaxed">
@@ -193,8 +193,8 @@ const Footer = () => {
                         {/* Quick CTA */}
                         <Link
                             href="/contact"
-                            className="mt-8 inline-flex items-center gap-2 bg-[#FBBF24] text-[#0A192F] font-black text-xs py-3 px-5 rounded-xl uppercase tracking-widest hover:-translate-y-1 transition-all duration-300"
-                            style={{ boxShadow: '0 6px 20px rgba(251,191,36,0.25)' }}
+                            className="mt-8 inline-flex items-center gap-2 bg-[#FACC15] text-[#0A192F] font-black text-xs py-3 px-5 rounded-xl uppercase tracking-widest hover:-translate-y-1 transition-all duration-300"
+                            style={{ boxShadow: '0 6px 20px rgba(250,204,21,0.25)' }}
                         >
                             Get Connected <ArrowUpRight size={14} />
                         </Link>
@@ -204,8 +204,8 @@ const Footer = () => {
                 {/* Bottom bar */}
                 <div className="pt-8 border-t border-[#0A192F]/10 flex flex-col md:flex-row justify-between items-center gap-5">
                     <div className="flex flex-col md:flex-row items-center gap-2.5 md:gap-6">
-                        <div className="w-7 h-7 rounded-lg bg-[#FBBF24]/15 border border-[#FBBF24]/25 flex items-center justify-center">
-                            <Wifi size={12} className="text-[#FBBF24]" />
+                        <div className="w-7 h-7 rounded-lg bg-[#FACC15]/15 border border-[#FACC15]/25 flex items-center justify-center">
+                            <Wifi size={12} className="text-[#FACC15]" />
                         </div>
                         <p className="text-[10px] font-black text-[#0A192F]/45 uppercase tracking-[0.14em] md:tracking-[0.25em] text-center md:text-left">
                             © {year} Sriram Broadband Services Pvt. Ltd. All Rights Reserved.
@@ -214,7 +214,7 @@ const Footer = () => {
                             href="https://mjwebdesign.in"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-0.5 md:mt-0 text-[10px] font-black text-[#B45309] md:text-[#FBBF24] uppercase tracking-[0.16em] md:tracking-[0.25em] hover:text-[#0A192F] transition-colors text-center md:text-left"
+                            className="mt-0.5 md:mt-0 text-[10px] font-black text-[#B45309] md:text-[#FACC15] uppercase tracking-[0.16em] md:tracking-[0.25em] hover:text-[#0A192F] transition-colors text-center md:text-left"
                         >
                             Crafted by MJ Web Designs
                         </a>

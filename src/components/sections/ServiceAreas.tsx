@@ -9,7 +9,7 @@ export default function ServiceAreas() {
         <section className="py-16 md:py-32 bg-white relative overflow-hidden" id="service-areas">
             {/* Background accents */}
             <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute left-0 top-0 w-[500px] h-[500px] rounded-full bg-[#FBBF24]/10 blur-[120px] -translate-x-1/2 -translate-y-1/2" />
+                <div className="absolute left-0 top-0 w-[500px] h-[500px] rounded-full bg-[#FACC15]/10 blur-[120px] -translate-x-1/2 -translate-y-1/2" />
                 <div className="absolute right-0 bottom-0 w-[500px] h-[500px] rounded-full bg-[#0A192F]/10 blur-[120px] translate-x-1/2 translate-y-1/2" />
             </div>
 
@@ -20,7 +20,7 @@ export default function ServiceAreas() {
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="inline-block bg-[#FBBF24]/10 border border-[#FBBF24]/20 text-[#0A192F] px-5 sm:px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.22em] sm:tracking-[0.3em] mb-4 md:mb-6"
+                        className="inline-block bg-[#FACC15]/10 border border-[#FACC15]/20 text-[#0A192F] px-5 sm:px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.22em] sm:tracking-[0.3em] mb-4 md:mb-6"
                     >
                         Network Presence
                     </motion.div>
@@ -31,7 +31,7 @@ export default function ServiceAreas() {
                         className="text-3xl sm:text-5xl md:text-7xl font-black text-[#0A192F] tracking-tighter mb-4 md:mb-6 uppercase leading-[1.06]"
                     >
                         Proudly Serving <br />
-                        <span className="text-[#FBBF24]">Across Tamil Nadu.</span>
+                        <span className="text-[#FACC15]">Across Tamil Nadu.</span>
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
@@ -51,14 +51,14 @@ export default function ServiceAreas() {
                     viewport={{ once: true }}
                     className="bg-[#0A192F] rounded-3xl md:rounded-[4rem] p-6 sm:p-10 md:p-20 relative overflow-hidden shadow-2xl text-white"
                 >
-                    <div className="absolute top-0 right-0 w-1/3 h-full bg-[#FBBF24]/10 blur-[100px] pointer-events-none" />
+                    <div className="absolute top-0 right-0 w-1/3 h-full bg-[#FACC15]/10 blur-[100px] pointer-events-none" />
 
                     <div className="grid lg:grid-cols-5 gap-8 lg:gap-16 items-center relative z-10">
                         <div className="lg:col-span-3">
-                            <p className="text-[#FBBF24] text-xs font-black uppercase tracking-[0.22em] sm:tracking-[0.4em] mb-4 md:mb-6">Rapidly Expanding</p>
+                            <p className="text-[#FACC15] text-xs font-black uppercase tracking-[0.22em] sm:tracking-[0.4em] mb-4 md:mb-6">Rapidly Expanding</p>
                             <h3 className="text-2xl sm:text-4xl md:text-5xl font-black mb-5 md:mb-8 leading-[1.1] tracking-tighter uppercase">
                                 Don&apos;t See Your Area? <br className="hidden md:block" />
-                                <span className="text-[#FBBF24]">Global Standard Fiber</span> <br className="hidden md:block" />
+                                <span className="text-[#FACC15]">Global Standard Fiber</span> <br className="hidden md:block" />
                                 is Coming Soon.
                             </h3>
                             <p className="text-white/60 text-sm sm:text-base md:text-lg font-medium leading-relaxed mb-6 md:mb-10 max-w-2xl">
@@ -67,7 +67,7 @@ export default function ServiceAreas() {
                             <div className="flex flex-wrap gap-3 sm:gap-6">
                                 {["No waiting charges", "Free installation survey", "Priority onboarding"].map((item, i) => (
                                     <div key={i} className="flex items-center gap-2">
-                                        <CheckCircle2 size={15} className="text-[#FBBF24] shrink-0" />
+                                        <CheckCircle2 size={15} className="text-[#FACC15] shrink-0" />
                                         <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider sm:tracking-widest text-white/70">{item}</span>
                                     </div>
                                 ))}
@@ -78,7 +78,7 @@ export default function ServiceAreas() {
                             <Link
                                 href="/coverage"
                                 suppressHydrationWarning
-                                className="w-full bg-[#FBBF24] text-[#0A192F] font-black py-4 px-6 sm:py-6 sm:px-10 rounded-2xl text-sm sm:text-base uppercase tracking-widest hover:bg-white transition-all duration-300 shadow-2xl shadow-[#FBBF24]/20 flex items-center justify-center gap-3"
+                                className="w-full bg-[#FACC15] text-[#0A192F] font-black py-4 px-6 sm:py-6 sm:px-10 rounded-2xl text-sm sm:text-base uppercase tracking-widest hover:bg-white transition-all duration-300 shadow-2xl shadow-[#FACC15]/20 flex items-center justify-center gap-3"
                             >
                                 <MapPin size={20} /> Check Availability
                             </Link>

@@ -2,7 +2,7 @@
 /**
  * AnimatedBackground — Site-wide light-theme background system
  * All variants use WHITE / LIGHT backgrounds with subtle animated elements.
- * Colors: Navy (#0A192F) particles + Yellow (#FBBF24) glow accents
+ * Colors: Navy (#0A192F) particles + Yellow (#FACC15) glow accents
  */
 
 import React, { useEffect, useRef } from 'react';
@@ -92,7 +92,7 @@ export function LightHeroBg({ particles = true }: { particles?: boolean }) {
             <div
                 className="absolute top-[-15%] right-[-8%] w-[50%] h-[65%] rounded-full"
                 style={{
-                    background: 'rgba(251,191,36,0.07)',
+                    background: 'rgba(250,204,21,0.07)',
                     filter: 'blur(120px)',
                     animation: 'orbFloat1 18s ease-in-out infinite alternate',
                 }}
@@ -134,7 +134,7 @@ export function LightSectionBg({ variant = 'default' }: { variant?: 'default' | 
             {/* Top-left orb */}
             <div
                 className="absolute top-[-10%] left-[-5%] w-[40%] h-[50%] rounded-full"
-                style={{ background: 'rgba(251,191,36,0.055)', filter: 'blur(100px)' }}
+                style={{ background: 'rgba(250,204,21,0.055)', filter: 'blur(100px)' }}
             />
             {/* Bottom-right orb */}
             <div
@@ -154,7 +154,7 @@ export function LightSectionBg({ variant = 'default' }: { variant?: 'default' | 
                 <div
                     className="absolute inset-0 opacity-[0.02]"
                     style={{
-                        backgroundImage: 'linear-gradient(rgba(251,191,36,1) 1px, transparent 1px), linear-gradient(90deg, rgba(251,191,36,1) 1px, transparent 1px)',
+                        backgroundImage: 'linear-gradient(rgba(250,204,21,1) 1px, transparent 1px), linear-gradient(90deg, rgba(250,204,21,1) 1px, transparent 1px)',
                         backgroundSize: '50px 50px',
                     }}
                 />
@@ -184,7 +184,7 @@ export function GraySectionBg() {
         <div className="absolute inset-0 overflow-hidden pointer-events-none select-none" style={{ zIndex: 0 }}>
             <div
                 className="absolute top-[-5%] right-[0%] w-[35%] h-[60%] rounded-full"
-                style={{ background: 'rgba(251,191,36,0.04)', filter: 'blur(80px)' }}
+                style={{ background: 'rgba(250,204,21,0.04)', filter: 'blur(80px)' }}
             />
             <div
                 className="absolute bottom-[-5%] left-[0%] w-[30%] h-[50%] rounded-full"
@@ -232,7 +232,7 @@ export function LightMeshBg() {
             <div
                 className="absolute inset-0"
                 style={{
-                    backgroundImage: 'radial-gradient(circle at 20% 30%, rgba(251,191,36,0.06) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(10,25,47,0.04) 0%, transparent 50%)',
+                    backgroundImage: 'radial-gradient(circle at 20% 30%, rgba(250,204,21,0.06) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(10,25,47,0.04) 0%, transparent 50%)',
                     animation: 'meshPulse 16s ease-in-out infinite alternate',
                 }}
             />

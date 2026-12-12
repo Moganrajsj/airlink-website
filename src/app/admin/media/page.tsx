@@ -90,7 +90,7 @@ export default function AdminMediaPage() {
                 {/* Header */}
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                     <div>
-                        <h1 className="text-4xl font-black text-[#0A192F] tracking-tighter mb-2 italic">MEDIA LIBRARY<span className="text-[#FBBF24]">.</span></h1>
+                        <h1 className="text-4xl font-black text-[#0A192F] tracking-tighter mb-2 italic">MEDIA LIBRARY<span className="text-[#FACC15]">.</span></h1>
                         <p className="text-[#0A192F]/40 font-bold text-sm uppercase tracking-widest">Manage your digital infrastructure assets</p>
                     </div>
                     <div className="flex items-center gap-4 bg-white p-2 rounded-2xl border border-white/80 shadow-sm">
@@ -101,13 +101,13 @@ export default function AdminMediaPage() {
                         <div className="flex items-center gap-1">
                             <button 
                                 onClick={() => setViewMode("grid")}
-                                className={`p-2.5 rounded-xl transition-all ${viewMode === "grid" ? "bg-[#0A192F] text-[#FBBF24]" : "text-[#0A192F]/20 hover:text-[#0A192F]"}`}
+                                className={`p-2.5 rounded-xl transition-all ${viewMode === "grid" ? "bg-[#0A192F] text-[#FACC15]" : "text-[#0A192F]/20 hover:text-[#0A192F]"}`}
                             >
                                 <Grid size={20} />
                             </button>
                             <button 
                                 onClick={() => setViewMode("list")}
-                                className={`p-2.5 rounded-xl transition-all ${viewMode === "list" ? "bg-[#0A192F] text-[#FBBF24]" : "text-[#0A192F]/20 hover:text-[#0A192F]"}`}
+                                className={`p-2.5 rounded-xl transition-all ${viewMode === "list" ? "bg-[#0A192F] text-[#FACC15]" : "text-[#0A192F]/20 hover:text-[#0A192F]"}`}
                             >
                                 <ListIcon size={20} />
                             </button>
@@ -124,7 +124,7 @@ export default function AdminMediaPage() {
                             placeholder="Search by filename..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full bg-[#F7F8FA] border-none rounded-2xl pl-14 pr-6 py-4 text-sm font-bold text-[#0A192F] focus:ring-2 focus:ring-[#FBBF24] outline-none placeholder-[#0A192F]/20 transition-all"
+                            className="w-full bg-[#F7F8FA] border-none rounded-2xl pl-14 pr-6 py-4 text-sm font-bold text-[#0A192F] focus:ring-2 focus:ring-[#FACC15] outline-none placeholder-[#0A192F]/20 transition-all"
                         />
                     </div>
                     <button 
@@ -138,7 +138,7 @@ export default function AdminMediaPage() {
                 {/* Content */}
                 {isLoading ? (
                     <div className="py-32 text-center">
-                        <div className="w-12 h-12 border-4 border-[#FBBF24] border-t-transparent rounded-full animate-spin mx-auto mb-6" />
+                        <div className="w-12 h-12 border-4 border-[#FACC15] border-t-transparent rounded-full animate-spin mx-auto mb-6" />
                         <p className="font-black text-[#0A192F]/20 uppercase tracking-[0.3em]">Scanning Media Core...</p>
                     </div>
                 ) : filteredFiles.length === 0 ? (
@@ -155,7 +155,7 @@ export default function AdminMediaPage() {
                             <div 
                                 key={file.name}
                                 onClick={() => setSelectedFile(file)}
-                                className="group relative bg-white rounded-3xl p-3 border border-white/80 shadow-sm hover:border-[#FBBF24] hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer overflow-hidden"
+                                className="group relative bg-white rounded-3xl p-3 border border-white/80 shadow-sm hover:border-[#FACC15] hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer overflow-hidden"
                             >
                                 <div className="aspect-square rounded-2xl overflow-hidden bg-gray-50 mb-3 relative">
                                     <img 
@@ -233,7 +233,7 @@ export default function AdminMediaPage() {
                                     <label className="text-[10px] font-black text-[#0A192F]/30 uppercase tracking-[0.2em] mb-2 block">Filename</label>
                                     <div className="bg-[#F7F8FA] p-4 rounded-2xl flex items-center justify-between">
                                         <span className="text-sm font-black text-[#0A192F] truncate max-w-[200px]">{selectedFile.name}</span>
-                                        <button onClick={() => copyToClipboard(selectedFile.url)} className="text-[#FBBF24] hover:text-[#0A192F] transition-colors"><Copy size={16} /></button>
+                                        <button onClick={() => copyToClipboard(selectedFile.url)} className="text-[#FACC15] hover:text-[#0A192F] transition-colors"><Copy size={16} /></button>
                                     </div>
                                 </div>
 
@@ -249,10 +249,10 @@ export default function AdminMediaPage() {
                                 </div>
 
                                 <div className="p-6 bg-[#0A192F] rounded-3xl text-white relative overflow-hidden group">
-                                    <div className="absolute top-0 right-0 w-32 h-32 bg-[#FBBF24]/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
+                                    <div className="absolute top-0 right-0 w-32 h-32 bg-[#FACC15]/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
                                     <div className="relative z-10 flex items-center justify-between">
                                         <div>
-                                            <p className="text-[9px] font-black text-[#FBBF24] uppercase tracking-widest mb-1 italic">Network URL</p>
+                                            <p className="text-[9px] font-black text-[#FACC15] uppercase tracking-widest mb-1 italic">Network URL</p>
                                             <p className="text-xs font-bold text-white/60 truncate max-w-[200px]">{selectedFile.url}</p>
                                         </div>
                                         <a href={selectedFile.url} target="_blank" className="p-3 bg-white/10 rounded-xl hover:bg-white/20 transition-all">

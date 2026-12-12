@@ -48,7 +48,7 @@ export default function DuplicateManager({ groups: initialGroups }: { groups: Du
     return (
         <div className="space-y-4">
             {message && (
-                <p className="text-[11px] font-bold text-[#FBBF24] bg-[#FBBF24]/10 border border-[#FBBF24]/20 rounded-xl px-4 py-2">
+                <p className="text-[11px] font-bold text-[#FACC15] bg-[#FACC15]/10 border border-[#FACC15]/20 rounded-xl px-4 py-2">
                     {message}
                 </p>
             )}
@@ -98,7 +98,7 @@ export default function DuplicateManager({ groups: initialGroups }: { groups: Du
                                         {!isOriginal && (
                                             <div className="flex items-center gap-2">
                                                 {busy === lead.id ? (
-                                                    <Loader2 size={14} className="animate-spin text-[#FBBF24]" />
+                                                    <Loader2 size={14} className="animate-spin text-[#FACC15]" />
                                                 ) : lead.duplicateOfId ? (
                                                     <>
                                                         <button
@@ -109,7 +109,7 @@ export default function DuplicateManager({ groups: initialGroups }: { groups: Du
                                                         </button>
                                                         <button
                                                             onClick={() => act(lead.id, () => keepDuplicateAsSeparate(lead.id))}
-                                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FBBF24] hover:bg-white text-[#0A192F] text-[10px] font-black uppercase tracking-widest transition-all"
+                                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FACC15] hover:bg-white text-[#0A192F] text-[10px] font-black uppercase tracking-widest transition-all"
                                                         >
                                                             <Check size={11} /> Keep separate
                                                         </button>
@@ -117,7 +117,7 @@ export default function DuplicateManager({ groups: initialGroups }: { groups: Du
                                                 ) : (
                                                     <button
                                                         onClick={() => act(lead.id, () => linkDuplicate(lead.id, canonical.id))}
-                                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FBBF24] hover:bg-white text-[#0A192F] text-[10px] font-black uppercase tracking-widest transition-all"
+                                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FACC15] hover:bg-white text-[#0A192F] text-[10px] font-black uppercase tracking-widest transition-all"
                                                     >
                                                         <Link2 size={11} /> Link to first
                                                     </button>

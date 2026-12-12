@@ -41,7 +41,7 @@ export default function AskPanel() {
         <div className="space-y-5">
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                 <div className="flex items-center gap-2 mb-3">
-                    <Sparkles size={16} className="text-[#FBBF24]" />
+                    <Sparkles size={16} className="text-[#FACC15]" />
                     <p className="text-sm font-black text-white">Ask the database</p>
                 </div>
                 <p className="text-[11px] text-white/40 mb-4 leading-relaxed">
@@ -55,12 +55,12 @@ export default function AskPanel() {
                         onChange={(event) => setQuestion(event.target.value)}
                         onKeyDown={(event) => { if (event.key === "Enter") ask(); }}
                         placeholder="e.g. How many spam leads did we get this week?"
-                        className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-[#FBBF24] transition-colors"
+                        className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-[#FACC15] transition-colors"
                     />
                     <button
                         onClick={() => ask()}
                         disabled={pending || !question.trim()}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FBBF24] hover:bg-white disabled:opacity-40 text-[#0A192F] text-[11px] font-black uppercase tracking-widest transition-all"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FACC15] hover:bg-white disabled:opacity-40 text-[#0A192F] text-[11px] font-black uppercase tracking-widest transition-all"
                     >
                         {pending ? <Loader2 size={14} className="animate-spin" /> : <ArrowRight size={14} />} Ask
                     </button>
@@ -72,7 +72,7 @@ export default function AskPanel() {
                             key={suggestion}
                             onClick={() => ask(suggestion)}
                             disabled={pending}
-                            className="text-[10px] font-bold text-white/40 hover:text-[#FBBF24] border border-white/10 hover:border-[#FBBF24]/40 rounded-full px-2.5 py-1 transition-all disabled:opacity-40"
+                            className="text-[10px] font-bold text-white/40 hover:text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 rounded-full px-2.5 py-1 transition-all disabled:opacity-40"
                         >
                             {suggestion}
                         </button>
@@ -92,7 +92,7 @@ export default function AskPanel() {
                             {entry.rows.map((row) => (
                                 <div key={row.label} className="rounded-xl bg-white/5 border border-white/10 px-3 py-2">
                                     <p className="text-[9px] font-black uppercase tracking-widest text-white/30 truncate" title={row.label}>{row.label}</p>
-                                    <p className="text-lg font-black text-[#FBBF24] tabular-nums">{row.value}</p>
+                                    <p className="text-lg font-black text-[#FACC15] tabular-nums">{row.value}</p>
                                 </div>
                             ))}
                         </div>

@@ -16,15 +16,15 @@ interface Testimonial {
     metric: string;
 }
 
-const COLORS = ['#FBBF24', '#60a5fa', '#34d399', '#a78bfa', '#fb923c', '#f43f5e', '#06b6d4'];
+const COLORS = ['#FACC15', '#60a5fa', '#34d399', '#a78bfa', '#fb923c', '#f43f5e', '#06b6d4'];
 
 const FALLBACK: Testimonial[] = [
-    { id: '1', name: "Murugan Textiles", person: "Mr. K. Muthukumar", role: "Proprietor", city: "Dharmapuri", tag: "Textile Business", content: "We export to buyers in the UK and Japan. Every video call matters. Before Airlink, we were constantly dealing with dropped calls and slow file uploads. Since switching, our communication has been flawless.", rating: 5, color: "#FBBF24", metric: "Zero downtime in 10 months" },
+    { id: '1', name: "Murugan Textiles", person: "Mr. K. Muthukumar", role: "Proprietor", city: "Dharmapuri", tag: "Textile Business", content: "We export to buyers in the UK and Japan. Every video call matters. Before Airlink, we were constantly dealing with dropped calls and slow file uploads. Since switching, our communication has been flawless.", rating: 5, color: "#FACC15", metric: "Zero downtime in 10 months" },
     { id: '2', name: "Priya Shankar", person: "Priya Shankar", role: "Work From Home Professional", city: "Dharmapuri", tag: "Family User", content: "My husband works from home, my son streams OTT and online games, and I have my own tutoring classes online. We used to fight over bandwidth every evening! Airlink solved everything.", rating: 5, color: "#60a5fa", metric: "4 devices, zero buffering" },
     { id: '3', name: "Sri Sai Clinic", person: "Dr. Ramesh Babu", role: "Medical Practitioner", city: "Dharmapuri", tag: "Healthcare Office", content: "Patient records in the cloud, online consultations, insurance claim submissions — all of it needs reliable internet. Airlink has been rock-solid. Their 24/7 NOC actually called us before we even noticed an issue.", rating: 5, color: "#34d399", metric: "Mission-critical uptime achieved" },
     { id: '4', name: "Karthik Gaming Zone", person: "Karthik R.", role: "Gaming Café Owner", city: "Dharmapuri", tag: "Gaming Business", content: "Running a gaming café, ping is everything. After Airlink fiber, average ping dropped to under 10ms. Business has doubled because word spread fast about our connection quality.", rating: 5, color: "#a78bfa", metric: "Sub-10ms ping consistently" },
     { id: '5', name: "Vijay Stores", person: "Mr. Vijayakumar", role: "Retail Business Owner", city: "Dharmapuri", tag: "Retail Shop", content: "Our GST billing, UPI payments, and online ordering all run on one connection. Since switching to Airlink, we haven't lost a single sale due to connectivity. Their team installed the same day we called.", rating: 5, color: "#fb923c", metric: "Same-day installation" },
-    { id: '6', name: "Tech Solutions India", person: "Praveen S.", role: "IT Manager", city: "Dharmapuri", tag: "Software Agency", content: "We moved to Airlink's 1 Gbps enterprise leased line last year. Our 200+ developers rely on VPNs and cloud infrastructure daily. The symmetrical speeds are phenomenal.", rating: 5, color: "#FBBF24", metric: "1 Gbps symmetrical speed" },
+    { id: '6', name: "Tech Solutions India", person: "Praveen S.", role: "IT Manager", city: "Dharmapuri", tag: "Software Agency", content: "We moved to Airlink's 1 Gbps enterprise leased line last year. Our 200+ developers rely on VPNs and cloud infrastructure daily. The symmetrical speeds are phenomenal.", rating: 5, color: "#FACC15", metric: "1 Gbps symmetrical speed" },
     { id: '7', name: "Lakshmi Vidya Mandir", person: "Mrs. Revathi D.", role: "Principal", city: "Dharmapuri", tag: "Education", content: "Online classes and smart boards required an upgrade from our old broadband. Airlink provided campus-wide coverage with absolute stability. Even during heavy rain, our network stays up.", rating: 5, color: "#60a5fa", metric: "Campus-wide coverage" },
     { id: '8', name: "Senthil Auto Components", person: "Senthil Kumar", role: "Managing Director", city: "Dharmapuri", tag: "Manufacturing", content: "Our CNC machines and ERP software communicate in real-time. Any network latency halts production. Airlink's dedicated fiber line has been the most reliable investment we've made this year.", rating: 5, color: "#a78bfa", metric: "Zero latency spikes" }
 ];
@@ -141,9 +141,9 @@ export default function LocalTestimonials() {
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 bg-[#FBBF24]/10 border border-[#FBBF24]/20 text-[#0A192F] px-4 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-[0.16em] sm:tracking-[0.3em] mb-4 md:mb-6"
+                        className="inline-flex items-center gap-2 bg-[#FACC15]/10 border border-[#FACC15]/20 text-[#0A192F] px-4 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-[0.16em] sm:tracking-[0.3em] mb-4 md:mb-6"
                     >
-                        <MapPin size={12} className="text-[#FBBF24] shrink-0" /> Real Customers. Real Tamil Nadu.
+                        <MapPin size={12} className="text-[#FACC15] shrink-0" /> Real Customers. Real Tamil Nadu.
                     </motion.div>
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
@@ -151,7 +151,7 @@ export default function LocalTestimonials() {
                         viewport={{ once: true }}
                         className="text-3xl sm:text-4xl md:text-6xl font-black text-[#0A192F] tracking-tight mb-4"
                     >
-                        Trusted Across <span className="text-[#FBBF24]">Tamil Nadu.</span>
+                        Trusted Across <span className="text-[#FACC15]">Tamil Nadu.</span>
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}

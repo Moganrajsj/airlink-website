@@ -17,8 +17,8 @@ const OTTSection = () => {
         <section className="py-32 bg-[#F7F7F8] relative overflow-hidden">
             {/* Subtle Gradient Background */}
             <div className="absolute inset-0 z-0 pointer-events-none opacity-40">
-                <div className="absolute top-0 right-0 w-[40%] h-[40%] bg-[#FF6F00]/10 blur-[120px] rounded-full"></div>
-                <div className="absolute bottom-0 left-0 w-[40%] h-[40%] bg-[#FF8F00]/10 blur-[120px] rounded-full"></div>
+                <div className="absolute top-0 right-0 w-[40%] h-[40%] bg-[#FACC15]/15 blur-[120px] rounded-full"></div>
+                <div className="absolute bottom-0 left-0 w-[40%] h-[40%] bg-[#EAB308]/10 blur-[120px] rounded-full"></div>
             </div>
 
             <div className="container mx-auto px-6 relative z-10">
@@ -30,9 +30,9 @@ const OTTSection = () => {
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            <span className="text-[#FF6F00] font-black text-xs tracking-[0.3em] uppercase mb-8 block">Streaming Benefits</span>
+                            <span className="text-[#EAB308] font-black text-xs tracking-[0.3em] uppercase mb-8 block">Streaming Benefits</span>
                             <h2 className="text-5xl md:text-7xl font-black text-[#1F2933] mb-10 leading-[1.05] tracking-tight">
-                                Stream <span className="text-[#FF6F00]">Unlimited</span> <br />
+                                Stream <span className="text-[#FACC15]">Unlimited</span> <br />
                                 Entertainment.
                             </h2>
                             <p className="text-[#1F2933]/60 text-xl mb-12 font-medium leading-relaxed">
@@ -42,11 +42,11 @@ const OTTSection = () => {
 
                             <div className="grid grid-cols-2 gap-12">
                                 <div>
-                                    <div className="text-4xl font-black text-[#FF6F00] mb-2">15+</div>
+                                    <div className="text-4xl font-black text-[#EAB308] mb-2">15+</div>
                                     <div className="text-xs font-black text-[#1F2933]/30 uppercase tracking-widest">Premium Apps</div>
                                 </div>
                                 <div>
-                                    <div className="text-4xl font-black text-[#FF6F00] mb-2">4K</div>
+                                    <div className="text-4xl font-black text-[#EAB308] mb-2">4K</div>
                                     <div className="text-xs font-black text-[#1F2933]/30 uppercase tracking-widest">Ultra HD Ready</div>
                                 </div>
                             </div>

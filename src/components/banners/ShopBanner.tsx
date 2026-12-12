@@ -64,7 +64,7 @@ export default function ShopBanner({ banner }: ShopBannerProps) {
                         {banner.ctaText && banner.ctaLink && (
                             <Link
                                 href={banner.ctaLink}
-                                className="bg-[#FBBF24] hover:bg-black text-[#0A192F] hover:text-white py-4 px-10 rounded-xl font-black text-sm uppercase tracking-widest transition-all shadow-lg hover:-translate-y-1 flex items-center gap-3 group"
+                                className="bg-[#FACC15] hover:bg-black text-[#0A192F] hover:text-white py-4 px-10 rounded-xl font-black text-sm uppercase tracking-widest transition-all shadow-lg hover:-translate-y-1 flex items-center gap-3 group"
                             >
                                 {banner.ctaText}
                                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />

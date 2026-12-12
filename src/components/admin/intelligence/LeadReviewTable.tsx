@@ -256,18 +256,18 @@ export default function LeadReviewTable({ initialLeads }: { initialLeads: Intell
                         value={search}
                         onChange={(event) => { setSearch(event.target.value); setPage(0); }}
                         placeholder="Search name, mobile, email, city, message…"
-                        className="w-full pl-9 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:border-[#FBBF24] transition-colors"
+                        className="w-full pl-9 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:border-[#FACC15] transition-colors"
                     />
                 </div>
                 <div className="flex items-center gap-2 flex-wrap">
                     <Filter size={14} className="text-white/40" />
-                    <select value={validation} onChange={(event) => { setValidation(event.target.value); setPage(0); }} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FBBF24]">
+                    <select value={validation} onChange={(event) => { setValidation(event.target.value); setPage(0); }} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FACC15]">
                         <option value="" className="bg-[#0A192F]">All validation</option>
                         <option value="valid" className="bg-[#0A192F]">Valid</option>
                         <option value="suspicious" className="bg-[#0A192F]">Suspicious</option>
                         <option value="invalid" className="bg-[#0A192F]">Invalid</option>
                     </select>
-                    <select value={classification} onChange={(event) => { setClassification(event.target.value); setPage(0); }} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FBBF24]">
+                    <select value={classification} onChange={(event) => { setClassification(event.target.value); setPage(0); }} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FACC15]">
                         <option value="" className="bg-[#0A192F]">All classifications</option>
                         <option value="qualified" className="bg-[#0A192F]">Qualified</option>
                         <option value="contactable" className="bg-[#0A192F]">Contactable</option>
@@ -275,13 +275,13 @@ export default function LeadReviewTable({ initialLeads }: { initialLeads: Intell
                         <option value="low_intent" className="bg-[#0A192F]">Low intent</option>
                         <option value="spam" className="bg-[#0A192F]">Spam</option>
                     </select>
-                    <select value={status} onChange={(event) => { setStatus(event.target.value); setPage(0); }} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FBBF24]">
+                    <select value={status} onChange={(event) => { setStatus(event.target.value); setPage(0); }} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FACC15]">
                         <option value="" className="bg-[#0A192F]">All statuses</option>
                         {STATUS_OPTIONS.map((option) => (
                             <option key={option} value={option} className="bg-[#0A192F]">{option}</option>
                         ))}
                     </select>
-                    <select value={owner} onChange={(event) => { setOwner(event.target.value); setPage(0); }} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FBBF24]">
+                    <select value={owner} onChange={(event) => { setOwner(event.target.value); setPage(0); }} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FACC15]">
                         <option value="" className="bg-[#0A192F]">All owners</option>
                         {owners.map((name) => (
                             <option key={name} value={name} className="bg-[#0A192F]">{name}</option>
@@ -297,10 +297,10 @@ export default function LeadReviewTable({ initialLeads }: { initialLeads: Intell
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-2.5">
                 <p className="text-[11px] font-bold text-white/50">
                     {selected.size} selected · {filtered.length} matching · {leads.length} total
-                    {message && <span className="text-[#FBBF24]"> · {message}</span>}
+                    {message && <span className="text-[#FACC15]"> · {message}</span>}
                 </p>
                 <div className="flex items-center gap-2">
-                    <select value={bulkStatus} onChange={(event) => setBulkStatus(event.target.value)} className="bg-white/5 border border-white/10 text-xs text-white/70 px-3 py-1.5 rounded-lg outline-none focus:border-[#FBBF24]">
+                    <select value={bulkStatus} onChange={(event) => setBulkStatus(event.target.value)} className="bg-white/5 border border-white/10 text-xs text-white/70 px-3 py-1.5 rounded-lg outline-none focus:border-[#FACC15]">
                         {STATUS_OPTIONS.map((option) => (
                             <option key={option} value={option} className="bg-[#0A192F]">{option}</option>
                         ))}
@@ -308,7 +308,7 @@ export default function LeadReviewTable({ initialLeads }: { initialLeads: Intell
                     <button
                         onClick={handleBulk}
                         disabled={busy || selected.size === 0}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FBBF24] hover:bg-white disabled:opacity-40 text-[#0A192F] text-[11px] font-black uppercase tracking-widest transition-all"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FACC15] hover:bg-white disabled:opacity-40 text-[#0A192F] text-[11px] font-black uppercase tracking-widest transition-all"
                     >
                         {busy ? <Loader2 size={14} className="animate-spin" /> : <UserCheck size={14} />}
                         Apply to selected
@@ -323,7 +323,7 @@ export default function LeadReviewTable({ initialLeads }: { initialLeads: Intell
                         <thead>
                             <tr className="bg-white/5 border-b border-white/10 text-[10px] uppercase tracking-widest text-white/40">
                                 <th className="px-3 py-3 w-8">
-                                    <button onClick={toggleAllVisible} aria-label="Select all visible leads" className="text-white/40 hover:text-[#FBBF24]">
+                                    <button onClick={toggleAllVisible} aria-label="Select all visible leads" className="text-white/40 hover:text-[#FACC15]">
                                         {visible.length > 0 && visible.every((lead) => selected.has(lead.id))
                                             ? <CheckSquare size={14} />
                                             : <Square size={14} />}
@@ -353,8 +353,8 @@ export default function LeadReviewTable({ initialLeads }: { initialLeads: Intell
                                     <React.Fragment key={lead.id}>
                                         <tr className={`border-b border-white/5 hover:bg-white/5 transition-colors ${index % 2 === 1 ? "bg-white/[0.02]" : ""}`}>
                                             <td className="px-3 py-3">
-                                                <button onClick={() => toggleSelected(lead.id)} aria-label="Select lead" className="text-white/30 hover:text-[#FBBF24]">
-                                                    {selected.has(lead.id) ? <CheckSquare size={14} className="text-[#FBBF24]" /> : <Square size={14} />}
+                                                <button onClick={() => toggleSelected(lead.id)} aria-label="Select lead" className="text-white/30 hover:text-[#FACC15]">
+                                                    {selected.has(lead.id) ? <CheckSquare size={14} className="text-[#FACC15]" /> : <Square size={14} />}
                                                 </button>
                                             </td>
                                             <td className="px-3 py-3">
@@ -402,7 +402,7 @@ export default function LeadReviewTable({ initialLeads }: { initialLeads: Intell
                                                 <button
                                                     onClick={() => setExpandedId(isExpanded ? null : lead.id)}
                                                     aria-label={isExpanded ? "Hide review panel" : "Open review panel"}
-                                                    className="w-8 h-8 rounded-lg bg-white/5 hover:bg-[#FBBF24] hover:text-[#0A192F] text-white/40 inline-flex items-center justify-center transition-all"
+                                                    className="w-8 h-8 rounded-lg bg-white/5 hover:bg-[#FACC15] hover:text-[#0A192F] text-white/40 inline-flex items-center justify-center transition-all"
                                                 >
                                                     {isExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                                                 </button>
@@ -520,12 +520,12 @@ function ReviewPanel({
             </div>
 
             <div className="space-y-3">
-                <div className="rounded-xl bg-white/5 border border-[#FBBF24]/30 p-4 space-y-3">
-                    <p className="text-[9px] font-black uppercase tracking-widest text-[#FBBF24]">Review decision</p>
+                <div className="rounded-xl bg-white/5 border border-[#FACC15]/30 p-4 space-y-3">
+                    <p className="text-[9px] font-black uppercase tracking-widest text-[#FACC15]">Review decision</p>
 
                     <div>
                         <label className="text-[9px] font-black uppercase tracking-widest text-white/40 block mb-1">Outcome label</label>
-                        <select value={outcome} onChange={(event) => setOutcome(event.target.value)} className="w-full bg-[#0A192F] border border-white/10 text-xs text-white/80 px-3 py-2 rounded-lg outline-none focus:border-[#FBBF24]">
+                        <select value={outcome} onChange={(event) => setOutcome(event.target.value)} className="w-full bg-[#0A192F] border border-white/10 text-xs text-white/80 px-3 py-2 rounded-lg outline-none focus:border-[#FACC15]">
                             <option value="">Not reviewed</option>
                             {OUTCOME_LABELS.map((label) => (
                                 <option key={label} value={label}>{label.replace(/_/g, " ")}</option>
@@ -535,7 +535,7 @@ function ReviewPanel({
 
                     <div>
                         <label className="text-[9px] font-black uppercase tracking-widest text-white/40 block mb-1">Correct the classification</label>
-                        <select value={classification} onChange={(event) => setClassification(event.target.value)} className="w-full bg-[#0A192F] border border-white/10 text-xs text-white/80 px-3 py-2 rounded-lg outline-none focus:border-[#FBBF24]">
+                        <select value={classification} onChange={(event) => setClassification(event.target.value)} className="w-full bg-[#0A192F] border border-white/10 text-xs text-white/80 px-3 py-2 rounded-lg outline-none focus:border-[#FACC15]">
                             <option value="">Keep system classification</option>
                             <option value="qualified">Qualified</option>
                             <option value="contactable">Contactable</option>
@@ -547,16 +547,16 @@ function ReviewPanel({
 
                     <div>
                         <label className="text-[9px] font-black uppercase tracking-widest text-white/40 block mb-1">Follow-up owner</label>
-                        <input value={owner} onChange={(event) => setOwner(event.target.value)} placeholder="Team member name" className="w-full bg-[#0A192F] border border-white/10 text-xs text-white/80 px-3 py-2 rounded-lg outline-none focus:border-[#FBBF24]" />
+                        <input value={owner} onChange={(event) => setOwner(event.target.value)} placeholder="Team member name" className="w-full bg-[#0A192F] border border-white/10 text-xs text-white/80 px-3 py-2 rounded-lg outline-none focus:border-[#FACC15]" />
                     </div>
 
                     <div>
                         <label className="text-[9px] font-black uppercase tracking-widest text-white/40 block mb-1">Review note</label>
-                        <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={2} placeholder="What did you find?" className="w-full bg-[#0A192F] border border-white/10 text-xs text-white/80 px-3 py-2 rounded-lg outline-none focus:border-[#FBBF24] resize-y" />
+                        <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={2} placeholder="What did you find?" className="w-full bg-[#0A192F] border border-white/10 text-xs text-white/80 px-3 py-2 rounded-lg outline-none focus:border-[#FACC15] resize-y" />
                     </div>
 
                     <label className="flex items-center gap-2 text-[11px] font-bold text-white/60">
-                        <input type="checkbox" checked={markContacted} onChange={(event) => setMarkContacted(event.target.checked)} className="w-3.5 h-3.5 accent-[#FBBF24]" />
+                        <input type="checkbox" checked={markContacted} onChange={(event) => setMarkContacted(event.target.checked)} className="w-3.5 h-3.5 accent-[#FACC15]" />
                         Log contact now
                     </label>
 
@@ -569,7 +569,7 @@ function ReviewPanel({
                             markContacted,
                         })}
                         disabled={busy}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#FBBF24] hover:bg-white disabled:opacity-50 px-3 py-2 text-[11px] font-black uppercase tracking-widest text-[#0A192F] transition-all"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#FACC15] hover:bg-white disabled:opacity-50 px-3 py-2 text-[11px] font-black uppercase tracking-widest text-[#0A192F] transition-all"
                     >
                         {busy ? <Loader2 size={12} className="animate-spin" /> : <Save size={12} />} Save review
                     </button>

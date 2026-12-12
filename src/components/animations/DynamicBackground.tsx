@@ -21,21 +21,21 @@ const DynamicBackground: React.FC<DynamicBackgroundProps> = ({
     const isDark = theme === "dark";
 
     const getColors = (type: "node" | "line" | "beam" | "particle" | "pulse") => {
-        if (type === "beam" || type === "pulse") return "#FBBF24"; // Always yellow
+        if (type === "beam" || type === "pulse") return "#FACC15"; // Always yellow
 
         if (isDark) {
             switch (type) {
                 case "node": return "rgba(255, 255, 255, 0.4)";
                 case "line": return "rgba(255, 255, 255, 0.1)";
                 case "particle": return "rgba(255, 255, 255, 0.2)";
-                default: return "#FBBF24";
+                default: return "#FACC15";
             }
         } else {
             switch (type) {
                 case "node": return "rgba(10, 25, 47, 0.15)";
                 case "line": return "rgba(10, 25, 47, 0.05)";
                 case "particle": return "rgba(10, 25, 47, 0.3)";
-                default: return "#FBBF24";
+                default: return "#FACC15";
             }
         }
     };

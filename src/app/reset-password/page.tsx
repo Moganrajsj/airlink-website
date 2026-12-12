@@ -77,7 +77,7 @@ function ResetPasswordForm() {
                     placeholder="Minimum 8 characters"
                     value={password}
                     onChange={e => setPassword(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 focus:border-[#FBBF24] text-white placeholder-white/30 rounded-xl px-4 py-3 text-sm outline-none transition-colors"
+                    className="w-full bg-white/5 border border-white/10 focus:border-[#FACC15] text-white placeholder-white/30 rounded-xl px-4 py-3 text-sm outline-none transition-colors"
                     required
                 />
             </div>
@@ -88,7 +88,7 @@ function ResetPasswordForm() {
                     placeholder="Repeat your new password"
                     value={confirm}
                     onChange={e => setConfirm(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 focus:border-[#FBBF24] text-white placeholder-white/30 rounded-xl px-4 py-3 text-sm outline-none transition-colors"
+                    className="w-full bg-white/5 border border-white/10 focus:border-[#FACC15] text-white placeholder-white/30 rounded-xl px-4 py-3 text-sm outline-none transition-colors"
                     required
                 />
             </div>
@@ -96,7 +96,7 @@ function ResetPasswordForm() {
             <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 rounded-xl bg-[#FBBF24] hover:bg-white text-[#0A192F] font-black text-sm uppercase tracking-widest transition-all disabled:opacity-50"
+                className="w-full py-3 rounded-xl bg-[#FACC15] hover:bg-white text-[#0A192F] font-black text-sm uppercase tracking-widest transition-all disabled:opacity-50"
             >
                 {loading ? 'Updating...' : 'Set New Password'}
             </button>
@@ -114,8 +114,8 @@ export default function ResetPasswordPage() {
             >
                 {/* Header */}
                 <div className="flex items-center gap-3 mb-6">
-                    <div className="w-10 h-10 rounded-xl bg-[#FBBF24]/20 flex items-center justify-center">
-                        <KeyRound size={20} className="text-[#FBBF24]" />
+                    <div className="w-10 h-10 rounded-xl bg-[#FACC15]/20 flex items-center justify-center">
+                        <KeyRound size={20} className="text-[#FACC15]" />
                     </div>
                     <div>
                         <h1 className="text-xl font-black text-white tracking-tight">Reset Password</h1>

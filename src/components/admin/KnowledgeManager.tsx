@@ -156,13 +156,13 @@ export default function KnowledgeManager({ initialEntries }: { initialEntries: K
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
                             placeholder="Search answers"
-                            className="pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-xl bg-white text-[#0A192F] outline-none focus:border-[#FBBF24] w-48"
+                            className="pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-xl bg-white text-[#0A192F] outline-none focus:border-[#FACC15] w-48"
                         />
                     </div>
                     <select
                         value={filter}
                         onChange={(event) => setFilter(event.target.value as typeof filter)}
-                        className="px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white text-[#0A192F] outline-none focus:border-[#FBBF24]"
+                        className="px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white text-[#0A192F] outline-none focus:border-[#FACC15]"
                     >
                         <option value="all">All</option>
                         <option value="active">Active</option>
@@ -170,7 +170,7 @@ export default function KnowledgeManager({ initialEntries }: { initialEntries: K
                     </select>
                     <button
                         onClick={openCreate}
-                        className="flex items-center gap-2 px-5 py-2 bg-[#FBBF24] hover:bg-[#0A192F] hover:text-white text-[#0A192F] font-black text-sm rounded-xl transition-all"
+                        className="flex items-center gap-2 px-5 py-2 bg-[#FACC15] hover:bg-[#0A192F] hover:text-white text-[#0A192F] font-black text-sm rounded-xl transition-all"
                     >
                         <Plus size={14} /> Add Answer
                     </button>
@@ -282,7 +282,7 @@ export default function KnowledgeManager({ initialEntries }: { initialEntries: K
                                 <select
                                     value={form.category}
                                     onChange={(event) => setForm((prev) => ({ ...prev, category: event.target.value }))}
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]"
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]"
                                 >
                                     {KNOWLEDGE_CATEGORIES.map((category) => (
                                         <option key={category} value={category}>{category}</option>
@@ -297,7 +297,7 @@ export default function KnowledgeManager({ initialEntries }: { initialEntries: K
                                     value={form.question}
                                     onChange={(event) => setForm((prev) => ({ ...prev, question: event.target.value }))}
                                     placeholder="e.g. How long does installation take?"
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]"
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]"
                                 />
                             </div>
                             <div>
@@ -309,7 +309,7 @@ export default function KnowledgeManager({ initialEntries }: { initialEntries: K
                                     onChange={(event) => setForm((prev) => ({ ...prev, answer: event.target.value }))}
                                     rows={5}
                                     placeholder="Write the exact answer the assistant should give."
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24] resize-y"
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15] resize-y"
                                 />
                             </div>
                             <div>
@@ -320,7 +320,7 @@ export default function KnowledgeManager({ initialEntries }: { initialEntries: K
                                     value={form.keywords}
                                     onChange={(event) => setForm((prev) => ({ ...prev, keywords: event.target.value }))}
                                     placeholder="installation, install time, how long, connection"
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]"
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]"
                                 />
                                 <p className="text-[10px] text-[#0A192F]/35 mt-1">
                                     Used to match this answer to what the visitor actually types.
@@ -339,7 +339,7 @@ export default function KnowledgeManager({ initialEntries }: { initialEntries: K
                                         onChange={(event) =>
                                             setForm((prev) => ({ ...prev, priority: Number(event.target.value) }))
                                         }
-                                        className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]"
+                                        className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]"
                                     />
                                 </div>
                                 <label className="flex items-center gap-2 mt-5 text-sm font-bold text-[#0A192F]/70 select-none">
@@ -366,7 +366,7 @@ export default function KnowledgeManager({ initialEntries }: { initialEntries: K
                             <button
                                 onClick={handleSave}
                                 disabled={isPending}
-                                className="flex-1 py-3 bg-[#0A192F] text-white font-black text-sm rounded-xl hover:bg-[#FBBF24] hover:text-[#0A192F] transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                                className="flex-1 py-3 bg-[#0A192F] text-white font-black text-sm rounded-xl hover:bg-[#FACC15] hover:text-[#0A192F] transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                             >
                                 <Check size={16} /> {isPending ? "Saving..." : "Save"}
                             </button>

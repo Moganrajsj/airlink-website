@@ -185,9 +185,9 @@ const InfrastructurePage = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
-                                className="text-center p-5 sm:p-8 bg-white rounded-2xl sm:rounded-3xl border border-[#0A192F]/10 hover:border-[#FBBF24]/30 transition-all duration-300 shadow-sm"
+                                className="text-center p-5 sm:p-8 bg-white rounded-2xl sm:rounded-3xl border border-[#0A192F]/10 hover:border-[#FACC15]/30 transition-all duration-300 shadow-sm"
                             >
-                                <div className="text-3xl sm:text-4xl md:text-5xl font-black text-[#FBBF24] mb-1.5 sm:mb-2">
+                                <div className="text-3xl sm:text-4xl md:text-5xl font-black text-[#FACC15] mb-1.5 sm:mb-2">
                                     {stat.value}
                                 </div>
                                 <div className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#0A192F]/50">
@@ -205,7 +205,7 @@ const InfrastructurePage = () => {
                 <div className="container mx-auto px-4 sm:px-6">
                     <div className="max-w-3xl mx-auto text-center mb-12 md:mb-20">
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0A192F] mb-4 md:mb-6 tracking-tight">
-                            The Backbone of <span className="text-[#FBBF24]">Connectivity.</span>
+                            The Backbone of <span className="text-[#FACC15]">Connectivity.</span>
                         </h2>
                         <p className="text-base sm:text-lg text-[#0A192F]/55 font-medium">
                             Our network is built with enterprise-grade components and true redundancy at every physical and logical layer.
@@ -220,10 +220,10 @@ const InfrastructurePage = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.08 }}
-                                className="p-6 sm:p-10 bg-white rounded-3xl sm:rounded-[2rem] border border-[#0A192F]/10 hover:border-[#FBBF24]/40 hover:shadow-xl transition-all duration-300 group relative overflow-hidden"
+                                className="p-6 sm:p-10 bg-white rounded-3xl sm:rounded-[2rem] border border-[#0A192F]/10 hover:border-[#FACC15]/40 hover:shadow-xl transition-all duration-300 group relative overflow-hidden"
                             >
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-[#FBBF24]/10 rounded-bl-[100px] -z-10 group-hover:bg-[#FBBF24]/15 transition-colors duration-500"></div>
-                                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#F7F8FA] flex items-center justify-center text-[#FBBF24] mb-6 sm:mb-8 group-hover:bg-[#FBBF24] group-hover:text-white transition-all duration-500 group-hover:scale-110 shadow-sm border border-[#0A192F]/10">
+                                <div className="absolute top-0 right-0 w-32 h-32 bg-[#FACC15]/10 rounded-bl-[100px] -z-10 group-hover:bg-[#FACC15]/15 transition-colors duration-500"></div>
+                                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#F7F8FA] flex items-center justify-center text-[#FACC15] mb-6 sm:mb-8 group-hover:bg-[#FACC15] group-hover:text-white transition-all duration-500 group-hover:scale-110 shadow-sm border border-[#0A192F]/10">
                                     {feature.icon}
                                 </div>
                                 <h3 className="text-xl sm:text-2xl font-black text-[#0A192F] mb-3 sm:mb-4">
@@ -239,7 +239,7 @@ const InfrastructurePage = () => {
             </section>
 
             {/* Enterprise Service Portfolio */}
-            <section className="py-16 md:py-32 bg-[#FBBF24] text-[#0A192F] relative overflow-hidden">
+            <section className="py-16 md:py-32 bg-[#FACC15] text-[#0A192F] relative overflow-hidden">
                 <MeshBg />
                 <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center mb-12 md:mb-20">
                     <motion.div
@@ -314,11 +314,11 @@ const InfrastructurePage = () => {
                                 className={`h-full w-full ${arr.length === 7 && idx === 6 ? 'md:col-span-2 lg:col-span-1 lg:col-start-2 max-w-lg mx-auto lg:max-w-none' : ''}`}
                             >
                                 <TiltedCard
-                                    className="bg-[#0A192F] backdrop-blur-xl border border-[#FBBF24]/20 p-6 sm:p-10 rounded-3xl sm:rounded-[2.5rem] flex flex-col items-start h-full shadow-2xl"
+                                    className="bg-[#0A192F] backdrop-blur-xl border border-[#FACC15]/20 p-6 sm:p-10 rounded-3xl sm:rounded-[2.5rem] flex flex-col items-start h-full shadow-2xl"
                                     containerClassName="h-full"
                                     rotateAmplitude={8}
                                 >
-                                    <div className="w-16 h-16 rounded-2xl bg-[#FBBF24] flex items-center justify-center text-[#0A192F] mb-8 border border-[#FBBF24]/10 transition-transform duration-500 shadow-lg shadow-[#FBBF24]/10">
+                                    <div className="w-16 h-16 rounded-2xl bg-[#FACC15] flex items-center justify-center text-[#0A192F] mb-8 border border-[#FACC15]/10 transition-transform duration-500 shadow-lg shadow-[#FACC15]/10">
                                         {item.icon}
                                     </div>
                                     <h3 className="text-2xl font-black text-white mb-4 uppercase tracking-tighter leading-tight">
@@ -330,7 +330,7 @@ const InfrastructurePage = () => {
                                     <div className="mt-auto space-y-3 pt-6 border-t border-white/10 w-full">
                                         {item.features.map((feature, fidx) => (
                                             <div key={fidx} className="flex items-start gap-2 text-xs font-bold text-white/80 uppercase tracking-widest">
-                                                <CheckCircle2 size={14} className="text-[#FBBF24] shrink-0 mt-0.5" />
+                                                <CheckCircle2 size={14} className="text-[#FACC15] shrink-0 mt-0.5" />
                                                 {feature}
                                             </div>
                                         ))}
@@ -353,7 +353,7 @@ const InfrastructurePage = () => {
                 <div className="container mx-auto px-4 sm:px-6 relative z-10">
                     <div className="max-w-4xl mx-auto text-center mb-10 md:mb-20">
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0A192F] mb-4 md:mb-6 tracking-tight">
-                            Why <span className="text-[#FBBF24]">Dedicated Leased Line?</span>
+                            Why <span className="text-[#FACC15]">Dedicated Leased Line?</span>
                         </h2>
                         <p className="text-base sm:text-lg text-[#0A192F]/55 font-medium">
                             A direct comparison confirming why mission-critical businesses cannot rely on shared broadband architectures.
@@ -370,7 +370,7 @@ const InfrastructurePage = () => {
                                     <tr className="bg-[#0A192F] text-white uppercase tracking-widest text-[10px] font-black italic">
                                         <th className="px-4 py-4 sm:px-8 sm:py-6">Feature</th>
                                         <th className="px-4 py-4 sm:px-8 sm:py-6">Shared Broadband</th>
-                                        <th className="px-4 py-4 sm:px-8 sm:py-6 text-[#FBBF24]">Dedicated Leased Line</th>
+                                        <th className="px-4 py-4 sm:px-8 sm:py-6 text-[#FACC15]">Dedicated Leased Line</th>
                                     </tr>
                                 </thead>
                                 <tbody className="text-[#0A192F] font-bold">
@@ -404,7 +404,7 @@ const InfrastructurePage = () => {
                             <div>
                                 <h2 className="text-3xl sm:text-4xl md:text-6xl font-black text-[#0A192F] mb-5 md:mb-8 tracking-tighter leading-tight uppercase">
                                     Request an <br />
-                                    <span className="text-[#FBBF24]">Enterprise Quote.</span>
+                                    <span className="text-[#FACC15]">Enterprise Quote.</span>
                                 </h2>
                                 <p className="text-base sm:text-lg md:text-xl text-[#0A192F]/60 mb-8 md:mb-12 font-medium leading-relaxed">
                                     Connect with our enterprise solutions team to design a custom connectivity architecture for your organization.
@@ -412,7 +412,7 @@ const InfrastructurePage = () => {
 
                                 <div className="space-y-8">
                                     <div className="flex gap-6 p-6 bg-white rounded-3xl border border-[#0A192F]/05 shadow-sm">
-                                        <div className="w-14 h-14 rounded-2xl bg-[#FBBF24]/10 flex items-center justify-center text-[#FBBF24] shrink-0">
+                                        <div className="w-14 h-14 rounded-2xl bg-[#FACC15]/10 flex items-center justify-center text-[#FACC15] shrink-0">
                                             <Shield size={28} />
                                         </div>
                                         <div>
@@ -448,7 +448,7 @@ const InfrastructurePage = () => {
                                                 placeholder="Acme Corp" 
                                                 value={formData.companyName}
                                                 onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                                                className="w-full bg-[#F7F8FA] border border-[#0A192F]/08 rounded-2xl px-6 py-4 outline-none focus:border-[#FBBF24] transition-all font-bold placeholder:text-[#0A192F]/20" 
+                                                className="w-full bg-[#F7F8FA] border border-[#0A192F]/08 rounded-2xl px-6 py-4 outline-none focus:border-[#FACC15] transition-all font-bold placeholder:text-[#0A192F]/20" 
                                             />
                                         </div>
                                         <div className="space-y-2">
@@ -459,7 +459,7 @@ const InfrastructurePage = () => {
                                                 placeholder="Jane Doe" 
                                                 value={formData.contactPerson}
                                                 onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
-                                                className="w-full bg-[#F7F8FA] border border-[#0A192F]/08 rounded-2xl px-6 py-4 outline-none focus:border-[#FBBF24] transition-all font-bold placeholder:text-[#0A192F]/20" 
+                                                className="w-full bg-[#F7F8FA] border border-[#0A192F]/08 rounded-2xl px-6 py-4 outline-none focus:border-[#FACC15] transition-all font-bold placeholder:text-[#0A192F]/20" 
                                             />
                                         </div>
                                     </div>
@@ -472,7 +472,7 @@ const InfrastructurePage = () => {
                                                 placeholder="jane@acmecorp.com" 
                                                 value={formData.email}
                                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                                className="w-full bg-[#F7F8FA] border border-[#0A192F]/08 rounded-2xl px-6 py-4 outline-none focus:border-[#FBBF24] transition-all font-bold placeholder:text-[#0A192F]/20" 
+                                                className="w-full bg-[#F7F8FA] border border-[#0A192F]/08 rounded-2xl px-6 py-4 outline-none focus:border-[#FACC15] transition-all font-bold placeholder:text-[#0A192F]/20" 
                                             />
                                         </div>
                                         <div className="space-y-2">
@@ -483,7 +483,7 @@ const InfrastructurePage = () => {
                                                 placeholder="+91 90000 00000" 
                                                 value={formData.phone}
                                                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                                className="w-full bg-[#F7F8FA] border border-[#0A192F]/08 rounded-2xl px-6 py-4 outline-none focus:border-[#FBBF24] transition-all font-bold placeholder:text-[#0A192F]/20" 
+                                                className="w-full bg-[#F7F8FA] border border-[#0A192F]/08 rounded-2xl px-6 py-4 outline-none focus:border-[#FACC15] transition-all font-bold placeholder:text-[#0A192F]/20" 
                                             />
                                         </div>
                                     </div>
@@ -492,7 +492,7 @@ const InfrastructurePage = () => {
                                         <select 
                                             value={formData.interest}
                                             onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                                            className="w-full bg-[#F7F8FA] border border-[#0A192F]/08 rounded-2xl px-6 py-4 outline-none focus:border-[#FBBF24] transition-all font-bold text-[#0A192F]/60"
+                                            className="w-full bg-[#F7F8FA] border border-[#0A192F]/08 rounded-2xl px-6 py-4 outline-none focus:border-[#FACC15] transition-all font-bold text-[#0A192F]/60"
                                         >
                                             <option>Dedicated Internet Leased Line (ILL / DIA)</option>
                                             <option>Managed Secure ILL</option>
@@ -509,7 +509,7 @@ const InfrastructurePage = () => {
                                             rows={4} 
                                             value={formData.details}
                                             onChange={(e) => setFormData({ ...formData, details: e.target.value })}
-                                            className="w-full bg-[#F7F8FA] border border-[#0A192F]/08 rounded-2xl px-6 py-4 outline-none focus:border-[#FBBF24] transition-all font-bold placeholder:text-[#0A192F]/20 resize-none"
+                                            className="w-full bg-[#F7F8FA] border border-[#0A192F]/08 rounded-2xl px-6 py-4 outline-none focus:border-[#FACC15] transition-all font-bold placeholder:text-[#0A192F]/20 resize-none"
                                         ></textarea>
                                     </div>
                                     
@@ -527,7 +527,7 @@ const InfrastructurePage = () => {
 
                                     <button 
                                         disabled={isSubmitting}
-                                        className={`w-full ${isSubmitting ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#0A192F] hover:text-[#FBBF24]'} bg-[#FBBF24] text-[#0A192F] font-black py-6 rounded-2xl uppercase tracking-widest transition-all duration-300 shadow-xl flex items-center justify-center gap-3`}
+                                        className={`w-full ${isSubmitting ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#0A192F] hover:text-[#FACC15]'} bg-[#FACC15] text-[#0A192F] font-black py-6 rounded-2xl uppercase tracking-widest transition-all duration-300 shadow-xl flex items-center justify-center gap-3`}
                                     >
                                         {isSubmitting ? 'Processing...' : 'Submit Inquiry'} <ArrowRight size={20} />
                                     </button>
@@ -598,7 +598,7 @@ const InfrastructurePage = () => {
                                         transition={{ delay: i * 0.1 }}
                                         className="bg-white/80 border border-[#0A192F]/08 p-8 rounded-3xl"
                                     >
-                                        <div className="text-[#FBBF24] mb-6 flex justify-center">
+                                        <div className="text-[#FACC15] mb-6 flex justify-center">
                                             {item.icon}
                                         </div>
                                         <h4 className="text-xl font-black text-[#0A192F] mb-2">{item.title}</h4>

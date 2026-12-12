@@ -29,7 +29,7 @@ const TrustMarquee = () => {
                     {[...promoTexts, ...promoTexts].map((text, idx) => (
                         <div key={idx} className={styles.textWrapper}>
                             <span className={styles.promoText}>{text}</span>
-                            <Star size={14} className={styles.separatorIcon} fill="#FBBF24" stroke="#FBBF24" />
+                            <Star size={14} className={styles.separatorIcon} fill="#FACC15" stroke="#FACC15" />
                         </div>
                     ))}
                 </div>

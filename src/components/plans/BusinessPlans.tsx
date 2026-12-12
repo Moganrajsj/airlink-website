@@ -36,7 +36,7 @@ export default function BusinessPlans() {
                             </div>
                         </div>
 
-                        <Link href="/infrastructure" className="btn-primary w-full sm:w-auto py-4 px-6 sm:px-10 inline-flex items-center justify-center gap-3 shadow-[0_10px_30px_rgba(251,191,36,0.3)] group rounded-xl text-sm sm:text-base">
+                        <Link href="/infrastructure" className="btn-primary w-full sm:w-auto py-4 px-6 sm:px-10 inline-flex items-center justify-center gap-3 shadow-[0_10px_30px_rgba(250,204,21,0.3)] group rounded-xl text-sm sm:text-base">
                             Explore Enterprise Solutions <ArrowRight className="group-hover:translate-x-1 transition-transform shrink-0" />
                         </Link>
                     </div>

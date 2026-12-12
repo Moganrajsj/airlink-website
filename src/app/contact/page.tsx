@@ -93,13 +93,13 @@ const ContactPage = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        <span className="inline-flex items-center justify-center gap-2 py-2 px-5 sm:px-6 rounded-full bg-[#FBBF24]/10 text-[#FBBF24] uppercase text-xs sm:text-sm font-bold tracking-[0.16em] sm:tracking-[0.2em] mb-5 sm:mb-8 border border-[#FBBF24]/20">
+                        <span className="inline-flex items-center justify-center gap-2 py-2 px-5 sm:px-6 rounded-full bg-[#FACC15]/10 text-[#FACC15] uppercase text-xs sm:text-sm font-bold tracking-[0.16em] sm:tracking-[0.2em] mb-5 sm:mb-8 border border-[#FACC15]/20">
                             <Headphones size={16} className="animate-pulse" />
                             Expert Support 24/7
                         </span>
                         <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-[#0A192F] mb-5 sm:mb-8 tracking-tight leading-tight">
                             Ready to <br />
-                            <span className="text-[#FBBF24]">Connect?</span>
+                            <span className="text-[#FACC15]">Connect?</span>
                         </h1>
                         <p className="text-base sm:text-xl md:text-2xl text-[#0A192F]/55 max-w-3xl mx-auto font-medium leading-relaxed">
                             Our technical experts are standing by to design your custom network architecture or assist with your current plans. Let's build something fast together.

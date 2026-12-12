@@ -69,9 +69,9 @@ const CoveragePage = () => {
                     <Squares
                         direction="diagonal"
                         speed={1}
-                        borderColor="#FBBF24"
+                        borderColor="#FACC15"
                         squareSize={40}
-                        hoverFillColor="#ff8f00"
+                        hoverFillColor="#EAB308"
                     />
                 </div>
 
@@ -86,24 +86,24 @@ const CoveragePage = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            <div className="inline-flex items-center gap-2 py-2 px-4 sm:px-5 rounded-full bg-[#FBBF24]/10 text-[#FBBF24] border border-[#FBBF24]/20 mb-6 sm:mb-8 backdrop-blur-md">
+                            <div className="inline-flex items-center gap-2 py-2 px-4 sm:px-5 rounded-full bg-[#FACC15]/10 text-[#FACC15] border border-[#FACC15]/20 mb-6 sm:mb-8 backdrop-blur-md">
                                 <span className="relative flex h-3 w-3">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FBBF24] opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-3 w-3 bg-[#FBBF24]"></span>
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FACC15] opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-3 w-3 bg-[#FACC15]"></span>
                                 </span>
                                 <span className="text-[10px] uppercase font-black tracking-[0.2em] leading-none mt-0.5">Live Network Status</span>
                             </div>
 
                             <h1 className="text-4xl sm:text-6xl md:text-8xl font-black mb-5 sm:mb-8 tracking-tighter leading-[1.06]">
                                 Connecting the <br />
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FBBF24] to-yellow-200">State at Light Speed.</span>
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FACC15] to-yellow-200">State at Light Speed.</span>
                             </h1>
                             <p className="text-base sm:text-xl md:text-2xl text-gray-300 max-w-2xl font-medium leading-relaxed mb-8 sm:mb-12">
                                 Our robust, dark-fiber backbone is actively expanding across Tamil Nadu, delivering zero-latency enterprise connectivity.
                             </p>
 
                             <div className="flex flex-wrap gap-4">
-                                <a href="#checker" className="w-full sm:w-auto justify-center px-7 sm:px-8 py-4 sm:py-5 bg-[#FBBF24] text-[#0A192F] hover:bg-white rounded-2xl font-black uppercase tracking-widest text-xs sm:text-sm transition-all duration-300 flex items-center gap-3">
+                                <a href="#checker" className="w-full sm:w-auto justify-center px-7 sm:px-8 py-4 sm:py-5 bg-[#FACC15] text-[#0A192F] hover:bg-white rounded-2xl font-black uppercase tracking-widest text-xs sm:text-sm transition-all duration-300 flex items-center gap-3">
                                     <MapPin size={18} /> Check Your Area
                                 </a>
                             </div>
@@ -128,11 +128,11 @@ const CoveragePage = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.1 }}
-                                className="bg-white/[0.03] backdrop-blur-xl p-6 sm:p-10 rounded-3xl sm:rounded-[2rem] border border-white/10 hover:border-[#FBBF24]/30 hover:bg-white/[0.05] transition-all group relative overflow-hidden"
+                                className="bg-white/[0.03] backdrop-blur-xl p-6 sm:p-10 rounded-3xl sm:rounded-[2rem] border border-white/10 hover:border-[#FACC15]/30 hover:bg-white/[0.05] transition-all group relative overflow-hidden"
                             >
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-[#FBBF24]/10 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                                <div className="absolute top-0 right-0 w-32 h-32 bg-[#FACC15]/10 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                                <div className="text-gray-400 group-hover:text-[#FBBF24] transition-colors mb-5 sm:mb-8">
+                                <div className="text-gray-400 group-hover:text-[#FACC15] transition-colors mb-5 sm:mb-8">
                                     {area.icon}
                                 </div>
                                 <h3 className="text-2xl sm:text-3xl font-black text-white mb-3 sm:mb-4">{area.district}</h3>
@@ -141,14 +141,14 @@ const CoveragePage = () => {
                         ))}
                     </div>
 
-                    <div className="bg-gradient-to-r from-[#FBBF24]/10 to-transparent p-6 sm:p-12 rounded-3xl sm:rounded-[2rem] border border-[#FBBF24]/20 relative overflow-hidden backdrop-blur-sm">
-                        <div className="absolute right-0 top-0 w-64 h-64 bg-[#FBBF24]/20 rounded-full blur-[80px]"></div>
-                        <h3 className="text-xl sm:text-2xl font-black text-[#FBBF24] mb-5 sm:mb-8 relative z-10 flex items-center gap-3 sm:gap-4">
+                    <div className="bg-gradient-to-r from-[#FACC15]/10 to-transparent p-6 sm:p-12 rounded-3xl sm:rounded-[2rem] border border-[#FACC15]/20 relative overflow-hidden backdrop-blur-sm">
+                        <div className="absolute right-0 top-0 w-64 h-64 bg-[#FACC15]/20 rounded-full blur-[80px]"></div>
+                        <h3 className="text-xl sm:text-2xl font-black text-[#FACC15] mb-5 sm:mb-8 relative z-10 flex items-center gap-3 sm:gap-4">
                             <TrendingUpIcon /> Future Expansion Corridors
                         </h3>
                         <div className="flex flex-wrap gap-3 sm:gap-4 relative z-10">
                             {upcomingAreas.map((city, idx) => (
-                                <span key={idx} className="px-4 sm:px-6 py-2.5 sm:py-3 bg-[#020617] border border-white/15 rounded-full text-white text-xs sm:text-sm font-bold tracking-wider hover:border-[#FBBF24] transition-colors cursor-default">
+                                <span key={idx} className="px-4 sm:px-6 py-2.5 sm:py-3 bg-[#020617] border border-white/15 rounded-full text-white text-xs sm:text-sm font-bold tracking-wider hover:border-[#FACC15] transition-colors cursor-default">
                                     {city}
                                 </span>
                             ))}
@@ -167,11 +167,11 @@ const CoveragePage = () => {
                         className="bg-white/[0.02] backdrop-blur-xl rounded-3xl md:rounded-[3rem] p-5 sm:p-10 md:p-20 border border-white/10 relative overflow-hidden max-w-5xl mx-auto shadow-2xl"
                     >
                         {/* Subtle glow */}
-                        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[50%] h-[50%] bg-[#FBBF24]/10 blur-[120px] rounded-full pointer-events-none" />
+                        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[50%] h-[50%] bg-[#FACC15]/10 blur-[120px] rounded-full pointer-events-none" />
 
                         <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16 relative z-10">
                             <div className="lg:w-1/2 text-left">
-                                <span className="text-[#FBBF24] font-black text-[10px] tracking-[0.25em] sm:tracking-[0.3em] uppercase mb-4 sm:mb-6 block">Check Connectivity</span>
+                                <span className="text-[#FACC15] font-black text-[10px] tracking-[0.25em] sm:tracking-[0.3em] uppercase mb-4 sm:mb-6 block">Check Connectivity</span>
                                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-4 sm:mb-6 leading-tight tracking-tight">
                                     Run a Real-Time <br />Feasibility Check.
                                 </h2>
@@ -194,7 +194,7 @@ const CoveragePage = () => {
                                                 <div className="space-y-3">
                                                     <label className="text-[10px] font-black text-white/40 uppercase tracking-[0.2em] ml-2 block">Area or Pincode</label>
                                                     <div className="relative">
-                                                        <div className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 text-[#FBBF24]">
+                                                        <div className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 text-[#FACC15]">
                                                             <Search size={20} />
                                                         </div>
                                                         <input
@@ -202,13 +202,13 @@ const CoveragePage = () => {
                                                             placeholder="e.g. 600001 or Anna Nagar"
                                                             value={location}
                                                             onChange={(e) => setLocation(e.target.value)}
-                                                            className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 sm:py-5 pl-12 sm:pl-16 pr-4 sm:pr-8 text-white text-base sm:text-lg font-bold outline-none focus:border-[#FBBF24] focus:bg-white/10 transition-all placeholder-white/30"
+                                                            className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 sm:py-5 pl-12 sm:pl-16 pr-4 sm:pr-8 text-white text-base sm:text-lg font-bold outline-none focus:border-[#FACC15] focus:bg-white/10 transition-all placeholder-white/30"
                                                             required
                                                         />
                                                     </div>
                                                 </div>
 
-                                                <button type="submit" className="w-full bg-[#FBBF24] text-[#0A192F] py-4 sm:py-5 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-3 hover:bg-white transition-all shadow-lg shadow-[#FBBF24]/20 active:scale-[0.98]">
+                                                <button type="submit" className="w-full bg-[#FACC15] text-[#0A192F] py-4 sm:py-5 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-3 hover:bg-white transition-all shadow-lg shadow-[#FACC15]/20 active:scale-[0.98]">
                                                     Scan Network <ArrowRight size={20} />
                                                 </button>
                                             </form>
@@ -226,13 +226,13 @@ const CoveragePage = () => {
                                             <form onSubmit={handleFinalSubmit} className="space-y-6 relative z-10">
                                                 <div className="mb-2">
                                                     <h3 className="text-2xl font-black text-white mb-2">Almost Done.</h3>
-                                                    <p className="text-gray-400 text-sm font-medium">Scanning network grid for <strong className="text-[#FBBF24]">{location}</strong>. Who should we notify with the results?</p>
+                                                    <p className="text-gray-400 text-sm font-medium">Scanning network grid for <strong className="text-[#FACC15]">{location}</strong>. Who should we notify with the results?</p>
                                                 </div>
 
                                                 <div className="space-y-3">
                                                     <label className="text-[10px] font-black text-white/40 uppercase tracking-[0.2em] ml-2 block">Full Name</label>
                                                     <div className="relative">
-                                                        <div className="absolute left-5 top-1/2 -translate-y-1/2 text-[#FBBF24]">
+                                                        <div className="absolute left-5 top-1/2 -translate-y-1/2 text-[#FACC15]">
                                                             <User size={18} />
                                                         </div>
                                                         <input
@@ -240,7 +240,7 @@ const CoveragePage = () => {
                                                             placeholder="John Doe"
                                                             value={name}
                                                             onChange={(e) => setName(e.target.value)}
-                                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-12 pr-6 text-white font-bold outline-none focus:border-[#FBBF24] focus:bg-white/10 transition-all placeholder-white/20"
+                                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-12 pr-6 text-white font-bold outline-none focus:border-[#FACC15] focus:bg-white/10 transition-all placeholder-white/20"
                                                             required
                                                         />
                                                     </div>
@@ -249,7 +249,7 @@ const CoveragePage = () => {
                                                 <div className="space-y-3">
                                                     <label className="text-[10px] font-black text-white/40 uppercase tracking-[0.2em] ml-2 block">Phone Number</label>
                                                     <div className="relative">
-                                                        <div className="absolute left-5 top-1/2 -translate-y-1/2 text-[#FBBF24]">
+                                                        <div className="absolute left-5 top-1/2 -translate-y-1/2 text-[#FACC15]">
                                                             <Phone size={18} />
                                                         </div>
                                                         <input
@@ -257,13 +257,13 @@ const CoveragePage = () => {
                                                             placeholder="+91 00000 00000"
                                                             value={phone}
                                                             onChange={(e) => setPhone(e.target.value)}
-                                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-12 pr-6 text-white font-bold outline-none focus:border-[#FBBF24] focus:bg-white/10 transition-all placeholder-white/20"
+                                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-12 pr-6 text-white font-bold outline-none focus:border-[#FACC15] focus:bg-white/10 transition-all placeholder-white/20"
                                                             required
                                                         />
                                                     </div>
                                                 </div>
 
-                                                <button type="submit" disabled={loading} className="w-full bg-[#FBBF24] text-[#0A192F] py-5 mt-2 rounded-xl font-black text-lg flex items-center justify-center hover:bg-white transition-all active:scale-[0.98]">
+                                                <button type="submit" disabled={loading} className="w-full bg-[#FACC15] text-[#0A192F] py-5 mt-2 rounded-xl font-black text-lg flex items-center justify-center hover:bg-white transition-all active:scale-[0.98]">
                                                     {loading ? 'Analyzing...' : 'Confirm Request'}
                                                 </button>
                                                 <button type="button" onClick={() => setStep('search')} className="w-full text-white/40 font-bold text-xs uppercase tracking-widest hover:text-white transition-colors mt-2">Change Location</button>
@@ -305,7 +305,7 @@ const CoveragePage = () => {
 
 // Helper Icon
 const TrendingUpIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#FBBF24]"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#FACC15]"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
 )
 
 // Dummy Icon Component just in case Building2 doesn't import

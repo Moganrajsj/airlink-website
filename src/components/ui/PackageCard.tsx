@@ -53,14 +53,14 @@ const PackageCard: React.FC<PackageCardProps> = ({
                 whileHover={{ y: -8, scale: 1.01 }}
                 transition={{ type: 'spring', stiffness: 300 }}
                 className={`rounded-3xl flex flex-col h-full relative overflow-hidden group border transition-all duration-300 ${isHighlight
-                    ? 'border-[#FBBF24] shadow-[0_8px_40px_rgba(251,191,36,0.35)] hover:shadow-[0_16px_60px_rgba(251,191,36,0.5)]'
+                    ? 'border-[#FACC15] shadow-[0_8px_40px_rgba(250,204,21,0.35)] hover:shadow-[0_16px_60px_rgba(250,204,21,0.5)]'
                     : 'border-white/10 shadow-md hover:shadow-xl text-white'
                     }`}
             >
                 {/* ── Annual Offer Banner (all cards) ── */}
                 <div className={`relative z-10 flex items-center justify-center gap-2 py-2 px-4 text-[10px] whitespace-nowrap font-black uppercase tracking-[0.18em] rounded-t-3xl ${isHighlight
-                    ? 'bg-[#0A192F] text-[#FBBF24]'
-                    : 'bg-[#FBBF24]/15 text-[#FBBF24] border-b border-[#FBBF24]/20'
+                    ? 'bg-[#0A192F] text-[#FACC15]'
+                    : 'bg-[#FACC15]/15 text-[#FACC15] border-b border-[#FACC15]/20'
                     }`}>
                     <Gift size={12} className="shrink-0" />
                     1 Month FREE if paid annually
@@ -68,7 +68,7 @@ const PackageCard: React.FC<PackageCardProps> = ({
 
                 {/* Animated Golden Shine Border for Premium Card */}
                 {isPremium && (
-                    <div className="absolute inset-[-4px] z-0 rounded-3xl bg-[conic-gradient(from_0deg,transparent_0_340deg,#F59E0B_360deg)] animate-[spin_3s_linear_infinite] opacity-100 mix-blend-screen pointer-events-none" />
+                    <div className="absolute inset-[-4px] z-0 rounded-3xl bg-[conic-gradient(from_0deg,transparent_0_340deg,#EAB308_360deg)] animate-[spin_3s_linear_infinite] opacity-100 mix-blend-screen pointer-events-none" />
                 )}
 
                 {/* Card body */}
@@ -81,24 +81,24 @@ const PackageCard: React.FC<PackageCardProps> = ({
                                 style={{ backgroundImage: `url(${bgImage})` }}
                             />
                             <div className={`absolute inset-0 z-0 ${isHighlight
-                                ? 'bg-gradient-to-t from-[#FBBF24] via-[#F59E0B]/90 to-[#FCD34D]/80'
+                                ? 'bg-gradient-to-t from-[#FACC15] via-[#EAB308]/90 to-[#FDE047]/80'
                                 : 'bg-gradient-to-t from-gray-900 via-gray-900/80 to-gray-900/70'}`} />
                         </>
                     ) : (
-                        <div className={`absolute inset-0 z-0 ${isHighlight ? 'bg-[#FBBF24]' : 'bg-gray-900'}`} />
+                        <div className={`absolute inset-0 z-0 ${isHighlight ? 'bg-[#FACC15]' : 'bg-gray-900'}`} />
                     )}
 
                     {/* Glow blob */}
-                    <div className={`absolute top-0 right-0 w-32 h-32 blur-3xl rounded-full opacity-20 z-0 transition-opacity duration-300 group-hover:opacity-40 pointer-events-none ${isHighlight ? 'bg-white' : 'bg-[#FBBF24]'}`} />
+                    <div className={`absolute top-0 right-0 w-32 h-32 blur-3xl rounded-full opacity-20 z-0 transition-opacity duration-300 group-hover:opacity-40 pointer-events-none ${isHighlight ? 'bg-white' : 'bg-[#FACC15]'}`} />
 
                     {/* Popular / Premium badge */}
                     {isPopular && (
-                        <div className="absolute top-0 right-0 bg-[#0A192F] text-[#FBBF24] font-black text-[9px] uppercase tracking-widest py-1.5 px-4 rounded-bl-xl shadow-sm z-10">
+                        <div className="absolute top-0 right-0 bg-[#0A192F] text-[#FACC15] font-black text-[9px] uppercase tracking-widest py-1.5 px-4 rounded-bl-xl shadow-sm z-10">
                             Most Popular
                         </div>
                     )}
                     {isPremium && !isPopular && (
-                        <div className="absolute top-0 right-0 bg-[#0A192F] text-[#FBBF24] font-black text-[9px] uppercase tracking-widest py-1.5 px-4 rounded-bl-xl shadow-sm z-10">
+                        <div className="absolute top-0 right-0 bg-[#0A192F] text-[#FACC15] font-black text-[9px] uppercase tracking-widest py-1.5 px-4 rounded-bl-xl shadow-sm z-10">
                             Premium
                         </div>
                     )}
@@ -108,13 +108,13 @@ const PackageCard: React.FC<PackageCardProps> = ({
                         <div>
                             <span className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3 inline-block ${isHighlight
                                 ? 'bg-[#0A192F]/15 text-[#0A192F]'
-                                : 'bg-[#FBBF24] text-[#0A192F]'
+                                : 'bg-[#FACC15] text-[#0A192F]'
                                 }`}>
                                 {name}
                             </span>
                             <div className="flex items-end gap-1">
                                 <span className={`text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-none ${isHighlight ? 'text-[#0A192F]' : 'text-white'}`}>{speed}</span>
-                                <span className={`text-sm sm:text-base font-bold mb-1 ${isHighlight ? 'text-[#0A192F]' : 'text-[#FBBF24]'}`}>Mbps</span>
+                                <span className={`text-sm sm:text-base font-bold mb-1 ${isHighlight ? 'text-[#0A192F]' : 'text-[#FACC15]'}`}>Mbps</span>
                             </div>
                         </div>
 
@@ -145,8 +145,8 @@ const PackageCard: React.FC<PackageCardProps> = ({
                                             onClick={() => setShowAllOTT(true)}
                                             suppressHydrationWarning
                                             className={`w-10 h-10 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors shadow-sm relative z-0 border-white cursor-pointer ${isHighlight
-                                                ? 'bg-[#0A192F] hover:bg-[#0A192F]/80 text-[#FBBF24]'
-                                                : 'bg-[#FBBF24] hover:bg-white text-[#0A192F]'
+                                                ? 'bg-[#0A192F] hover:bg-[#0A192F]/80 text-[#FACC15]'
+                                                : 'bg-[#FACC15] hover:bg-white text-[#0A192F]'
                                                 }`}
                                         >
                                             <span className="text-[10px] font-black">+{ottApps.length - 5}</span>
@@ -164,7 +164,7 @@ const PackageCard: React.FC<PackageCardProps> = ({
                             <ul className="space-y-3">
                                 {displayBenefits.map((benefit, i) => (
                                     <li key={i} className={`flex items-start gap-3 text-sm font-medium ${isHighlight ? 'text-[#0A192F]/90' : 'text-white/90'}`}>
-                                        <Check size={18} className={`shrink-0 mt-0.5 ${isHighlight ? 'text-[#0A192F]' : 'text-[#FBBF24]'}`} />
+                                        <Check size={18} className={`shrink-0 mt-0.5 ${isHighlight ? 'text-[#0A192F]' : 'text-[#FACC15]'}`} />
                                         <span className="leading-snug">{benefit}</span>
                                     </li>
                                 ))}
@@ -179,7 +179,7 @@ const PackageCard: React.FC<PackageCardProps> = ({
                             suppressHydrationWarning
                             className={`w-full py-4 block rounded-xl font-bold uppercase tracking-widest text-xs transition-all duration-300 text-center shadow-lg relative overflow-hidden group/btn ${isHighlight
                                 ? 'bg-[#0A192F] text-white hover:bg-[#0A192F]/80'
-                                : 'bg-[#FBBF24] text-[#0A192F] hover:bg-white'
+                                : 'bg-[#FACC15] text-[#0A192F] hover:bg-white'
                                 }`}
                         >
                             <span className="relative z-10">Select Plan</span>
@@ -237,7 +237,7 @@ const PackageCard: React.FC<PackageCardProps> = ({
 
                             <div className="mt-10 pt-6 border-t border-gray-100 flex items-center justify-between text-[#0A192F]">
                                 <div className="flex items-center gap-2">
-                                    <div className="w-8 h-8 rounded-lg bg-[#FBBF24]/20 flex items-center justify-center text-[#FBBF24]">
+                                    <div className="w-8 h-8 rounded-lg bg-[#FACC15]/20 flex items-center justify-center text-[#FACC15]">
                                         <Tv size={16} />
                                     </div>
                                     <span className="text-xs font-black uppercase tracking-widest">{ottApps?.length} Premium Apps</span>
@@ -245,7 +245,7 @@ const PackageCard: React.FC<PackageCardProps> = ({
                                 <button
                                     onClick={() => setShowAllOTT(false)}
                                     suppressHydrationWarning
-                                    className="px-6 py-2.5 bg-[#0A192F] text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-full hover:bg-[#FBBF24] hover:text-[#0A192F] transition-all"
+                                    className="px-6 py-2.5 bg-[#0A192F] text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-full hover:bg-[#FACC15] hover:text-[#0A192F] transition-all"
                                 >
                                     Close View
                                 </button>

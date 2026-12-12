@@ -125,7 +125,7 @@ export function buildLeadNotification(lead: LeadNotificationData): {
             ${lead.aiSummary ? `<p style="margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: #ffffff;">${escapeHtml(lead.aiSummary)}</p>` : ''}
             <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
               ${lead.aiIntent ? `<tr><td style="padding: 5px 0; color: #94a3b8; width: 130px;">Intent</td><td style="padding: 5px 0; color: #e2e8f0;">${escapeHtml(lead.aiIntent.replace(/_/g, ' '))}</td></tr>` : ''}
-              ${lead.aiRecommendedPlan ? `<tr><td style="padding: 5px 0; color: #94a3b8;">Recommended plan</td><td style="padding: 5px 0; color: #FBBF24; font-weight: bold;">${escapeHtml(lead.aiRecommendedPlan)}</td></tr>` : ''}
+              ${lead.aiRecommendedPlan ? `<tr><td style="padding: 5px 0; color: #94a3b8;">Recommended plan</td><td style="padding: 5px 0; color: #FACC15; font-weight: bold;">${escapeHtml(lead.aiRecommendedPlan)}</td></tr>` : ''}
               ${lead.aiNextAction ? `<tr><td style="padding: 5px 0; color: #94a3b8;">Next action</td><td style="padding: 5px 0; color: #e2e8f0;">${escapeHtml(lead.aiNextAction)}</td></tr>` : ''}
             </table>
             ${lead.aiReasons ? `<p style="margin: 12px 0 0; font-size: 11px; line-height: 1.5; color: #64748b;">Why this score: ${escapeHtml(lead.aiReasons)}</p>` : ''}
@@ -134,7 +134,7 @@ export function buildLeadNotification(lead: LeadNotificationData): {
   const html = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #f8fafc; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
           <div style="background: ${headerBackground}; padding: 20px 24px; border-radius: 8px 8px 0 0; margin-bottom: 24px;">
-            <h2 style="color: #FBBF24; margin: 0; font-size: 18px;">${headerTitle}</h2>
+            <h2 style="color: #FACC15; margin: 0; font-size: 18px;">${headerTitle}</h2>
             <p style="color: #94a3b8; margin: 4px 0 0; font-size: 12px;">Airlink Broadband Network</p>
           </div>
           <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0;">
@@ -187,10 +187,10 @@ export function buildLeadNotification(lead: LeadNotificationData): {
           <div style="margin-top: 24px; text-align: center;">
             ${last10 ? `<a href="tel:+91${escapeHtml(last10)}" style="display: inline-block; margin: 0 4px 8px; padding: 12px 22px; background: #0A192F; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold;">📞 Call ${escapeHtml(last10)}</a>` : ''}
             ${last10 ? `<a href="https://wa.me/91${escapeHtml(last10)}" style="display: inline-block; margin: 0 4px 8px; padding: 12px 22px; background: #16a34a; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold;">💬 WhatsApp</a>` : ''}
-            <a href="${escapeHtml(leadLink)}" style="display: inline-block; margin: 0 4px 8px; padding: 12px 22px; background: #FBBF24; color: #0A192F; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold;">Open in admin</a>
+            <a href="${escapeHtml(leadLink)}" style="display: inline-block; margin: 0 4px 8px; padding: 12px 22px; background: #FACC15; color: #0A192F; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold;">Open in admin</a>
           </div>
-          <div style="margin-top: 20px; padding: 16px; background: #FEF3C7; border-radius: 8px; border-left: 4px solid #FBBF24;">
-            <p style="margin: 0; color: #92400e; font-size: 13px; font-weight: 600;">⚡ Action Required: Contact this lead within 30 minutes for best conversion rates.</p>
+          <div style="margin-top: 20px; padding: 16px; background: #FEF9C3; border-radius: 8px; border-left: 4px solid #FACC15;">
+            <p style="margin: 0; color: #854D0E; font-size: 13px; font-weight: 600;">⚡ Action Required: Contact this lead within 30 minutes for best conversion rates.</p>
           </div>
           <p style="margin-top: 24px; color: #94a3b8; font-size: 12px; text-align: center;">This is an automated notification from the Airlink Broadband website.</p>
         </div>
@@ -215,12 +215,12 @@ export async function sendPasswordResetEmail(email: string, resetToken: string) 
 
   const html = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0A192F; padding: 40px 24px; border-radius: 12px;">
-          <h2 style="color: #FBBF24; margin: 0 0 16px;">Reset Your Password</h2>
+          <h2 style="color: #FACC15; margin: 0 0 16px;">Reset Your Password</h2>
           <p style="color: #e2e8f0; font-size: 15px; line-height: 1.6;">You requested a password reset for your Airlink Broadband account. Click the button below to set a new password.</p>
-          <a href="${resetUrl}" style="display: inline-block; margin: 24px 0; padding: 14px 32px; background: #FBBF24; color: #0A192F; font-weight: bold; text-decoration: none; border-radius: 8px; font-size: 14px;">Reset Password</a>
-          <p style="color: #94a3b8; font-size: 13px;">This link expires in <strong style="color: #FBBF24;">30 minutes</strong>. If you did not request this, please ignore this email.</p>
+          <a href="${resetUrl}" style="display: inline-block; margin: 24px 0; padding: 14px 32px; background: #FACC15; color: #0A192F; font-weight: bold; text-decoration: none; border-radius: 8px; font-size: 14px;">Reset Password</a>
+          <p style="color: #94a3b8; font-size: 13px;">This link expires in <strong style="color: #FACC15;">30 minutes</strong>. If you did not request this, please ignore this email.</p>
           <hr style="border: 1px solid #1e3a5f; margin: 24px 0;" />
-          <p style="color: #64748b; font-size: 12px;">Airlink Broadband — Sriram Broadband Services Pvt. Ltd. | <a href="https://www.srirambroadband.com" style="color: #FBBF24;">srirambroadband.com</a></p>
+          <p style="color: #64748b; font-size: 12px;">Airlink Broadband — Sriram Broadband Services Pvt. Ltd. | <a href="https://www.srirambroadband.com" style="color: #FACC15;">srirambroadband.com</a></p>
         </div>
     `;
 
@@ -297,16 +297,16 @@ export function buildTicketNotification(ticket: TicketNotificationData): {
           <div style="margin-top: 20px; background: #0A192F; border-radius: 8px; padding: 18px; color: #e2e8f0;">
             <div style="margin-bottom: 10px;">
               <span style="display: inline-block; background: ${prioStyle.color}; color: #ffffff; font-size: 10px; font-weight: bold; letter-spacing: 1px; padding: 4px 10px; border-radius: 999px;">${prioStyle.label}</span>
-              <span style="color: #FBBF24; font-size: 11px; margin-left: 8px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold;">AI Support Triage</span>
+              <span style="color: #FACC15; font-size: 11px; margin-left: 8px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold;">AI Support Triage</span>
             </div>
             ${ticket.aiSummary ? `<p style="margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: #ffffff;">${escapeHtml(ticket.aiSummary)}</p>` : ''}
-            ${ticket.aiSuggestedAction ? `<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #FBBF24;"><strong>Suggested Action:</strong> ${escapeHtml(ticket.aiSuggestedAction)}</p>` : ''}
+            ${ticket.aiSuggestedAction ? `<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #FACC15;"><strong>Suggested Action:</strong> ${escapeHtml(ticket.aiSuggestedAction)}</p>` : ''}
           </div>` : '';
 
   const html = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #f8fafc; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
           <div style="background: ${headerBackground}; padding: 20px 24px; border-radius: 8px 8px 0 0; margin-bottom: 20px;">
-            <h2 style="color: #FBBF24; margin: 0; font-size: 18px;">${headerTitle}</h2>
+            <h2 style="color: #FACC15; margin: 0; font-size: 18px;">${headerTitle}</h2>
             <p style="color: #cbd5e1; margin: 4px 0 0; font-size: 12px;">Airlink Broadband 24/7 NOC & Support Desk</p>
           </div>
           <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0;">
@@ -343,7 +343,7 @@ export function buildTicketNotification(ticket: TicketNotificationData): {
           <div style="margin-top: 22px; text-align: center;">
             ${last10 ? `<a href="tel:+91${escapeHtml(last10)}" style="display: inline-block; margin: 0 4px 8px; padding: 11px 20px; background: #0A192F; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold;">📞 Call ${escapeHtml(last10)}</a>` : ''}
             ${last10 ? `<a href="https://wa.me/91${escapeHtml(last10)}?text=${encodeURIComponent(`Hi ${safeName}, reaching out from Airlink Support regarding Ticket ${safeTicketNo}.`)}" style="display: inline-block; margin: 0 4px 8px; padding: 11px 20px; background: #16a34a; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold;">💬 WhatsApp</a>` : ''}
-            <a href="${escapeHtml(adminLink)}" style="display: inline-block; margin: 0 4px 8px; padding: 11px 20px; background: #FBBF24; color: #0A192F; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold;">Open Ticket in Admin</a>
+            <a href="${escapeHtml(adminLink)}" style="display: inline-block; margin: 0 4px 8px; padding: 11px 20px; background: #FACC15; color: #0A192F; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold;">Open Ticket in Admin</a>
           </div>
           <p style="margin-top: 20px; color: #94a3b8; font-size: 12px; text-align: center;">Automated support alert from Airlink Broadband AI Assistant.</p>
         </div>
@@ -389,13 +389,13 @@ export async function sendCustomerTicketEmail(
   const html = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #f8fafc; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
           <div style="background: #0A192F; padding: 20px 24px; border-radius: 8px 8px 0 0; margin-bottom: 20px;">
-            <h2 style="color: #FBBF24; margin: 0; font-size: 18px;">${headline}</h2>
+            <h2 style="color: #FACC15; margin: 0; font-size: 18px;">${headline}</h2>
             <p style="color: #cbd5e1; margin: 4px 0 0; font-size: 12px;">Airlink Broadband — 24/7 Customer Care</p>
           </div>
           <div style="background: #ffffff; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; color: #1e293b; font-size: 14px; line-height: 1.6;">
             <p style="margin: 0 0 12px;">Vanakkam ${escapeHtml(safeName)},</p>
             <p style="margin: 0 0 16px;">${bodyCopy}</p>
-            <div style="background: #f1f5f9; border-left: 4px solid #FBBF24; padding: 12px 14px; border-radius: 6px; font-size: 13px;">
+            <div style="background: #f1f5f9; border-left: 4px solid #FACC15; padding: 12px 14px; border-radius: 6px; font-size: 13px;">
               <strong>Ticket Number:</strong> ${escapeHtml(safeTicketNo)}<br/>
               <strong>Category:</strong> ${escapeHtml(ticket.categoryLabel)}<br/>
               <strong>Location:</strong> ${escapeHtml(ticket.city)}

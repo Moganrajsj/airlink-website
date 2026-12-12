@@ -59,7 +59,7 @@ export default function AnimatedCursor() {
         <>
             {/* Main tiny dot that follows cursor instantly */}
             <motion.div
-                className="fixed top-0 left-0 w-3 h-3 bg-[#FBBF24] rounded-full pointer-events-none z-[9999] mix-blend-difference"
+                className="fixed top-0 left-0 w-3 h-3 bg-[#FACC15] rounded-full pointer-events-none z-[9999] mix-blend-difference"
                 animate={{
                     x: mousePosition.x - 6,
                     y: mousePosition.y - 6,
@@ -74,13 +74,13 @@ export default function AnimatedCursor() {
 
             {/* Outer ring that lags slightly behind with physics */}
             <motion.div
-                className="fixed top-0 left-0 w-10 h-10 border border-[#FBBF24]/50 rounded-full pointer-events-none z-[9998] flex items-center justify-center backdrop-blur-sm bg-white/5"
+                className="fixed top-0 left-0 w-10 h-10 border border-[#FACC15]/50 rounded-full pointer-events-none z-[9998] flex items-center justify-center backdrop-blur-sm bg-white/5"
                 animate={{
                     x: mousePosition.x - 20,
                     y: mousePosition.y - 20,
                     scale: isHovering ? 1.5 : 1,
-                    backgroundColor: isHovering ? "rgba(251, 191, 36, 0.2)" : "rgba(255, 255, 255, 0.05)",
-                    borderColor: isHovering ? "rgba(251, 191, 36, 0.8)" : "rgba(251, 191, 36, 0.5)",
+                    backgroundColor: isHovering ? "rgba(250, 204, 21, 0.2)" : "rgba(255, 255, 255, 0.05)",
+                    borderColor: isHovering ? "rgba(250, 204, 21, 0.8)" : "rgba(250, 204, 21, 0.5)",
                 }}
                 transition={{
                     type: "spring",

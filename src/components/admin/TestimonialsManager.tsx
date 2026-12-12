@@ -21,7 +21,7 @@ interface Testimonial {
 const API = '/api/admin/testimonials';
 
 const PRESET_COLORS = [
-    { label: 'Gold', value: '#FBBF24' },
+    { label: 'Gold', value: '#FACC15' },
     { label: 'Blue', value: '#60a5fa' },
     { label: 'Green', value: '#34d399' },
     { label: 'Purple', value: '#a78bfa' },
@@ -34,13 +34,13 @@ const StarRating = ({ value, onChange }: { value: number; onChange: (v: number) 
     <div className="flex gap-1">
         {[1, 2, 3, 4, 5].map((s) => (
             <button key={s} type="button" onClick={() => onChange(s)}>
-                <Star size={20} fill={s <= value ? '#FBBF24' : 'transparent'} className={s <= value ? 'text-[#FBBF24]' : 'text-white/20'} />
+                <Star size={20} fill={s <= value ? '#FACC15' : 'transparent'} className={s <= value ? 'text-[#FACC15]' : 'text-white/20'} />
             </button>
         ))}
     </div>
 );
 
-const emptyForm = { name: '', person: '', role: '', city: '', tag: '', content: '', rating: 5, color: '#FBBF24', metric: '', status: true };
+const emptyForm = { name: '', person: '', role: '', city: '', tag: '', content: '', rating: 5, color: '#FACC15', metric: '', status: true };
 
 export default function TestimonialsManager() {
     const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
@@ -92,7 +92,7 @@ export default function TestimonialsManager() {
 
     const startEdit = (t: Testimonial) => {
         setEditId(t.id);
-        setForm({ name: t.name, person: t.person || t.name, role: t.role, city: t.city || '', tag: t.tag || '', content: t.content, rating: t.rating, color: t.color || '#FBBF24', metric: t.metric || '', status: t.status });
+        setForm({ name: t.name, person: t.person || t.name, role: t.role, city: t.city || '', tag: t.tag || '', content: t.content, rating: t.rating, color: t.color || '#FACC15', metric: t.metric || '', status: t.status });
         setShowForm(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -110,7 +110,7 @@ export default function TestimonialsManager() {
                 type={type} placeholder={placeholder}
                 value={form[key] as string}
                 onChange={e => setForm({ ...form, [key]: e.target.value })}
-                className="w-full bg-[#0A192F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#FBBF24] outline-none"
+                className="w-full bg-[#0A192F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#FACC15] outline-none"
             />
         </div>
     );
@@ -125,7 +125,7 @@ export default function TestimonialsManager() {
                 {!showForm && (
                     <button
                         onClick={() => setShowForm(true)}
-                        className="flex items-center gap-2 bg-[#FBBF24] text-[#0A192F] px-6 py-3 rounded-xl font-bold hover:scale-105 transition-all shadow-[0_4px_12px_rgba(251,191,36,0.3)]"
+                        className="flex items-center gap-2 bg-[#FACC15] text-[#0A192F] px-6 py-3 rounded-xl font-bold hover:scale-105 transition-all shadow-[0_4px_12px_rgba(250,204,21,0.3)]"
                     >
                         <Plus size={18} /> Add Testimonial
                     </button>
@@ -166,7 +166,7 @@ export default function TestimonialsManager() {
                             <textarea
                                 rows={4} placeholder="Write the customer testimonial here..."
                                 value={form.content} onChange={e => setForm({ ...form, content: e.target.value })}
-                                className="w-full bg-[#0A192F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#FBBF24] outline-none resize-none"
+                                className="w-full bg-[#0A192F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#FACC15] outline-none resize-none"
                             />
                         </div>
 
@@ -199,7 +199,7 @@ export default function TestimonialsManager() {
                                 <label className="text-sm text-white/60 font-semibold">Show on website</label>
                                 <button
                                     onClick={() => setForm({ ...form, status: !form.status })}
-                                    className={`w-12 h-6 rounded-full transition-all relative ${form.status ? 'bg-[#FBBF24]' : 'bg-white/10'}`}
+                                    className={`w-12 h-6 rounded-full transition-all relative ${form.status ? 'bg-[#FACC15]' : 'bg-white/10'}`}
                                 >
                                     <span className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-all ${form.status ? 'left-7' : 'left-1'}`} />
                                 </button>
@@ -210,7 +210,7 @@ export default function TestimonialsManager() {
                             <button
                                 onClick={handleSave}
                                 disabled={!form.name || !form.content}
-                                className="flex items-center gap-2 bg-[#FBBF24] text-[#0A192F] px-6 py-3 rounded-xl font-bold hover:scale-105 transition-all disabled:opacity-40"
+                                className="flex items-center gap-2 bg-[#FACC15] text-[#0A192F] px-6 py-3 rounded-xl font-bold hover:scale-105 transition-all disabled:opacity-40"
                             >
                                 <Check size={18} /> {editId ? 'Save Changes' : 'Add Testimonial'}
                             </button>
@@ -225,7 +225,7 @@ export default function TestimonialsManager() {
             {/* List */}
             {loading ? (
                 <div className="py-20 text-center">
-                    <div className="animate-spin w-8 h-8 border-2 border-[#FBBF24] border-t-transparent rounded-full mx-auto mb-4" />
+                    <div className="animate-spin w-8 h-8 border-2 border-[#FACC15] border-t-transparent rounded-full mx-auto mb-4" />
                     <p className="text-white/40">Loading...</p>
                 </div>
             ) : testimonials.length === 0 ? (
@@ -244,7 +244,7 @@ export default function TestimonialsManager() {
                                 <div className="flex items-center gap-4 flex-1 min-w-0">
                                     <div
                                         className="w-11 h-11 rounded-xl flex items-center justify-center text-white font-black text-lg flex-shrink-0"
-                                        style={{ background: t.color || '#FBBF24' }}
+                                        style={{ background: t.color || '#FACC15' }}
                                     >
                                         {(t.person || t.name)[0]}
                                     </div>
@@ -252,9 +252,9 @@ export default function TestimonialsManager() {
                                         <div className="flex items-center gap-2 flex-wrap">
                                             <span className="font-bold text-white text-sm">{t.person || t.name}</span>
                                             {t.city && <span className="text-xs text-white/40">· {t.city}</span>}
-                                            {t.tag && <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full" style={{ background: `${t.color || '#FBBF24'}20`, color: t.color || '#FBBF24' }}>{t.tag}</span>}
+                                            {t.tag && <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full" style={{ background: `${t.color || '#FACC15'}20`, color: t.color || '#FACC15' }}>{t.tag}</span>}
                                             <div className="flex gap-0.5">
-                                                {[...Array(5)].map((_, i) => <Star key={i} size={11} fill={i < t.rating ? '#FBBF24' : 'transparent'} className={i < t.rating ? 'text-[#FBBF24]' : 'text-white/20'} />)}
+                                                {[...Array(5)].map((_, i) => <Star key={i} size={11} fill={i < t.rating ? '#FACC15' : 'transparent'} className={i < t.rating ? 'text-[#FACC15]' : 'text-white/20'} />)}
                                             </div>
                                             <span className={`text-[10px] font-bold uppercase ${t.status ? 'text-green-500' : 'text-white/30'}`}>
                                                 {t.status ? '● Visible' : '○ Hidden'}

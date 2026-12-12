@@ -29,9 +29,9 @@ const GamingBanner = () => {
                             initial={{ opacity: 0, scale: 0.9 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
-                            className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#FBBF24]/20 border border-[#FBBF24]/30 px-3 py-1.5 md:px-4 md:py-2 rounded-full text-[#FBBF24] text-[10px] md:text-xs font-black uppercase tracking-widest shadow-lg shadow-[#FBBF24]/10"
+                            className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#FACC15]/20 border border-[#FACC15]/30 px-3 py-1.5 md:px-4 md:py-2 rounded-full text-[#FACC15] text-[10px] md:text-xs font-black uppercase tracking-widest shadow-lg shadow-[#FACC15]/10"
                         >
-                            <Bolt size={14} className="fill-[#FBBF24] shrink-0" />
+                            <Bolt size={14} className="fill-[#FACC15] shrink-0" />
                             Zero Latency Guaranteed
                         </motion.div>
 
@@ -44,7 +44,7 @@ const GamingBanner = () => {
                             className="text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-black text-white leading-[1.06] tracking-tighter uppercase"
                         >
                             Ultimate Gaming <br />
-                            <span className="text-[#FBBF24] drop-shadow-[0_0_30px_rgba(251,191,36,0.3)]">Performance</span>
+                            <span className="text-[#FACC15] drop-shadow-[0_0_30px_rgba(250,204,21,0.3)]">Performance</span>
                         </motion.h2>
 
                         {/* Description */}
@@ -62,14 +62,14 @@ const GamingBanner = () => {
                         <div className="flex flex-wrap gap-4 md:gap-6 items-center pt-1 md:pt-4">
                             <Link
                                 href="/plans"
-                                className="bg-[#FBBF24] text-[#0A192F] px-5 py-3 md:px-8 md:py-5 rounded-xl md:rounded-2xl font-black text-sm md:text-lg flex items-center gap-2 md:gap-3 hover:bg-white hover:scale-[1.03] active:scale-[0.97] transition-all shadow-[0_20px_40px_rgba(251,191,36,0.3)] min-h-[44px]"
+                                className="bg-[#FACC15] text-[#0A192F] px-5 py-3 md:px-8 md:py-5 rounded-xl md:rounded-2xl font-black text-sm md:text-lg flex items-center gap-2 md:gap-3 hover:bg-white hover:scale-[1.03] active:scale-[0.97] transition-all shadow-[0_20px_40px_rgba(250,204,21,0.3)] min-h-[44px]"
                             >
                                 Level Up
                                 <Rocket size={16} className="md:w-[22px] md:h-[22px]" />
                             </Link>
                             <div className="flex flex-col">
                                 <span className="text-white font-black text-xl md:text-3xl flex items-center gap-1.5 md:gap-2">
-                                    0.5ms <Activity size={16} className="md:w-5 md:h-5 text-[#FBBF24] animate-pulse" />
+                                    0.5ms <Activity size={16} className="md:w-5 md:h-5 text-[#FACC15] animate-pulse" />
                                 </span>
                                 <span className="text-white/55 text-[10px] md:text-xs font-bold uppercase tracking-widest">Avg. Jitter</span>
                             </div>
@@ -93,7 +93,7 @@ const GamingBanner = () => {
                                         initial={{ width: 0 }}
                                         whileInView={{ width: "98%" }}
                                         transition={{ duration: 1.5, delay: 0.5 }}
-                                        className="h-full bg-[#FBBF24]" 
+                                        className="h-full bg-[#FACC15]" 
                                     />
                                 </div>
                                 <p className="text-[10px] text-white/40 font-black uppercase tracking-widest">

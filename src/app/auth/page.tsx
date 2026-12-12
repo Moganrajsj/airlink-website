@@ -41,10 +41,10 @@ export default function AuthPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#0A192F] flex items-center justify-center p-4 selection:bg-[#FBBF24] selection:text-[#0A192F]">
+        <div className="min-h-screen bg-[#0A192F] flex items-center justify-center p-4 selection:bg-[#FACC15] selection:text-[#0A192F]">
             {/* Background elements */}
             <div className="fixed inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#FBBF24]/5 rounded-full blur-[120px]" />
+                <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#FACC15]/5 rounded-full blur-[120px]" />
                 <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-500/5 rounded-full blur-[120px]" />
             </div>
 
@@ -52,10 +52,10 @@ export default function AuthPage() {
                 {/* Logo & Header */}
                 <div className="text-center mb-10">
                     <div className="inline-flex items-center gap-2.5 mb-6 group">
-                        <div className="w-12 h-12 bg-[#FBBF24] rounded-xl flex items-center justify-center shadow-2xl shadow-[#FBBF24]/20 group-hover:scale-110 transition-transform">
+                        <div className="w-12 h-12 bg-[#FACC15] rounded-xl flex items-center justify-center shadow-2xl shadow-[#FACC15]/20 group-hover:scale-110 transition-transform">
                             <ShieldCheck className="text-[#0A192F]" size={24} />
                         </div>
-                        <span className="text-3xl font-black text-white tracking-tighter italic">AIRLINK<span className="text-[#FBBF24]">.</span></span>
+                        <span className="text-3xl font-black text-white tracking-tighter italic">AIRLINK<span className="text-[#FACC15]">.</span></span>
                     </div>
                     <h1 className="text-2xl font-black text-white tracking-tighter uppercase mb-2">Admin Core Login</h1>
                     <p className="text-white/40 text-sm font-bold uppercase tracking-widest">Unauthorized access is strictly prohibited</p>
@@ -64,7 +64,7 @@ export default function AuthPage() {
                 {/* Login Form */}
                 <div className="bg-white/5 backdrop-blur-xl rounded-[2.5rem] p-10 border border-white/10 shadow-2xl overflow-hidden relative group">
                     <div className="absolute top-0 right-0 p-6 opacity-10">
-                        <Sparkles className="text-[#FBBF24]" size={40} />
+                        <Sparkles className="text-[#FACC15]" size={40} />
                     </div>
 
                     <form onSubmit={handleSubmit} className="space-y-6">
@@ -85,7 +85,7 @@ export default function AuthPage() {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder="admin@example.com"
-                                    className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-14 pr-6 text-sm font-bold text-white placeholder:text-white/10 outline-none focus:border-[#FBBF24]/50 focus:ring-1 focus:ring-[#FBBF24]/20 transition-all"
+                                    className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-14 pr-6 text-sm font-bold text-white placeholder:text-white/10 outline-none focus:border-[#FACC15]/50 focus:ring-1 focus:ring-[#FACC15]/20 transition-all"
                                     suppressHydrationWarning
                                 />
                             </div>
@@ -101,7 +101,7 @@ export default function AuthPage() {
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     placeholder="••••••••••••"
-                                    className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-14 pr-6 text-sm font-bold text-white placeholder:text-white/10 outline-none focus:border-[#FBBF24]/50 focus:ring-1 focus:ring-[#FBBF24]/20 transition-all"
+                                    className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-14 pr-6 text-sm font-bold text-white placeholder:text-white/10 outline-none focus:border-[#FACC15]/50 focus:ring-1 focus:ring-[#FACC15]/20 transition-all"
                                     suppressHydrationWarning
                                 />
                             </div>
@@ -110,7 +110,7 @@ export default function AuthPage() {
                         <button 
                             type="submit"
                             disabled={isLoading}
-                            className="w-full bg-[#FBBF24] text-[#0A192F] rounded-2xl py-5 font-black text-sm uppercase tracking-[0.2em] flex items-center justify-center gap-2.5 hover:bg-white hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:hover:scale-100 shadow-xl shadow-[#FBBF24]/10 mt-4"
+                            className="w-full bg-[#FACC15] text-[#0A192F] rounded-2xl py-5 font-black text-sm uppercase tracking-[0.2em] flex items-center justify-center gap-2.5 hover:bg-white hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:hover:scale-100 shadow-xl shadow-[#FACC15]/10 mt-4"
                             suppressHydrationWarning
                         >
                             {isLoading ? (

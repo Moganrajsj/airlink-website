@@ -30,7 +30,7 @@ export default function PainSolution() {
         <section className="py-14 md:py-28 bg-[#F7F8FA] relative overflow-hidden" id="why-airlink">
             <LightSectionBg variant="dots" />
             <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute right-0 top-0 bottom-0 w-1/2 bg-gradient-to-l from-[#FBBF24]/10 to-transparent" />
+                <div className="absolute right-0 top-0 bottom-0 w-1/2 bg-gradient-to-l from-[#FACC15]/10 to-transparent" />
             </div>
 
             <div className="container mx-auto px-4 sm:px-6 relative z-10">
@@ -51,7 +51,7 @@ export default function PainSolution() {
                         className="text-3xl sm:text-4xl md:text-6xl font-black text-[#0A192F] tracking-tight mb-4"
                     >
                         Still Facing{' '}
-                        <span className="text-[#FBBF24]">Slow Internet?</span>
+                        <span className="text-[#FACC15]">Slow Internet?</span>
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
@@ -108,17 +108,17 @@ export default function PainSolution() {
                         className="lg:sticky lg:top-32"
                     >
                         <div
-                            className="rounded-[2rem] border border-[#FBBF24]/20 p-6 md:p-10 relative overflow-hidden bg-white shadow-[0_8px_40px_rgba(251,191,36,0.08)]"
+                            className="rounded-[2rem] border border-[#FACC15]/20 p-6 md:p-10 relative overflow-hidden bg-white shadow-[0_8px_40px_rgba(250,204,21,0.08)]"
                         >
                             {/* Yellow top accent */}
-                            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#FBBF24] to-transparent" />
+                            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#FACC15] to-transparent" />
 
-                            <p className="text-xs font-black uppercase tracking-[0.25em] text-[#FBBF24] mb-6 flex items-center gap-2">
-                                <span className="w-8 h-px bg-[#FBBF24]/60 inline-block" /> The Airlink Solution
+                            <p className="text-xs font-black uppercase tracking-[0.25em] text-[#FACC15] mb-6 flex items-center gap-2">
+                                <span className="w-8 h-px bg-[#FACC15]/60 inline-block" /> The Airlink Solution
                             </p>
 
                             <h3 className="text-2xl md:text-3xl font-black text-[#0A192F] mb-3 leading-snug">
-                                One Switch. <span className="text-[#FBBF24]">Zero Compromises.</span>
+                                One Switch. <span className="text-[#FACC15]">Zero Compromises.</span>
                             </h3>
                             <p className="text-[#0A192F]/55 text-[15px] font-medium mb-8 leading-relaxed">
                                 Airlink's dedicated fiber infrastructure delivers consistent, high-speed connectivity — the same enterprise-grade backbone trusted by Tamil Nadu's leading businesses, now available for your home.
@@ -134,7 +134,7 @@ export default function PainSolution() {
                                         transition={{ delay: 0.1 + i * 0.07 }}
                                         className="flex items-start gap-3"
                                     >
-                                        <CheckCircle2 size={18} className="text-[#FBBF24] mt-0.5 flex-shrink-0" />
+                                        <CheckCircle2 size={18} className="text-[#FACC15] mt-0.5 flex-shrink-0" />
                                         <span className="text-[#0A192F]/70 font-semibold text-sm leading-relaxed">{s}</span>
                                     </motion.li>
                                 ))}
@@ -143,14 +143,14 @@ export default function PainSolution() {
                             <div className="flex flex-col sm:flex-row gap-3">
                                 <Link
                                     href="/plans"
-                                    className="flex-1 text-center bg-[#FBBF24] text-[#0A192F] font-black py-4 px-6 rounded-xl text-sm uppercase tracking-widest transition-all duration-300 hover:-translate-y-1"
-                                    style={{ boxShadow: '0 8px 24px rgba(251,191,36,0.3)' }}
+                                    className="flex-1 text-center bg-[#FACC15] text-[#0A192F] font-black py-4 px-6 rounded-xl text-sm uppercase tracking-widest transition-all duration-300 hover:-translate-y-1"
+                                    style={{ boxShadow: '0 8px 24px rgba(250,204,21,0.3)' }}
                                 >
                                     View Fiber Plans
                                 </Link>
                                 <Link
                                     href="/contact"
-                                    className="flex-1 text-center border border-[#0A192F]/10 text-[#0A192F] font-bold py-4 px-6 rounded-xl text-sm uppercase tracking-widest transition-all duration-300 hover:border-[#FBBF24]/50 hover:text-[#FBBF24]"
+                                    className="flex-1 text-center border border-[#0A192F]/10 text-[#0A192F] font-bold py-4 px-6 rounded-xl text-sm uppercase tracking-widest transition-all duration-300 hover:border-[#FACC15]/50 hover:text-[#FACC15]"
                                     style={{ background: 'rgba(10,25,47,0.03)' }}
                                 >
                                     Book Free Installation

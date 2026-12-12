@@ -111,14 +111,14 @@ const BackgroundPage = () => {
             {/* Header */}
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div>
-                    <h1 className="text-4xl font-black text-[#0A192F] tracking-tighter mb-2">Infrastructure Graphics<span className="text-[#FBBF24]">.</span></h1>
+                    <h1 className="text-4xl font-black text-[#0A192F] tracking-tighter mb-2">Infrastructure Graphics<span className="text-[#FACC15]">.</span></h1>
                     <p className="text-[#0A192F]/40 font-bold text-sm uppercase tracking-widest">Manage layered background animations across sections</p>
                 </div>
                 <button 
                     onClick={() => { resetForm(); setShowForm(true); }}
                     className="inline-flex items-center gap-2.5 bg-[#0A192F] text-white px-8 py-4 rounded-2xl font-black text-sm shadow-xl transition-all hover:-translate-y-1"
                 >
-                    <Plus size={18} className="text-[#FBBF24]" />
+                    <Plus size={18} className="text-[#FACC15]" />
                     Deploy New Asset
                 </button>
             </div>
@@ -136,7 +136,7 @@ const BackgroundPage = () => {
                     />
                 </div>
                 <div className="flex items-center gap-3 pr-2">
-                    <button onClick={loadAssets} className="p-2.5 text-[#0A192F]/40 hover:text-[#FBBF24] transition-colors"><RefreshCcw size={18} /></button>
+                    <button onClick={loadAssets} className="p-2.5 text-[#0A192F]/40 hover:text-[#FACC15] transition-colors"><RefreshCcw size={18} /></button>
                 </div>
             </div>
 
@@ -147,7 +147,7 @@ const BackgroundPage = () => {
                 ) : filteredAssets.length === 0 ? (
                     <div className="py-20 text-center text-[#0A192F]/20 font-black uppercase tracking-widest">No assets deployed</div>
                 ) : filteredAssets.map((asset) => (
-                    <div key={asset.id} className="bg-white rounded-[2rem] border border-white/80 p-8 shadow-[0_8px_32px_rgba(10,25,47,0.04)] group hover:border-[#FBBF24]/20 transition-all duration-300">
+                    <div key={asset.id} className="bg-white rounded-[2rem] border border-white/80 p-8 shadow-[0_8px_32px_rgba(10,25,47,0.04)] group hover:border-[#FACC15]/20 transition-all duration-300">
                         <div className="flex flex-col lg:flex-row items-start lg:items-center gap-10">
                             {/* Section Info */}
                             <div className="w-full lg:w-1/4">
@@ -156,7 +156,7 @@ const BackgroundPage = () => {
                                     <span className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/30">{asset.status ? 'Active' : 'Deactivated'}</span>
                                 </div>
                                 <h3 className="text-2xl font-black text-[#0A192F] tracking-tighter mb-1 uppercase">{asset.sectionName}</h3>
-                                <div className="flex items-center gap-2 text-xs font-bold text-[#FBBF24]">
+                                <div className="flex items-center gap-2 text-xs font-bold text-[#FACC15]">
                                     <Sparkles size={14} />
                                     {asset.animationType}
                                 </div>
@@ -168,8 +168,8 @@ const BackgroundPage = () => {
                                     <p className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/30 mb-2">Speed</p>
                                     <div className="flex items-center gap-3">
                                         <span className="text-sm font-bold text-[#0A192F]">{asset.speed}x</span>
-                                        <div className="h-1 flex-1 bg-[#FBBF24]/10 rounded-full relative">
-                                            <div className="absolute inset-y-0 left-0 bg-[#FBBF24] rounded-full" style={{ width: `${(asset.speed / 5) * 100}%` }} />
+                                        <div className="h-1 flex-1 bg-[#FACC15]/10 rounded-full relative">
+                                            <div className="absolute inset-y-0 left-0 bg-[#FACC15] rounded-full" style={{ width: `${(asset.speed / 5) * 100}%` }} />
                                         </div>
                                     </div>
                                 </div>
@@ -197,7 +197,7 @@ const BackgroundPage = () => {
                                 <button onClick={() => handleToggle(asset.id, asset.status)} className={`flex-1 lg:flex-none p-4 rounded-2xl transition-all ${asset.status ? 'bg-amber-50 text-amber-600' : 'bg-[#F7F8FA] text-[#0A192F]'}`}>
                                     {asset.status ? <Pause size={18} /> : <Play size={18} />}
                                 </button>
-                                <button onClick={() => openEdit(asset)} className="flex-1 lg:flex-none p-4 bg-[#F7F8FA] rounded-2xl text-[#0A192F] hover:bg-[#FBBF24] hover:text-[#0A192F] transition-all"><Edit size={18} /></button>
+                                <button onClick={() => openEdit(asset)} className="flex-1 lg:flex-none p-4 bg-[#F7F8FA] rounded-2xl text-[#0A192F] hover:bg-[#FACC15] hover:text-[#0A192F] transition-all"><Edit size={18} /></button>
                                 <button onClick={() => handleDelete(asset.id)} className="flex-1 lg:flex-none p-4 bg-red-500/10 rounded-2xl text-red-500 hover:bg-red-500 hover:text-white transition-all"><Trash2 size={18} /></button>
                             </div>
                         </div>
@@ -223,7 +223,7 @@ const BackgroundPage = () => {
                                     value={formData.sectionName}
                                     onChange={e => setFormData({...formData, sectionName: e.target.value})}
                                     placeholder="e.g. HERO, FEATURES, CTA"
-                                    className="w-full bg-[#F7F8FA] border-none rounded-2xl p-4 text-sm font-bold text-[#0A192F] focus:ring-2 focus:ring-[#FBBF24] outline-none"
+                                    className="w-full bg-[#F7F8FA] border-none rounded-2xl p-4 text-sm font-bold text-[#0A192F] focus:ring-2 focus:ring-[#FACC15] outline-none"
                                 />
                             </div>
 
@@ -233,7 +233,7 @@ const BackgroundPage = () => {
                                     <select 
                                         value={formData.animationType}
                                         onChange={e => setFormData({...formData, animationType: e.target.value})}
-                                        className="w-full bg-[#F7F8FA] border-none rounded-2xl p-4 text-sm font-bold text-[#0A192F] focus:ring-2 focus:ring-[#FBBF24] outline-none appearance-none"
+                                        className="w-full bg-[#F7F8FA] border-none rounded-2xl p-4 text-sm font-bold text-[#0A192F] focus:ring-2 focus:ring-[#FACC15] outline-none appearance-none"
                                     >
                                         <option value="grid">Network Grid</option>
                                         <option value="beams">Fiber Beams</option>
@@ -248,7 +248,7 @@ const BackgroundPage = () => {
                                         type="number" step="0.1" min="0.1" max="5"
                                         value={formData.speed}
                                         onChange={e => setFormData({...formData, speed: parseFloat(e.target.value)})}
-                                        className="w-full bg-[#F7F8FA] border-none rounded-2xl p-4 text-sm font-bold text-[#0A192F] focus:ring-2 focus:ring-[#FBBF24] outline-none"
+                                        className="w-full bg-[#F7F8FA] border-none rounded-2xl p-4 text-sm font-bold text-[#0A192F] focus:ring-2 focus:ring-[#FACC15] outline-none"
                                     />
                                 </div>
                             </div>
@@ -260,7 +260,7 @@ const BackgroundPage = () => {
                                         type="number" step="0.01" min="0" max="1"
                                         value={formData.opacity}
                                         onChange={e => setFormData({...formData, opacity: parseFloat(e.target.value)})}
-                                        className="w-full bg-[#F7F8FA] border-none rounded-2xl p-4 text-sm font-bold text-[#0A192F] focus:ring-2 focus:ring-[#FBBF24] outline-none"
+                                        className="w-full bg-[#F7F8FA] border-none rounded-2xl p-4 text-sm font-bold text-[#0A192F] focus:ring-2 focus:ring-[#FACC15] outline-none"
                                     />
                                 </div>
                                 <div>
@@ -281,13 +281,13 @@ const BackgroundPage = () => {
                                     value={formData.imageUrl || ""}
                                     onChange={e => setFormData({...formData, imageUrl: e.target.value})}
                                     placeholder="/images/fallback.svg"
-                                    className="w-full bg-[#F7F8FA] border-none rounded-2xl p-4 text-sm font-bold text-[#0A192F] focus:ring-2 focus:ring-[#FBBF24] outline-none"
+                                    className="w-full bg-[#F7F8FA] border-none rounded-2xl p-4 text-sm font-bold text-[#0A192F] focus:ring-2 focus:ring-[#FACC15] outline-none"
                                 />
                             </div>
 
                             <button 
                                 disabled={isSubmitting}
-                                className="w-full py-5 bg-[#0A192F] text-white rounded-2xl font-black text-sm uppercase tracking-[0.2em] shadow-xl hover:bg-[#FBBF24] hover:text-[#0A192F] transition-all disabled:opacity-50 mt-4"
+                                className="w-full py-5 bg-[#0A192F] text-white rounded-2xl font-black text-sm uppercase tracking-[0.2em] shadow-xl hover:bg-[#FACC15] hover:text-[#0A192F] transition-all disabled:opacity-50 mt-4"
                             >
                                 {isSubmitting ? 'Syncing...' : editingId ? 'Update Configuration' : 'Deploy Infrastructure Asset'}
                             </button>

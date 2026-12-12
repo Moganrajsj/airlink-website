@@ -63,14 +63,14 @@ export default function IntelligenceDashboard({
                                 onClick={() => setTab(id)}
                                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${
                                     active
-                                        ? "bg-[#FBBF24] text-[#0A192F]"
+                                        ? "bg-[#FACC15] text-[#0A192F]"
                                         : "bg-white/5 border border-white/10 text-white/50 hover:text-white hover:border-white/30"
                                 }`}
                             >
                                 <Icon size={13} />
                                 {label}
                                 {count !== undefined && count > 0 && (
-                                    <span className={`px-1.5 py-0.5 rounded-full text-[9px] ${active ? "bg-[#0A192F] text-[#FBBF24]" : "bg-white/10 text-white/60"}`}>
+                                    <span className={`px-1.5 py-0.5 rounded-full text-[9px] ${active ? "bg-[#0A192F] text-[#FACC15]" : "bg-white/10 text-white/60"}`}>
                                         {count}
                                     </span>
                                 )}

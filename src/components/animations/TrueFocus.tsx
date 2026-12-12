@@ -16,8 +16,8 @@ export default function TrueFocus({
     sentence = "True Focus",
     manualMode = false,
     blurAmount = 5,
-    borderColor = "#FBBF24",
-    glowColor = "rgba(251, 191, 36, 0.6)",
+    borderColor = "#FACC15",
+    glowColor = "rgba(250, 204, 21, 0.6)",
     animationDuration = 0.5,
     pauseBetweenAnimations = 1,
 }: TrueFocusProps) {

@@ -55,7 +55,7 @@
 .iconWrapper {
     width: 64px;
     height: 64px;
-    background: rgba(255, 111, 0, 0.1);
+    background: rgba(250, 204, 21, 0.1);
     color: var(--color-primary);
     border-radius: 16px;
     display: flex;
@@ -67,7 +67,7 @@
 
 .featureCard:hover .iconWrapper {
     background: var(--color-primary);
-    color: #FFFFFF;
+    color: #0A192F;
     transform: rotate(5deg);
 }
 

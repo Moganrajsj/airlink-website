@@ -134,7 +134,7 @@ export default function SocialManager() {
                 {!showAddForm && (
                     <button
                         onClick={() => setShowAddForm(true)}
-                        className="flex items-center gap-2 bg-[#FBBF24] text-[#0A192F] px-6 py-3 rounded-xl font-bold hover:scale-105 transition-all shadow-[0_4px_12px_rgba(251,191,36,0.3)]"
+                        className="flex items-center gap-2 bg-[#FACC15] text-[#0A192F] px-6 py-3 rounded-xl font-bold hover:scale-105 transition-all shadow-[0_4px_12px_rgba(250,204,21,0.3)]"
                     >
                         <Plus size={18} />
                         Add New
@@ -166,7 +166,7 @@ export default function SocialManager() {
                                 <select
                                     value={formData.platform}
                                     onChange={(e) => setFormData({ ...formData, platform: e.target.value })}
-                                    className="w-full bg-[#0A192F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#FBBF24] transition-all outline-none"
+                                    className="w-full bg-[#0A192F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#FACC15] transition-all outline-none"
                                 >
                                     {PLATFORMS.map(p => (
                                         <option key={p.name} value={p.name}>{p.name}</option>
@@ -181,12 +181,12 @@ export default function SocialManager() {
                                         placeholder="https://..."
                                         value={formData.url}
                                         onChange={(e) => setFormData({ ...formData, url: e.target.value })}
-                                        className="flex-1 bg-[#0A192F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#FBBF24] transition-all outline-none"
+                                        className="flex-1 bg-[#0A192F] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#FACC15] transition-all outline-none"
                                     />
                                     <button
                                         onClick={() => handleSave()}
                                         disabled={!formData.url}
-                                        className="bg-[#FBBF24] text-[#0A192F] px-5 py-3 rounded-xl font-bold hover:scale-105 transition-all disabled:opacity-40"
+                                        className="bg-[#FACC15] text-[#0A192F] px-5 py-3 rounded-xl font-bold hover:scale-105 transition-all disabled:opacity-40"
                                     >
                                         <Check size={20} />
                                     </button>
@@ -207,7 +207,7 @@ export default function SocialManager() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {loading ? (
                     <div className="col-span-full py-20 text-center">
-                        <div className="animate-spin w-8 h-8 border-2 border-[#FBBF24] border-t-transparent rounded-full mx-auto mb-4" />
+                        <div className="animate-spin w-8 h-8 border-2 border-[#FACC15] border-t-transparent rounded-full mx-auto mb-4" />
                         <p className="text-white/40">Loading...</p>
                     </div>
                 ) : links.length === 0 ? (
@@ -225,7 +225,7 @@ export default function SocialManager() {
                         >
                             <div className="flex items-start justify-between mb-4">
                                 <div className="flex items-center gap-3">
-                                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${link.status ? 'bg-[#FBBF24]/10 text-[#FBBF24]' : 'bg-white/5 text-white/30'}`}>
+                                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${link.status ? 'bg-[#FACC15]/10 text-[#FACC15]' : 'bg-white/5 text-white/30'}`}>
                                         {PLATFORMS.find(p => p.name === link.platform)?.icon || <Globe size={18} />}
                                     </div>
                                     <div>
@@ -265,12 +265,12 @@ export default function SocialManager() {
                                         value={editUrl}
                                         onChange={(e) => setEditUrl(e.target.value)}
                                         placeholder="https://..."
-                                        className="w-full bg-[#0A192F] border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:border-[#FBBF24] outline-none"
+                                        className="w-full bg-[#0A192F] border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:border-[#FACC15] outline-none"
                                     />
                                     <div className="flex gap-2">
                                         <button
                                             onClick={() => handleEditSave(link.id)}
-                                            className="flex-1 bg-[#FBBF24] text-[#0A192F] py-2 rounded-xl text-xs font-bold"
+                                            className="flex-1 bg-[#FACC15] text-[#0A192F] py-2 rounded-xl text-xs font-bold"
                                         >
                                             Save URL
                                         </button>
@@ -288,7 +288,7 @@ export default function SocialManager() {
                                         {link.url || 'No URL set — click edit to add'}
                                     </span>
                                     {link.url && (
-                                        <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-white/20 hover:text-[#FBBF24] transition-colors">
+                                        <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-white/20 hover:text-[#FACC15] transition-colors">
                                             <ExternalLink size={12} />
                                         </a>
                                     )}

@@ -117,7 +117,7 @@ const Contact = () => {
                                 <button
                                     onClick={() => setStatus('idle')}
                                     suppressHydrationWarning
-                                    className="px-6 py-2 bg-[#FBBF24] text-[#0A192F] font-bold rounded-xl"
+                                    className="px-6 py-2 bg-[#FACC15] text-[#0A192F] font-bold rounded-xl"
                                 >
                                     Send Another Message
                                 </button>

@@ -19,7 +19,7 @@ export default function BlogsPage() {
         {/* Header Section */}
         <div className="max-w-3xl mb-10 sm:mb-16">
           <h1 className="text-3xl sm:text-4xl md:text-6xl font-black text-[#0A192F] mb-4 sm:mb-6 tracking-tight">
-            Airlink <span className="text-[#FBBF24]">Blogs</span>
+            Airlink <span className="text-[#FACC15]">Blogs</span>
           </h1>
           <p className="text-[#0A192F]/60 text-base sm:text-lg md:text-xl font-medium leading-relaxed">
             Expert guides, industry insights, and everything you need to know about the future of connectivity in Tamil Nadu.
@@ -49,14 +49,14 @@ export default function BlogsPage() {
               <div className="p-6 sm:p-8 flex flex-col flex-1">
                 <div className="flex items-center gap-4 text-[10px] font-black text-[#0A192F]/40 uppercase tracking-widest mb-4">
                   <span className="flex items-center gap-1.5">
-                    <Calendar size={12} className="text-[#FBBF24]" /> {post.date}
+                    <Calendar size={12} className="text-[#FACC15]" /> {post.date}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Clock size={12} className="text-[#FBBF24]" /> 5 min read
+                    <Clock size={12} className="text-[#FACC15]" /> 5 min read
                   </span>
                 </div>
 
-                <h2 className="text-xl font-black text-[#0A192F] mb-4 line-clamp-2 group-hover:text-[#FBBF24] transition-colors duration-300">
+                <h2 className="text-xl font-black text-[#0A192F] mb-4 line-clamp-2 group-hover:text-[#FACC15] transition-colors duration-300">
                   {post.title}
                 </h2>
                 
@@ -70,7 +70,7 @@ export default function BlogsPage() {
                     className="inline-flex items-center gap-2 text-xs font-black text-[#0A192F] uppercase tracking-widest group/btn"
                   >
                     Read Full Story
-                    <div className="w-8 h-8 rounded-full bg-[#FBBF24]/10 flex items-center justify-center transition-all duration-300 group-hover/btn:bg-[#FBBF24] group-hover/btn:translate-x-1">
+                    <div className="w-8 h-8 rounded-full bg-[#FACC15]/10 flex items-center justify-center transition-all duration-300 group-hover/btn:bg-[#FACC15] group-hover/btn:translate-x-1">
                       <ArrowRight size={14} />
                     </div>
                   </Link>

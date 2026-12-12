@@ -271,36 +271,36 @@ export default function LeadsTable({ leads, initialSearch = '' }: { leads: Lead[
                         placeholder="Search name, mobile, email, AI summary..."
                         value={search}
                         onChange={e => setSearch(e.target.value)}
-                        className="w-full pl-9 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:border-[#FBBF24] transition-colors"
+                        className="w-full pl-9 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:border-[#FACC15] transition-colors"
                     />
                 </div>
                 <div className="flex items-center gap-2 flex-wrap">
                     <Filter size={14} className="text-white/40" />
-                    <select value={filterTier} onChange={e => setFilterTier(e.target.value)} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FBBF24]">
+                    <select value={filterTier} onChange={e => setFilterTier(e.target.value)} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FACC15]">
                         {TIER_OPTIONS.map(o => <option key={o.value} value={o.value} className="bg-[#0A192F]">{o.label}</option>)}
                     </select>
-                    <select value={filterInterest} onChange={e => setFilterInterest(e.target.value)} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FBBF24]">
+                    <select value={filterInterest} onChange={e => setFilterInterest(e.target.value)} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FACC15]">
                         <option value="">All Services</option>
                         {INTEREST_OPTIONS.map(o => <option key={o} value={o} className="bg-[#0A192F]">{o}</option>)}
                     </select>
-                    <select value={filterStatus} onChange={e => setFilterStatus(e.target.value)} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FBBF24]">
+                    <select value={filterStatus} onChange={e => setFilterStatus(e.target.value)} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FACC15]">
                         <option value="">All Statuses</option>
                         {STATUS_OPTIONS.map(o => <option key={o} value={o} className="bg-[#0A192F]">{o.charAt(0).toUpperCase() + o.slice(1)}</option>)}
                     </select>
-                    <select value={filterSource} onChange={e => setFilterSource(e.target.value)} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FBBF24]">
+                    <select value={filterSource} onChange={e => setFilterSource(e.target.value)} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FACC15]">
                         <option value="">All Sources</option>
                         {SOURCE_OPTIONS.map(o => <option key={o} value={o} className="bg-[#0A192F]">{o}</option>)}
                     </select>
-                    <select value={sort} onChange={e => setSort(e.target.value)} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FBBF24]">
+                    <select value={sort} onChange={e => setSort(e.target.value)} className="bg-white/5 border border-white/10 text-sm text-white/70 px-3 py-2 rounded-xl outline-none focus:border-[#FACC15]">
                         {SORT_OPTIONS.map(o => <option key={o.value} value={o.value} className="bg-[#0A192F]">{o.label}</option>)}
                     </select>
                 </div>
             </div>
 
             {/* AI toolbar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 rounded-2xl border border-[#FBBF24]/20 bg-[#FBBF24]/5 px-4 py-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 rounded-2xl border border-[#FACC15]/20 bg-[#FACC15]/5 px-4 py-3">
                 <div className="flex items-center gap-2 text-xs font-bold text-white/60">
-                    <Sparkles size={14} className="text-[#FBBF24]" />
+                    <Sparkles size={14} className="text-[#FACC15]" />
                     <span>
                         AI lead intelligence
                         {unscoredCount > 0 ? ` · ${unscoredCount} lead${unscoredCount === 1 ? '' : 's'} not scored yet` : ' · all leads scored'}
@@ -313,7 +313,7 @@ export default function LeadsTable({ leads, initialSearch = '' }: { leads: Lead[
                     <button
                         onClick={handleScoreBatches}
                         disabled={batchState.busy}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FBBF24] hover:bg-white disabled:opacity-50 text-[#0A192F] text-[11px] font-black uppercase tracking-widest transition-all"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FACC15] hover:bg-white disabled:opacity-50 text-[#0A192F] text-[11px] font-black uppercase tracking-widest transition-all"
                     >
                         {batchState.busy ? <Loader2 size={14} className="animate-spin" /> : <Brain size={14} />}
                         Score new leads
@@ -411,7 +411,7 @@ export default function LeadsTable({ leads, initialSearch = '' }: { leads: Lead[
                                                 <button
                                                     onClick={() => setExpandedId(isExpanded ? null : lead.id)}
                                                     aria-label={isExpanded ? 'Hide AI details' : 'Show AI details'}
-                                                    className="w-8 h-8 rounded-lg bg-white/5 hover:bg-[#FBBF24] hover:text-[#0A192F] text-white/40 inline-flex items-center justify-center transition-all"
+                                                    className="w-8 h-8 rounded-lg bg-white/5 hover:bg-[#FACC15] hover:text-[#0A192F] text-white/40 inline-flex items-center justify-center transition-all"
                                                 >
                                                     {isExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                                                 </button>
@@ -424,7 +424,7 @@ export default function LeadsTable({ leads, initialSearch = '' }: { leads: Lead[
                                                         <div className="lg:col-span-2 space-y-4">
                                                             <div>
                                                                 <p className="text-[10px] font-black uppercase tracking-widest text-white/30 mb-1 flex items-center gap-1.5">
-                                                                    <Sparkles size={11} className="text-[#FBBF24]" /> AI summary
+                                                                    <Sparkles size={11} className="text-[#FACC15]" /> AI summary
                                                                 </p>
                                                                 <p className="text-sm text-white/80 leading-relaxed">
                                                                     {lead.aiSummary || 'No AI summary yet — only the rule-based score is available.'}
@@ -445,7 +445,7 @@ export default function LeadsTable({ leads, initialSearch = '' }: { leads: Lead[
                                                                 </div>
                                                                 <div className="rounded-xl bg-white/5 border border-white/10 p-3">
                                                                     <p className="text-[9px] font-black uppercase tracking-widest text-white/30 mb-1">Recommended plan</p>
-                                                                    <p className="text-xs font-bold text-[#FBBF24]">{lead.aiRecommendedPlan || '—'}</p>
+                                                                    <p className="text-xs font-bold text-[#FACC15]">{lead.aiRecommendedPlan || '—'}</p>
                                                                 </div>
                                                                 <div className="rounded-xl bg-white/5 border border-white/10 p-3">
                                                                     <p className="text-[9px] font-black uppercase tracking-widest text-white/30 mb-1">Next action</p>
@@ -526,13 +526,13 @@ export default function LeadsTable({ leads, initialSearch = '' }: { leads: Lead[
                                                                 <a href={`tel:+91${(lead.mobile || '').replace(/\D/g, '').slice(-10)}`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-2 text-[11px] font-black uppercase tracking-widest text-white/70 transition-all">
                                                                     <Phone size={12} /> Call lead
                                                                 </a>
-                                                                <a href="/admin/intelligence" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/5 hover:bg-white/10 border border-[#FBBF24]/30 px-3 py-2 text-[11px] font-black uppercase tracking-widest text-[#FBBF24] transition-all">
+                                                                <a href="/admin/intelligence" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/5 hover:bg-white/10 border border-[#FACC15]/30 px-3 py-2 text-[11px] font-black uppercase tracking-widest text-[#FACC15] transition-all">
                                                                     <Sparkles size={12} /> Review in Intelligence
                                                                 </a>
                                                                 <button
                                                                     onClick={() => handleRescore(lead.id)}
                                                                     disabled={scoringId === lead.id}
-                                                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FBBF24] hover:bg-white disabled:opacity-50 px-3 py-2 text-[11px] font-black uppercase tracking-widest text-[#0A192F] transition-all"
+                                                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FACC15] hover:bg-white disabled:opacity-50 px-3 py-2 text-[11px] font-black uppercase tracking-widest text-[#0A192F] transition-all"
                                                                 >
                                                                     {scoringId === lead.id ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />}
                                                                     Re-score with AI

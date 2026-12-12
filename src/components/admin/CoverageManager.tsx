@@ -82,10 +82,10 @@ export default function CoverageManager({
                         Coverage Areas
                     </button>
                     <button onClick={() => setActiveTab("inquiries")} className={`px-4 py-2 text-sm font-black rounded-xl transition-all flex items-center gap-2 ${activeTab === "inquiries" ? "bg-[#0A192F] text-white" : "bg-white border border-gray-200 text-[#0A192F]/60"}`}>
-                        <Users size={14} /> Inquiries <span className="px-2 py-0.5 rounded-full bg-[#FBBF24] text-[#0A192F] text-[10px] font-black">{coverageLeads.length}</span>
+                        <Users size={14} /> Inquiries <span className="px-2 py-0.5 rounded-full bg-[#FACC15] text-[#0A192F] text-[10px] font-black">{coverageLeads.length}</span>
                     </button>
                     {activeTab === "areas" && (
-                        <button onClick={openCreate} className="flex items-center gap-2 px-5 py-2 bg-[#FBBF24] hover:bg-[#0A192F] hover:text-white text-[#0A192F] font-black text-sm rounded-xl transition-all">
+                        <button onClick={openCreate} className="flex items-center gap-2 px-5 py-2 bg-[#FACC15] hover:bg-[#0A192F] hover:text-white text-[#0A192F] font-black text-sm rounded-xl transition-all">
                             <Plus size={14} /> Add Area
                         </button>
                     )}
@@ -172,19 +172,19 @@ export default function CoverageManager({
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">City / Area Name</label>
                                 <input value={cityName} onChange={e => setCityName(e.target.value)}
                                     placeholder="e.g. Dharmapuri"
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]" />
                             </div>
                             <div>
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">Service Status</label>
                                 <select value={status} onChange={e => setStatus(e.target.value)}
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FBBF24]">
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0A192F] outline-none focus:border-[#FACC15]">
                                     {STATUS_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
                                 </select>
                             </div>
                         </div>
                         <div className="flex gap-3 mt-6">
                             <button onClick={handleSave} disabled={isPending || !cityName}
-                                className="flex-1 py-3 bg-[#0A192F] text-white font-black text-sm rounded-xl hover:bg-[#FBBF24] hover:text-[#0A192F] transition-all disabled:opacity-50 flex items-center justify-center gap-2">
+                                className="flex-1 py-3 bg-[#0A192F] text-white font-black text-sm rounded-xl hover:bg-[#FACC15] hover:text-[#0A192F] transition-all disabled:opacity-50 flex items-center justify-center gap-2">
                                 <Check size={16} /> {isPending ? "Saving..." : "Save"}
                             </button>
                             <button onClick={() => setShowForm(false)} className="px-6 py-3 border border-gray-200 text-[#0A192F]/60 font-bold text-sm rounded-xl hover:bg-gray-50 transition-all">Cancel</button>

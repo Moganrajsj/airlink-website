@@ -12,7 +12,7 @@ export default function CookiesPage() {
     <main className="min-h-screen bg-[#F7F8FA] pt-28 pb-16 sm:py-28 px-4 sm:px-6">
       <div className="container mx-auto max-w-3xl">
         <div className="mb-8 sm:mb-12">
-          <span className="text-[#FBBF24] font-black text-xs tracking-[0.3em] uppercase mb-3 sm:mb-4 block">Legal</span>
+          <span className="text-[#FACC15] font-black text-xs tracking-[0.3em] uppercase mb-3 sm:mb-4 block">Legal</span>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0A192F] tracking-tight mb-3 sm:mb-4">Cookie Policy</h1>
           <p className="text-[#0A192F]/55 text-xs sm:text-sm font-medium">Last updated: July 2026 · Sriram Broadband Services Pvt. Ltd.</p>
         </div>
@@ -68,10 +68,10 @@ export default function CookiesPage() {
               You can control and delete cookies through your browser settings. Please note that disabling cookies may affect the functionality of this website. Below are links to cookie management guides for common browsers:
             </p>
             <ul className="list-disc list-inside space-y-2 ml-2 text-sm">
-              <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" className="text-[#FBBF24] font-semibold hover:underline">Google Chrome</a></li>
-              <li><a href="https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox" target="_blank" rel="noopener noreferrer" className="text-[#FBBF24] font-semibold hover:underline">Mozilla Firefox</a></li>
-              <li><a href="https://support.apple.com/en-in/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" className="text-[#FBBF24] font-semibold hover:underline">Apple Safari</a></li>
-              <li><a href="https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer" className="text-[#FBBF24] font-semibold hover:underline">Microsoft Edge</a></li>
+              <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" className="text-[#FACC15] font-semibold hover:underline">Google Chrome</a></li>
+              <li><a href="https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox" target="_blank" rel="noopener noreferrer" className="text-[#FACC15] font-semibold hover:underline">Mozilla Firefox</a></li>
+              <li><a href="https://support.apple.com/en-in/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" className="text-[#FACC15] font-semibold hover:underline">Apple Safari</a></li>
+              <li><a href="https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer" className="text-[#FACC15] font-semibold hover:underline">Microsoft Edge</a></li>
             </ul>
           </section>
 
@@ -79,14 +79,14 @@ export default function CookiesPage() {
             <h2 className="text-lg font-black text-[#0A192F] mb-3">Contact</h2>
             <p>
               For questions about our cookie practices, contact us at{' '}
-              <a href="mailto:info@srirambroadband.com" className="text-[#FBBF24] font-semibold hover:underline">info@srirambroadband.com</a>.
+              <a href="mailto:info@srirambroadband.com" className="text-[#FACC15] font-semibold hover:underline">info@srirambroadband.com</a>.
             </p>
           </section>
         </div>
 
         <div className="mt-8 flex gap-6">
-          <Link href="/privacy" className="text-sm font-black text-[#0A192F]/40 hover:text-[#FBBF24] transition-colors uppercase tracking-widest">Privacy Policy</Link>
-          <Link href="/terms" className="text-sm font-black text-[#0A192F]/40 hover:text-[#FBBF24] transition-colors uppercase tracking-widest">Terms of Service</Link>
+          <Link href="/privacy" className="text-sm font-black text-[#0A192F]/40 hover:text-[#FACC15] transition-colors uppercase tracking-widest">Privacy Policy</Link>
+          <Link href="/terms" className="text-sm font-black text-[#0A192F]/40 hover:text-[#FACC15] transition-colors uppercase tracking-widest">Terms of Service</Link>
         </div>
       </div>
     </main>

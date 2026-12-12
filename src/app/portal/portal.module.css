@@ -71,7 +71,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(245, 255, 0, 0.1);
+    background: rgba(250, 204, 21, 0.1);
     border-radius: var(--radius-md);
     color: var(--color-primary);
     flex-shrink: 0;
@@ -145,7 +145,7 @@
     width: 40px;
     height: 40px;
     padding: 8px;
-    background: rgba(245, 255, 0, 0.1);
+    background: rgba(250, 204, 21, 0.1);
     border-radius: var(--radius-sm);
     color: var(--color-primary);
 }

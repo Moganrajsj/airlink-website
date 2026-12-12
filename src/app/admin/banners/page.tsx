@@ -219,9 +219,9 @@ export default function AdminBanners() {
 
             {/* Form Section */}
             <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 mb-10 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#FBBF24]/5 rounded-bl-full pointer-events-none" />
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[#FACC15]/5 rounded-bl-full pointer-events-none" />
                 <h2 className="text-xl font-black text-[#0A192F] mb-6 flex items-center gap-2">
-                    <ImageIcon className="text-[#FBBF24]" size={20} />
+                    <ImageIcon className="text-[#FACC15]" size={20} />
                     {isEditing ? "Edit Banner" : "Create New Banner"}
                 </h2>
 
@@ -236,7 +236,7 @@ export default function AdminBanners() {
                                 value={formData.title}
                                 onChange={handleInputChange}
                                 required
-                                className="w-full bg-[#F7F8FA] border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-[#FBBF24] focus:ring-1 focus:ring-[#FBBF24] outline-none transition-all text-[#0A192F] font-bold"
+                                className="w-full bg-[#F7F8FA] border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-[#FACC15] focus:ring-1 focus:ring-[#FACC15] outline-none transition-all text-[#0A192F] font-bold"
                                 placeholder="e.g. Unlimited Entertainment Awaits"
                             />
                         </div>
@@ -249,7 +249,7 @@ export default function AdminBanners() {
                                 value={formData.bannerType}
                                 onChange={handleInputChange}
                                 required
-                                className="w-full bg-[#F7F8FA] border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-[#FBBF24] focus:ring-1 focus:ring-[#FBBF24] outline-none transition-all text-[#0A192F] font-bold cursor-pointer"
+                                className="w-full bg-[#F7F8FA] border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-[#FACC15] focus:ring-1 focus:ring-[#FACC15] outline-none transition-all text-[#0A192F] font-bold cursor-pointer"
                             >
                                 <option value="promo">Promo Banner (Section Divider)</option>
                                 <option value="announcement">Announcement (Top Ticker)</option>
@@ -266,7 +266,7 @@ export default function AdminBanners() {
                                 name="subtitle"
                                 value={formData.subtitle}
                                 onChange={handleInputChange}
-                                className="w-full bg-[#F7F8FA] border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-[#FBBF24] focus:ring-1 focus:ring-[#FBBF24] outline-none transition-all text-[#0A192F] font-medium"
+                                className="w-full bg-[#F7F8FA] border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-[#FACC15] focus:ring-1 focus:ring-[#FACC15] outline-none transition-all text-[#0A192F] font-medium"
                                 placeholder="e.g. Premium OTT streaming with every plan"
                             />
                         </div>
@@ -279,7 +279,7 @@ export default function AdminBanners() {
                                 name="offerHighlight"
                                 value={formData.offerHighlight}
                                 onChange={handleInputChange}
-                                className="w-full bg-[#F7F8FA] border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-[#FBBF24] focus:ring-1 focus:ring-[#FBBF24] outline-none transition-all text-[#0A192F] font-medium"
+                                className="w-full bg-[#F7F8FA] border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-[#FACC15] focus:ring-1 focus:ring-[#FACC15] outline-none transition-all text-[#0A192F] font-medium"
                                 placeholder="e.g. Free Installation for Limited Time"
                             />
                         </div>
@@ -292,7 +292,7 @@ export default function AdminBanners() {
                                 name="ctaText"
                                 value={formData.ctaText}
                                 onChange={handleInputChange}
-                                className="w-full bg-[#F7F8FA] border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-[#FBBF24] focus:ring-1 focus:ring-[#FBBF24] outline-none transition-all text-[#0A192F] font-medium"
+                                className="w-full bg-[#F7F8FA] border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-[#FACC15] focus:ring-1 focus:ring-[#FACC15] outline-none transition-all text-[#0A192F] font-medium"
                                 placeholder="e.g. View Plans"
                             />
                         </div>
@@ -307,7 +307,7 @@ export default function AdminBanners() {
                                     name="ctaLink"
                                     value={formData.ctaLink}
                                     onChange={handleInputChange}
-                                    className="w-full bg-[#F7F8FA] border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-sm focus:border-[#FBBF24] focus:ring-1 focus:ring-[#FBBF24] outline-none transition-all text-[#0A192F] font-medium"
+                                    className="w-full bg-[#F7F8FA] border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-sm focus:border-[#FACC15] focus:ring-1 focus:ring-[#FACC15] outline-none transition-all text-[#0A192F] font-medium"
                                     placeholder="e.g. /plans"
                                 />
                             </div>
@@ -339,8 +339,8 @@ export default function AdminBanners() {
                                                     onClick={() => handleSelectHeroPreset(preset)}
                                                     className={`group relative rounded-xl overflow-hidden border-2 text-left transition-all ${
                                                         isSelected
-                                                            ? "border-[#FBBF24] ring-2 ring-[#FBBF24]/30 shadow-md"
-                                                            : "border-transparent hover:border-[#FBBF24]/60"
+                                                            ? "border-[#FACC15] ring-2 ring-[#FACC15]/30 shadow-md"
+                                                            : "border-transparent hover:border-[#FACC15]/60"
                                                     }`}
                                                 >
                                                     <div className="h-20 w-full bg-[#0A192F] overflow-hidden">
@@ -376,8 +376,8 @@ export default function AdminBanners() {
                                     <label
                                         htmlFor="banner-image-upload"
                                         className={`w-full flex items-center justify-center gap-3 border-2 border-dashed rounded-xl py-5 cursor-pointer transition-all ${imageUploading
-                                            ? "border-[#FBBF24] bg-amber-50 text-amber-700"
-                                            : "border-gray-300 hover:border-[#FBBF24] hover:bg-amber-50 text-gray-500"
+                                            ? "border-[#FACC15] bg-yellow-50 text-yellow-800"
+                                            : "border-gray-300 hover:border-[#FACC15] hover:bg-yellow-50 text-gray-500"
                                             }`}
                                     >
                                         <Upload size={20} />
@@ -396,7 +396,7 @@ export default function AdminBanners() {
                                                 name="imageUrl"
                                                 value={formData.imageUrl}
                                                 onChange={handleInputChange}
-                                                className="w-full bg-[#F7F8FA] border border-gray-200 rounded-lg pl-8 pr-4 py-2 text-xs focus:border-[#FBBF24] outline-none transition-all text-[#0A192F]"
+                                                className="w-full bg-[#F7F8FA] border border-gray-200 rounded-lg pl-8 pr-4 py-2 text-xs focus:border-[#FACC15] outline-none transition-all text-[#0A192F]"
                                                 placeholder="/images/banners/my-banner.png"
                                             />
                                         </div>
@@ -405,7 +405,7 @@ export default function AdminBanners() {
 
                                 {/* Image Preview */}
                                 {imagePreview && (
-                                    <div className="relative w-full md:w-56 h-32 rounded-xl overflow-hidden border-2 border-[#FBBF24] bg-gray-100 flex-shrink-0">
+                                    <div className="relative w-full md:w-56 h-32 rounded-xl overflow-hidden border-2 border-[#FACC15] bg-gray-100 flex-shrink-0">
                                         <img
                                             src={imagePreview}
                                             alt="Banner Preview"
@@ -446,7 +446,7 @@ export default function AdminBanners() {
                         <button
                             type="submit"
                             disabled={isSubmitting || imageUploading}
-                            className="bg-[#0A192F] hover:bg-[#FBBF24] text-white hover:text-[#0A192F] px-8 py-3 rounded-xl font-black text-sm uppercase tracking-widest transition-all shadow-md flex items-center gap-2 disabled:opacity-50"
+                            className="bg-[#0A192F] hover:bg-[#FACC15] text-white hover:text-[#0A192F] px-8 py-3 rounded-xl font-black text-sm uppercase tracking-widest transition-all shadow-md flex items-center gap-2 disabled:opacity-50"
                         >
                             {isSubmitting ? "Saving..." : isEditing ? "Update Banner" : <><Plus size={16} /> Create Banner</>}
                         </button>
@@ -467,7 +467,7 @@ export default function AdminBanners() {
                     </h2>
                     <button
                         onClick={loadBanners}
-                        className="text-xs font-black text-[#0A192F]/50 hover:text-[#FBBF24] uppercase tracking-wider transition-colors"
+                        className="text-xs font-black text-[#0A192F]/50 hover:text-[#FACC15] uppercase tracking-wider transition-colors"
                     >
                         Refresh
                     </button>
@@ -475,7 +475,7 @@ export default function AdminBanners() {
 
                 {isLoading ? (
                     <div className="text-center py-10">
-                        <div className="w-8 h-8 border-4 border-[#FBBF24] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+                        <div className="w-8 h-8 border-4 border-[#FACC15] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
                         <p className="text-sm font-bold text-[#0A192F]/40">Loading banners...</p>
                     </div>
                 ) : banners.length === 0 ? (
@@ -489,7 +489,7 @@ export default function AdminBanners() {
                         {banners.map((banner) => (
                             <div
                                 key={banner.id}
-                                className={`border rounded-2xl overflow-hidden transition-all ${banner.status ? 'border-gray-200 hover:border-[#FBBF24]/40 hover:shadow-md' : 'border-red-100 bg-red-50/30 opacity-70'}`}
+                                className={`border rounded-2xl overflow-hidden transition-all ${banner.status ? 'border-gray-200 hover:border-[#FACC15]/40 hover:shadow-md' : 'border-red-100 bg-red-50/30 opacity-70'}`}
                             >
                                 {/* Banner image thumbnail */}
                                 {banner.imageUrl && (
@@ -546,7 +546,7 @@ export default function AdminBanners() {
                                     <div className="flex gap-2 pt-3 border-t border-gray-100">
                                         <button
                                             onClick={() => handleEdit(banner)}
-                                            className="flex-1 flex items-center justify-center gap-2 bg-[#F7F8FA] hover:bg-[#FBBF24] text-[#0A192F] py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-colors"
+                                            className="flex-1 flex items-center justify-center gap-2 bg-[#F7F8FA] hover:bg-[#FACC15] text-[#0A192F] py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-colors"
                                         >
                                             <Edit size={13} /> Edit
                                         </button>

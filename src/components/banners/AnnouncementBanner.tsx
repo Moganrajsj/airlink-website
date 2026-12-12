@@ -29,7 +29,7 @@ export default function AnnouncementBanner({ banner, onClose }: AnnouncementBann
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="w-full bg-[#FBBF24] text-[#0A192F] relative z-[110] overflow-hidden"
+                    className="w-full bg-[#FACC15] text-[#0A192F] relative z-[110] overflow-hidden"
                 >
                     <div className="container mx-auto px-3 sm:px-6 relative min-h-[40px] py-1.5 md:py-0 md:h-12 flex items-center justify-between gap-2">
                         {/* Scroll Container for Mobile / Centered for Desktop */}

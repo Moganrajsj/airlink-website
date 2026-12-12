@@ -50,9 +50,9 @@ const PartnerCard = ({ partner, index }: { partner: any, index: number }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: (index % 4) * 0.1 }}
-            className="bg-white rounded-2xl sm:rounded-[2rem] p-4 sm:p-8 border border-[#E5E7EB] hover:border-[#FBBF24]/40 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-center items-center text-center group h-40 sm:h-56 relative overflow-hidden"
+            className="bg-white rounded-2xl sm:rounded-[2rem] p-4 sm:p-8 border border-[#E5E7EB] hover:border-[#FACC15]/40 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-center items-center text-center group h-40 sm:h-56 relative overflow-hidden"
         >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[#FBBF24]/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#FACC15]/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
             <div className="flex-1 flex items-center justify-center w-full relative z-10 mb-4">
                 {!imgError && partner.logo ? (
@@ -64,7 +64,7 @@ const PartnerCard = ({ partner, index }: { partner: any, index: number }) => {
                     />
                 ) : (
                     <div className="flex flex-col items-center gap-2">
-                        <Building2 size={32} className="text-[#1F2933]/30 group-hover:text-[#FBBF24] transition-colors duration-300" />
+                        <Building2 size={32} className="text-[#1F2933]/30 group-hover:text-[#FACC15] transition-colors duration-300" />
                         <span className="font-extrabold text-2xl text-[#1F2933]/50 group-hover:text-[#0A192F] transition-colors duration-300">
                             {partner.name}
                         </span>
@@ -73,7 +73,7 @@ const PartnerCard = ({ partner, index }: { partner: any, index: number }) => {
             </div>
 
             <div className="relative z-10 w-full pt-4 border-t border-gray-50 flex items-center justify-center">
-                <p className="text-[10px] font-black text-[#1F2933]/50 uppercase tracking-[0.2em] group-hover:text-[#FBBF24] transition-colors duration-300 text-center">
+                <p className="text-[10px] font-black text-[#1F2933]/50 uppercase tracking-[0.2em] group-hover:text-[#FACC15] transition-colors duration-300 text-center">
                     {partner.category}
                 </p>
             </div>
@@ -204,11 +204,11 @@ const AboutPage = () => {
                             className="lg:w-1/2"
                         >
                             <div className="inline-flex items-center gap-4 mb-8">
-                                <div className="w-12 h-[1px] bg-[#FBBF24]"></div>
-                                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#FBBF24]">Our Legacy</span>
+                                <div className="w-12 h-[1px] bg-[#FACC15]"></div>
+                                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#FACC15]">Our Legacy</span>
                             </div>
                             <h2 className="text-3xl sm:text-4xl md:text-6xl font-black text-[#1F2933] mb-6 sm:mb-10 leading-[1.1] tracking-tight">
-                                Engineering <span className="text-[#FBBF24]">Connectivity</span> <br />
+                                Engineering <span className="text-[#FACC15]">Connectivity</span> <br />
                                 with 15 Years of Excellence.
                             </h2>
                             <div className="space-y-5 sm:space-y-8 text-base sm:text-lg md:text-xl text-[#1F2933]/65 leading-relaxed font-medium">
@@ -225,11 +225,11 @@ const AboutPage = () => {
 
                             <div className="mt-10 sm:mt-16 grid grid-cols-2 gap-6 sm:gap-12">
                                 <div>
-                                    <div className="text-4xl sm:text-5xl font-black text-[#FBBF24] mb-1.5 sm:mb-2 tracking-tight">15+</div>
+                                    <div className="text-4xl sm:text-5xl font-black text-[#FACC15] mb-1.5 sm:mb-2 tracking-tight">15+</div>
                                     <div className="text-xs font-black text-[#1F2933]/40 uppercase tracking-widest">Years of Trust</div>
                                 </div>
                                 <div>
-                                    <div className="text-4xl sm:text-5xl font-black text-[#FBBF24] mb-1.5 sm:mb-2 tracking-tight">99.9%</div>
+                                    <div className="text-4xl sm:text-5xl font-black text-[#FACC15] mb-1.5 sm:mb-2 tracking-tight">99.9%</div>
                                     <div className="text-xs font-black text-[#1F2933]/40 uppercase tracking-widest">Network Uptime</div>
                                 </div>
                             </div>
@@ -288,7 +288,7 @@ const AboutPage = () => {
                             viewport={{ once: true }}
                         >
                             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1F2933] mb-4 md:mb-6 tracking-tight">
-                                Advanced <span className="text-[#FBBF24]">Connectivity</span> Solutions.
+                                Advanced <span className="text-[#FACC15]">Connectivity</span> Solutions.
                             </h2>
                             <p className="text-base sm:text-lg text-[#1F2933]/55 font-medium">
                                 We support businesses of all sizes with advanced connectivity and IT infrastructure services.
@@ -310,10 +310,10 @@ const AboutPage = () => {
                                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
                                 className="bg-white p-6 sm:p-10 rounded-3xl sm:rounded-[2rem] border border-[#E5E7EB] shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_15px_45px_rgba(250,204,21,0.14)] hover:border-[#FACC15]/40 transition-all duration-500 overflow-hidden group"
                             >
-                                <div className="w-16 h-16 rounded-2xl bg-[#F7F7F8] flex items-center justify-center text-[#FBBF24] mb-8 group-hover:bg-[#FBBF24] group-hover:text-white transition-all duration-500 shadow-sm">
+                                <div className="w-16 h-16 rounded-2xl bg-[#F7F7F8] flex items-center justify-center text-[#FACC15] mb-8 group-hover:bg-[#FACC15] group-hover:text-white transition-all duration-500 shadow-sm">
                                     {service.icon}
                                 </div>
-                                <h3 className="text-2xl font-bold text-[#1F2933] mb-4 leading-tight group-hover:text-[#FBBF24] transition-colors">
+                                <h3 className="text-2xl font-bold text-[#1F2933] mb-4 leading-tight group-hover:text-[#FACC15] transition-colors">
                                     {service.title}
                                 </h3>
                                 <p className="text-[#1F2933]/60 leading-relaxed font-medium">
@@ -337,12 +337,12 @@ const AboutPage = () => {
                                 viewport={{ once: true }}
                             >
                                 <div className="inline-flex items-center gap-4 mb-6 md:mb-8">
-                                    <div className="w-12 h-[1px] bg-[#FBBF24]"></div>
-                                    <span className="text-xs font-black uppercase tracking-[0.2em] text-[#FBBF24]">Our Backbone</span>
+                                    <div className="w-12 h-[1px] bg-[#FACC15]"></div>
+                                    <span className="text-xs font-black uppercase tracking-[0.2em] text-[#FACC15]">Our Backbone</span>
                                 </div>
                                 <h2 className="text-3xl sm:text-4xl md:text-6xl font-black text-[#1F2933] mb-6 md:mb-10 leading-[1.1] tracking-tight">
                                     Tier-3 Data Center <br />
-                                    <span className="text-[#FBBF24]">Network Ecosystem.</span>
+                                    <span className="text-[#FACC15]">Network Ecosystem.</span>
                                 </h2>
                                 <p className="text-base sm:text-lg md:text-xl text-[#1F2933]/65 mb-8 md:mb-12 leading-relaxed font-medium">
                                     Our core infrastructure operates from a Tier-3 environment engineered for maximum uptime, serving as the heartbeat of your digital operations.
@@ -363,8 +363,8 @@ const AboutPage = () => {
                                             transition={{ delay: i * 0.1 }}
                                             className="flex items-center gap-4 text-[#1F2933]/80 font-semibold"
                                         >
-                                            <div className="w-6 h-6 rounded-full bg-[#FBBF24]/10 flex items-center justify-center shrink-0">
-                                                <ChevronRight className="w-4 h-4 text-[#FBBF24]" />
+                                            <div className="w-6 h-6 rounded-full bg-[#FACC15]/10 flex items-center justify-center shrink-0">
+                                                <ChevronRight className="w-4 h-4 text-[#FACC15]" />
                                             </div>
                                             {item}
                                         </motion.li>
@@ -426,7 +426,7 @@ const AboutPage = () => {
                         className="mb-10 md:mb-16"
                     >
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1F2933] mb-4 md:mb-6 tracking-tight">
-                            Technology <span className="text-[#FBBF24]">Alliance</span> Partners.
+                            Technology <span className="text-[#FACC15]">Alliance</span> Partners.
                         </h2>
                         <p className="text-base sm:text-lg text-[#1F2933]/60 max-w-2xl mx-auto font-medium leading-relaxed">
                             We collaborate with industry leaders to bring you enterprise-grade networking and security solutions.
@@ -442,7 +442,7 @@ const AboutPage = () => {
             </section >
 
             {/* 5. Trust & Reliability Statement (Light) */}
-            < section className="py-16 md:py-32 bg-[#FBBF24] relative overflow-hidden" >
+            < section className="py-16 md:py-32 bg-[#FACC15] relative overflow-hidden" >
                 {/* <YellowAccentBg /> */}
                 < div className="container mx-auto px-4 sm:px-6" >
                     <motion.div

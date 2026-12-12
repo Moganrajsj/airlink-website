@@ -9,7 +9,7 @@ interface AuroraProps {
 }
 
 export default function Aurora({
-    colorStops = ["#FBBF24", "#0A192F", "#1F2933"],
+    colorStops = ["#FACC15", "#0A192F", "#1F2933"],
     amplitude = 1,
     blend = 0.5,
     speed = 1,

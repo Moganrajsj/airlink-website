@@ -51,7 +51,7 @@ export default function UrgencyBlock() {
     return (
         <section className="py-16 md:py-32 bg-white relative overflow-hidden" id="offers">
             {/* Background elements */}
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FBBF24]/30 to-transparent" />
+            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FACC15]/30 to-transparent" />
 
             <div className="container mx-auto px-4 sm:px-6 relative z-10">
                 {/* Header */}
@@ -60,7 +60,7 @@ export default function UrgencyBlock() {
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 bg-[#FBBF24]/10 border border-[#FBBF24]/20 text-[#0A192F] px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.22em] sm:tracking-[0.3em] mb-4 md:mb-6"
+                        className="inline-flex items-center gap-2 bg-[#FACC15]/10 border border-[#FACC15]/20 text-[#0A192F] px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.22em] sm:tracking-[0.3em] mb-4 md:mb-6"
                     >
                         🔥 Switch to Airlink Today
                     </motion.div>
@@ -70,7 +70,7 @@ export default function UrgencyBlock() {
                         viewport={{ once: true }}
                         className="text-3xl sm:text-5xl md:text-7xl font-black text-[#0A192F] tracking-tighter mb-4 md:mb-6 leading-[1.06]"
                     >
-                        Switch Today. <span className="text-[#FBBF24]">Thank Yourself Tomorrow.</span>
+                        Switch Today. <span className="text-[#FACC15]">Thank Yourself Tomorrow.</span>
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
@@ -111,19 +111,19 @@ export default function UrgencyBlock() {
                             {/* Content */}
                             <div className="absolute inset-0 p-6 md:p-10 flex flex-col justify-end">
                                 <div className="mb-3 md:mb-4">
-                                    <span className="bg-[#FBBF24] text-[#0A192F] text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg shadow-lg">
+                                    <span className="bg-[#FACC15] text-[#0A192F] text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg shadow-lg">
                                         {offer.badge}
                                     </span>
                                 </div>
 
-                                <div className="w-11 h-11 md:w-12 md:h-12 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center mb-4 md:mb-6 text-[#FBBF24]">
+                                <div className="w-11 h-11 md:w-12 md:h-12 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center mb-4 md:mb-6 text-[#FACC15]">
                                     {offer.icon}
                                 </div>
 
                                 <h3 className="text-xl md:text-2xl font-black text-white mb-1.5 md:mb-2 leading-tight uppercase tracking-tighter">
                                     {offer.headline}
                                 </h3>
-                                <p className="text-[#FBBF24] font-black text-[10px] uppercase tracking-[0.2em] mb-2 md:mb-4">
+                                <p className="text-[#FACC15] font-black text-[10px] uppercase tracking-[0.2em] mb-2 md:mb-4">
                                     {offer.subline}
                                 </p>
                                 <p className="text-white/75 text-sm font-medium leading-relaxed">
@@ -142,16 +142,16 @@ export default function UrgencyBlock() {
                     className="bg-[#0A192F] rounded-3xl md:rounded-[4rem] p-6 sm:p-10 md:p-20 relative overflow-hidden shadow-2xl text-white"
                 >
                     {/* Background blob */}
-                    <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#FBBF24]/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-[100px]" />
+                    <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#FACC15]/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-[100px]" />
 
                     <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16 relative z-10">
                         <div className="lg:w-2/5 text-left">
-                            <div className="inline-block bg-[#FBBF24]/10 border border-[#FBBF24]/20 px-4 sm:px-5 py-2 rounded-full mb-5 md:mb-8">
-                                <p className="text-[#FBBF24] text-[10px] font-black uppercase tracking-[0.22em] sm:tracking-[0.3em]">Pricing That Makes Sense</p>
+                            <div className="inline-block bg-[#FACC15]/10 border border-[#FACC15]/20 px-4 sm:px-5 py-2 rounded-full mb-5 md:mb-8">
+                                <p className="text-[#FACC15] text-[10px] font-black uppercase tracking-[0.22em] sm:tracking-[0.3em]">Pricing That Makes Sense</p>
                             </div>
                             <h3 className="text-3xl sm:text-5xl md:text-6xl font-black mb-4 md:mb-8 leading-[1.06] tracking-tighter uppercase transition-all duration-500">
                                 Less Than Your <br />
-                                Daily <span className="text-[#FBBF24]">Morning Coffee.</span>
+                                Daily <span className="text-[#FACC15]">Morning Coffee.</span>
                             </h3>
                             <p className="text-white/60 font-medium text-sm sm:text-base md:text-lg leading-relaxed">
                                 Airlink fiber is more affordable than you think. Break it down — you're looking at just a few rupees per day for enterprise-grade connectivity.
@@ -164,7 +164,7 @@ export default function UrgencyBlock() {
                                     key={i}
                                     whileHover={{ y: -8 }}
                                     className={`relative rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 border transition-all duration-300 flex flex-col items-center ${plan.popular
-                                        ? 'bg-[#FBBF24] border-[#FBBF24] text-[#0A192F] mt-3 sm:mt-0 sm:scale-105 shadow-[0_20px_40px_rgba(251,191,36,0.2)]'
+                                        ? 'bg-[#FACC15] border-[#FACC15] text-[#0A192F] mt-3 sm:mt-0 sm:scale-105 shadow-[0_20px_40px_rgba(250,204,21,0.2)]'
                                         : 'bg-white/5 border-white/10 text-white hover:bg-white/10'
                                         }`}
                                 >
@@ -191,7 +191,7 @@ export default function UrgencyBlock() {
                                         href="/plans"
                                         className={`w-full py-3.5 sm:py-4 rounded-2xl font-black text-xs uppercase tracking-[0.2em] transition-all text-center ${plan.popular
                                             ? 'bg-[#0A192F] text-white shadow-xl'
-                                            : 'bg-[#FBBF24] text-[#0A192F]'
+                                            : 'bg-[#FACC15] text-[#0A192F]'
                                             }`}
                                     >
                                         Book Now
@@ -206,13 +206,13 @@ export default function UrgencyBlock() {
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mt-10 md:mt-16">
                     <Link
                         href="/contact"
-                        className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#FBBF24] text-[#0A192F] font-black py-4 px-6 sm:py-6 sm:px-12 rounded-2xl sm:rounded-[2rem] text-sm sm:text-lg uppercase tracking-wider sm:tracking-widest hover:translate-y-[-4px] transition-all duration-500 shadow-[0_20px_40px_rgba(251,191,36,0.3)]"
+                        className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#FACC15] text-[#0A192F] font-black py-4 px-6 sm:py-6 sm:px-12 rounded-2xl sm:rounded-[2rem] text-sm sm:text-lg uppercase tracking-wider sm:tracking-widest hover:translate-y-[-4px] transition-all duration-500 shadow-[0_20px_40px_rgba(250,204,21,0.3)]"
                     >
                         Book Free Installation <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
                     </Link>
                     <a
                         href="tel:+919345217979"
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-3 border-2 border-[#0A192F]/15 text-[#0A192F] font-black py-4 px-6 sm:py-6 sm:px-12 rounded-2xl sm:rounded-[2rem] text-sm sm:text-lg uppercase tracking-wider sm:tracking-widest hover:border-[#FBBF24]/50 hover:text-[#FBBF24] transition-all duration-500 bg-white"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-3 border-2 border-[#0A192F]/15 text-[#0A192F] font-black py-4 px-6 sm:py-6 sm:px-12 rounded-2xl sm:rounded-[2rem] text-sm sm:text-lg uppercase tracking-wider sm:tracking-widest hover:border-[#FACC15]/50 hover:text-[#FACC15] transition-all duration-500 bg-white"
                     >
                         <Phone size={18} /> +91 93452 17979
                     </a>

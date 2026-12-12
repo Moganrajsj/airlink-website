@@ -242,7 +242,7 @@ function TicketDetailPanel({
                 <div className="lg:col-span-7 space-y-4">
                     <div className="rounded-2xl bg-white/5 border border-white/10 p-5 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="text-[11px] font-black uppercase tracking-widest text-[#FBBF24]">
+                            <span className="text-[11px] font-black uppercase tracking-widest text-[#FACC15]">
                                 Complaint Details
                             </span>
                             <div className="flex items-center gap-2">
@@ -276,7 +276,7 @@ function TicketDetailPanel({
                             {ticket.customerId && (
                                 <div>
                                     <span className="text-white/40 block text-[10px] uppercase font-bold">Customer ID</span>
-                                    <span className="text-[#FBBF24] font-bold">{ticket.customerId}</span>
+                                    <span className="text-[#FACC15] font-bold">{ticket.customerId}</span>
                                 </div>
                             )}
                             {ticket.email && (
@@ -304,9 +304,9 @@ function TicketDetailPanel({
 
                     {/* AI Support Triage */}
                     {(ticket.aiSummary || ticket.aiSuggestedAction) && (
-                        <div className="rounded-2xl bg-[#FBBF24]/10 border border-[#FBBF24]/30 p-5 space-y-2">
+                        <div className="rounded-2xl bg-[#FACC15]/10 border border-[#FACC15]/30 p-5 space-y-2">
                             <div className="flex items-center justify-between gap-2">
-                                <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#FBBF24]">
+                                <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#FACC15]">
                                     <Brain size={14} /> AI Support Triage
                                 </span>
                                 <span className="text-[10px] font-bold uppercase tracking-widest text-white/50">
@@ -317,7 +317,7 @@ function TicketDetailPanel({
                                 <p className="text-sm text-white/90 leading-relaxed">{ticket.aiSummary}</p>
                             )}
                             {ticket.aiSuggestedAction && (
-                                <p className="text-xs text-[#FBBF24] font-semibold">
+                                <p className="text-xs text-[#FACC15] font-semibold">
                                     Suggested Next Step: {ticket.aiSuggestedAction}
                                 </p>
                             )}
@@ -333,7 +333,7 @@ function TicketDetailPanel({
                                 className="w-full px-5 py-3.5 flex items-center justify-between text-xs font-black uppercase tracking-widest text-white/70 hover:text-white transition-colors"
                             >
                                 <span className="inline-flex items-center gap-2">
-                                    <MessageSquare size={14} className="text-[#FBBF24]" />
+                                    <MessageSquare size={14} className="text-[#FACC15]" />
                                     AI Chat &amp; Troubleshooting Transcript
                                 </span>
                                 {showTranscript ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
@@ -356,7 +356,7 @@ function TicketDetailPanel({
                         ) : (
                             <ul className="space-y-2.5 max-h-48 overflow-y-auto pr-1">
                                 {ticket.events.map((ev) => (
-                                    <li key={ev.id} className="flex items-start justify-between gap-3 text-xs border-l-2 border-[#FBBF24]/50 pl-3">
+                                    <li key={ev.id} className="flex items-start justify-between gap-3 text-xs border-l-2 border-[#FACC15]/50 pl-3">
                                         <div>
                                             <p className="text-white/90 font-semibold">
                                                 {formatEventLabel(ev.type, ev.payload)}
@@ -378,7 +378,7 @@ function TicketDetailPanel({
                 {/* Right Column: Management & Resolution Controls */}
                 <div className="lg:col-span-5">
                     <div className="rounded-2xl bg-white/5 border border-white/15 p-5 space-y-4">
-                        <h5 className="text-xs font-black uppercase tracking-widest text-[#FBBF24]">
+                        <h5 className="text-xs font-black uppercase tracking-widest text-[#FACC15]">
                             Manage &amp; Update Ticket
                         </h5>
 
@@ -390,7 +390,7 @@ function TicketDetailPanel({
                                 <select
                                     value={draft.status}
                                     onChange={(e) => setDraft({ ...draft, status: e.target.value as TicketStatus })}
-                                    className="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-white/15 text-sm text-white outline-none focus:border-[#FBBF24]"
+                                    className="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-white/15 text-sm text-white outline-none focus:border-[#FACC15]"
                                 >
                                     {TICKET_STATUSES.map((s) => (
                                         <option key={s.value} value={s.value}>
@@ -409,7 +409,7 @@ function TicketDetailPanel({
                                     onChange={(e) =>
                                         setDraft({ ...draft, priority: e.target.value as TicketPriority })
                                     }
-                                    className="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-white/15 text-sm text-white outline-none focus:border-[#FBBF24]"
+                                    className="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-white/15 text-sm text-white outline-none focus:border-[#FACC15]"
                                 >
                                     {TICKET_PRIORITIES.map((p) => (
                                         <option key={p.value} value={p.value}>
@@ -432,7 +432,7 @@ function TicketDetailPanel({
                                     onChange={(e) => setDraft({ ...draft, assignedTo: e.target.value })}
                                     placeholder="e.g. Karthik (Dharmapuri Field Team)"
                                     maxLength={80}
-                                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#0A192F] border border-white/15 text-sm text-white placeholder-white/30 outline-none focus:border-[#FBBF24]"
+                                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#0A192F] border border-white/15 text-sm text-white placeholder-white/30 outline-none focus:border-[#FACC15]"
                                 />
                             </div>
                         </label>
@@ -447,7 +447,7 @@ function TicketDetailPanel({
                                 onChange={(e) => setDraft({ ...draft, publicNote: e.target.value })}
                                 placeholder="e.g. Field engineer assigned and scheduled for visit today between 3 PM and 5 PM."
                                 maxLength={1500}
-                                className="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-emerald-500/30 text-sm text-white placeholder-white/30 outline-none focus:border-[#FBBF24]"
+                                className="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-emerald-500/30 text-sm text-white placeholder-white/30 outline-none focus:border-[#FACC15]"
                             />
                         </label>
 
@@ -461,7 +461,7 @@ function TicketDetailPanel({
                                 onChange={(e) => setDraft({ ...draft, internalNotes: e.target.value })}
                                 placeholder="OLT port reading, splice closure ID, billing notes..."
                                 maxLength={3000}
-                                className="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-white/15 text-sm text-white placeholder-white/30 outline-none focus:border-[#FBBF24]"
+                                className="w-full px-3 py-2 rounded-xl bg-[#0A192F] border border-white/15 text-sm text-white placeholder-white/30 outline-none focus:border-[#FACC15]"
                             />
                         </label>
 
@@ -483,7 +483,7 @@ function TicketDetailPanel({
                                 type="button"
                                 onClick={() => void handleSave()}
                                 disabled={saving}
-                                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FBBF24] hover:bg-white text-[#0A192F] text-xs font-black uppercase tracking-widest transition-all disabled:opacity-50"
+                                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FACC15] hover:bg-white text-[#0A192F] text-xs font-black uppercase tracking-widest transition-all disabled:opacity-50"
                             >
                                 {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                                 {saving ? "Saving..." : "Save Changes"}
@@ -576,7 +576,7 @@ function NewTicketModal({ onClose, onCreated }: { onClose: () => void; onCreated
                                 value={customerName}
                                 onChange={(e) => setCustomerName(e.target.value)}
                                 placeholder="Customer full name"
-                                className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FBBF24]"
+                                className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FACC15]"
                             />
                         </label>
                         <label className="block space-y-1">
@@ -589,7 +589,7 @@ function NewTicketModal({ onClose, onCreated }: { onClose: () => void; onCreated
                                 value={mobile}
                                 onChange={(e) => setMobile(e.target.value)}
                                 placeholder="10-digit mobile"
-                                className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FBBF24]"
+                                className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FACC15]"
                             />
                         </label>
                     </div>
@@ -605,7 +605,7 @@ function NewTicketModal({ onClose, onCreated }: { onClose: () => void; onCreated
                                 value={city}
                                 onChange={(e) => setCity(e.target.value)}
                                 placeholder="e.g. Dharmapuri / Chennai"
-                                className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FBBF24]"
+                                className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FACC15]"
                             />
                         </label>
                         <label className="block space-y-1">
@@ -617,7 +617,7 @@ function NewTicketModal({ onClose, onCreated }: { onClose: () => void; onCreated
                                 value={customerId}
                                 onChange={(e) => setCustomerId(e.target.value)}
                                 placeholder="e.g. AIR-1042"
-                                className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FBBF24]"
+                                className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FACC15]"
                             />
                         </label>
                     </div>
@@ -634,7 +634,7 @@ function NewTicketModal({ onClose, onCreated }: { onClose: () => void; onCreated
                                     setCategory(nextCat);
                                     setPriority(getCategoryMeta(nextCat).defaultPriority);
                                 }}
-                                className="w-full px-3 py-2.5 rounded-xl bg-[#071324] border border-white/15 text-sm text-white outline-none focus:border-[#FBBF24]"
+                                className="w-full px-3 py-2.5 rounded-xl bg-[#071324] border border-white/15 text-sm text-white outline-none focus:border-[#FACC15]"
                             >
                                 {TICKET_CATEGORIES.map((c) => (
                                     <option key={c.value} value={c.value}>
@@ -650,7 +650,7 @@ function NewTicketModal({ onClose, onCreated }: { onClose: () => void; onCreated
                             <select
                                 value={priority}
                                 onChange={(e) => setPriority(e.target.value as TicketPriority)}
-                                className="w-full px-3 py-2.5 rounded-xl bg-[#071324] border border-white/15 text-sm text-white outline-none focus:border-[#FBBF24]"
+                                className="w-full px-3 py-2.5 rounded-xl bg-[#071324] border border-white/15 text-sm text-white outline-none focus:border-[#FACC15]"
                             >
                                 {TICKET_PRIORITIES.map((p) => (
                                     <option key={p.value} value={p.value}>
@@ -670,7 +670,7 @@ function NewTicketModal({ onClose, onCreated }: { onClose: () => void; onCreated
                             value={subject}
                             onChange={(e) => setSubject(e.target.value)}
                             placeholder="Short issue headline (optional — auto-generated if empty)"
-                            className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FBBF24]"
+                            className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FACC15]"
                         />
                     </label>
 
@@ -684,7 +684,7 @@ function NewTicketModal({ onClose, onCreated }: { onClose: () => void; onCreated
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
                             placeholder="Full details of the customer complaint..."
-                            className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FBBF24]"
+                            className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FACC15]"
                         />
                     </label>
 
@@ -698,7 +698,7 @@ function NewTicketModal({ onClose, onCreated }: { onClose: () => void; onCreated
                                 value={assignedTo}
                                 onChange={(e) => setAssignedTo(e.target.value)}
                                 placeholder="Technician / NOC desk"
-                                className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FBBF24]"
+                                className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FACC15]"
                             />
                         </label>
                         <label className="block space-y-1">
@@ -710,7 +710,7 @@ function NewTicketModal({ onClose, onCreated }: { onClose: () => void; onCreated
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="name@example.com"
-                                className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FBBF24]"
+                                className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white outline-none focus:border-[#FACC15]"
                             />
                         </label>
                     </div>
@@ -732,7 +732,7 @@ function NewTicketModal({ onClose, onCreated }: { onClose: () => void; onCreated
                         <button
                             type="submit"
                             disabled={saving}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FBBF24] hover:bg-white text-[#0A192F] text-xs font-black uppercase tracking-widest disabled:opacity-50"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FACC15] hover:bg-white text-[#0A192F] text-xs font-black uppercase tracking-widest disabled:opacity-50"
                         >
                             {saving ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
                             {saving ? "Creating..." : "Create Ticket"}
@@ -845,7 +845,7 @@ export default function TicketsTable({
                             onClick={() => setFilterStatus(tab.value)}
                             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                                 active
-                                    ? "bg-[#FBBF24] text-[#0A192F]"
+                                    ? "bg-[#FACC15] text-[#0A192F]"
                                     : "bg-white/5 text-white/60 hover:text-white hover:bg-white/10 border border-white/10"
                             }`}
                         >
@@ -871,7 +871,7 @@ export default function TicketsTable({
                         placeholder="Search ticket #, customer name, mobile, ID, city, or issue..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:border-[#FBBF24] transition-colors"
+                        className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:border-[#FACC15] transition-colors"
                     />
                 </div>
                 <div className="flex items-center gap-2 flex-wrap">
@@ -879,7 +879,7 @@ export default function TicketsTable({
                     <select
                         value={filterPriority}
                         onChange={(e) => setFilterPriority(e.target.value)}
-                        className="bg-white/5 border border-white/10 text-sm text-white/80 px-3 py-2 rounded-xl outline-none focus:border-[#FBBF24]"
+                        className="bg-white/5 border border-white/10 text-sm text-white/80 px-3 py-2 rounded-xl outline-none focus:border-[#FACC15]"
                     >
                         <option value="" className="bg-[#0A192F]">All Priorities</option>
                         {TICKET_PRIORITIES.map((p) => (
@@ -891,7 +891,7 @@ export default function TicketsTable({
                     <select
                         value={filterCategory}
                         onChange={(e) => setFilterCategory(e.target.value)}
-                        className="bg-white/5 border border-white/10 text-sm text-white/80 px-3 py-2 rounded-xl outline-none focus:border-[#FBBF24]"
+                        className="bg-white/5 border border-white/10 text-sm text-white/80 px-3 py-2 rounded-xl outline-none focus:border-[#FACC15]"
                     >
                         <option value="" className="bg-[#0A192F]">All Categories</option>
                         {TICKET_CATEGORIES.map((c) => (
@@ -903,7 +903,7 @@ export default function TicketsTable({
                     <select
                         value={filterSource}
                         onChange={(e) => setFilterSource(e.target.value)}
-                        className="bg-white/5 border border-white/10 text-sm text-white/80 px-3 py-2 rounded-xl outline-none focus:border-[#FBBF24]"
+                        className="bg-white/5 border border-white/10 text-sm text-white/80 px-3 py-2 rounded-xl outline-none focus:border-[#FACC15]"
                     >
                         <option value="" className="bg-[#0A192F]">All Sources</option>
                         {TICKET_SOURCES.map((s) => (
@@ -915,7 +915,7 @@ export default function TicketsTable({
                     <select
                         value={sort}
                         onChange={(e) => setSort(e.target.value as "urgent" | "newest" | "oldest")}
-                        className="bg-white/5 border border-white/10 text-sm text-white/80 px-3 py-2 rounded-xl outline-none focus:border-[#FBBF24]"
+                        className="bg-white/5 border border-white/10 text-sm text-white/80 px-3 py-2 rounded-xl outline-none focus:border-[#FACC15]"
                     >
                         <option value="urgent" className="bg-[#0A192F]">Urgent first</option>
                         <option value="newest" className="bg-[#0A192F]">Newest first</option>
@@ -925,16 +925,16 @@ export default function TicketsTable({
             </div>
 
             {/* Action Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 rounded-2xl border border-[#FBBF24]/20 bg-[#FBBF24]/5 px-4 py-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 rounded-2xl border border-[#FACC15]/20 bg-[#FACC15]/5 px-4 py-3">
                 <div className="text-xs font-bold text-white/70">
-                    Showing <span className="text-[#FBBF24]">{filtered.length}</span> support ticket
+                    Showing <span className="text-[#FACC15]">{filtered.length}</span> support ticket
                     {filtered.length === 1 ? "" : "s"} · Click any row to inspect AI chat transcript, assign an engineer, or post a customer-visible status update.
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                     <button
                         type="button"
                         onClick={() => setShowNewModal(true)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FBBF24] hover:bg-white text-[#0A192F] text-[11px] font-black uppercase tracking-widest transition-all"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FACC15] hover:bg-white text-[#0A192F] text-[11px] font-black uppercase tracking-widest transition-all"
                     >
                         <Plus size={14} /> New Ticket
                     </button>
@@ -984,7 +984,7 @@ export default function TicketsTable({
                                                 }`}
                                             >
                                                 <td className="px-4 py-4 align-top">
-                                                    <div className="font-mono font-black text-[#FBBF24] text-xs">
+                                                    <div className="font-mono font-black text-[#FACC15] text-xs">
                                                         {ticket.ticketNumber}
                                                     </div>
                                                     <div className="text-[10px] text-white/40 font-semibold mt-0.5">
@@ -996,7 +996,7 @@ export default function TicketsTable({
                                                     <div className="font-bold text-white">{ticket.customerName}</div>
                                                     <div className="text-xs text-white/60 tabular-nums">{ticket.mobile}</div>
                                                     <div className="inline-flex items-center gap-1 text-[11px] text-white/40 mt-0.5">
-                                                        <MapPin size={10} className="text-[#FBBF24]" />
+                                                        <MapPin size={10} className="text-[#FACC15]" />
                                                         {ticket.city}
                                                     </div>
                                                 </td>
@@ -1070,7 +1070,7 @@ export default function TicketsTable({
                                                 <td className="px-4 py-4 align-top text-right">
                                                     <button
                                                         type="button"
-                                                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#FBBF24] hover:text-[#0A192F] text-xs font-bold transition-colors"
+                                                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#FACC15] hover:text-[#0A192F] text-xs font-bold transition-colors"
                                                     >
                                                         {isExpanded ? "Close" : "Open"}
                                                         {isExpanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}

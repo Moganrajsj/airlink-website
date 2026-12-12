@@ -2,8 +2,8 @@
     overflow: hidden;
     background: #0A192F; /* Navy Background */
     padding: 15px 0;
-    border-top: 1px solid rgba(251, 191, 36, 0.2);
-    border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+    border-top: 1px solid rgba(250, 204, 21, 0.2);
+    border-bottom: 1px solid rgba(250, 204, 21, 0.2);
     position: relative;
     z-index: 10;
 }
@@ -45,12 +45,12 @@
 }
 
 .textWrapper:hover .promoText {
-    text-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+    text-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
 }
 
 /* Alternate colors for high impact */
 .textWrapper:nth-child(even) .promoText {
-    color: #FBBF24; /* Airlink Yellow */
+    color: #FACC15; /* Airlink Yellow */
 }
 
 .textWrapper:nth-child(even):hover .promoText {

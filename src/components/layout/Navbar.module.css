@@ -88,7 +88,7 @@
 
 .portalBtn {
     background: var(--color-primary);
-    color: #fff;
+    color: #0A192F;
     padding: 12px 24px;
     border-radius: 12px;
     font-size: 14px;
@@ -101,7 +101,7 @@
 
 .portalBtn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(255, 111, 0, 0.3);
+    box-shadow: 0 8px 20px rgba(250, 204, 21, 0.3);
 }
 
 .menuBtn {

@@ -30,8 +30,8 @@
 .grid {
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(rgba(245, 255, 0, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(245, 255, 0, 0.02) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(250, 204, 21, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(250, 204, 21, 0.02) 1px, transparent 1px);
     background-size: 40px 40px;
 }
 
@@ -106,7 +106,7 @@
     outline: none;
     border-color: var(--color-primary);
     background: rgba(255, 255, 255, 0.05);
-    box-shadow: 0 0 0 3px rgba(245, 255, 0, 0.1);
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.1);
 }
 
 .input::placeholder {
@@ -185,8 +185,8 @@
 .demoAccounts {
     margin-top: var(--spacing-2xl);
     padding: var(--spacing-lg);
-    background: rgba(245, 255, 0, 0.05);
-    border: 1px solid rgba(245, 255, 0, 0.1);
+    background: rgba(250, 204, 21, 0.05);
+    border: 1px solid rgba(250, 204, 21, 0.1);
     border-radius: var(--radius-md);
 }
 

@@ -70,7 +70,7 @@ export default function BlogsManager({ initial }: { initial: Blog[] }) {
                     <h1 className="text-3xl font-black text-[#0A192F] tracking-tight">Blog Posts</h1>
                     <p className="text-[#0A192F]/40 text-sm mt-1">Published posts appear on the public blog</p>
                 </div>
-                <button onClick={openCreate} className="flex items-center gap-2 px-5 py-2.5 bg-[#FBBF24] hover:bg-[#0A192F] hover:text-white text-[#0A192F] font-black text-sm rounded-xl transition-all">
+                <button onClick={openCreate} className="flex items-center gap-2 px-5 py-2.5 bg-[#FACC15] hover:bg-[#0A192F] hover:text-white text-[#0A192F] font-black text-sm rounded-xl transition-all">
                     <Plus size={16} /> New Post
                 </button>
             </div>
@@ -115,40 +115,40 @@ export default function BlogsManager({ initial }: { initial: Blog[] }) {
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">Title</label>
                                 <input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value, slug: toSlug(e.target.value) }))}
                                     placeholder="5 Reasons to Upgrade to Fiber Internet"
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#FBBF24]" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#FACC15]" />
                             </div>
                             <div>
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">URL Slug</label>
                                 <input value={form.slug} onChange={e => setForm(f => ({ ...f, slug: e.target.value }))}
                                     placeholder="5-reasons-to-upgrade-fiber"
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-mono outline-none focus:border-[#FBBF24]" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-mono outline-none focus:border-[#FACC15]" />
                             </div>
                             <div>
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">Short Excerpt</label>
                                 <input value={form.excerpt} onChange={e => setForm(f => ({ ...f, excerpt: e.target.value }))}
                                     placeholder="Short summary shown in blog listing..."
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#FBBF24]" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#FACC15]" />
                             </div>
                             <div>
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">Full Content</label>
                                 <textarea rows={6} value={form.content} onChange={e => setForm(f => ({ ...f, content: e.target.value }))}
                                     placeholder="Full blog post content..."
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#FBBF24] resize-none" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#FACC15] resize-none" />
                             </div>
                             <div>
                                 <label className="text-[10px] font-black uppercase tracking-widest text-[#0A192F]/50 block mb-1.5">Cover Image URL (optional)</label>
                                 <input value={form.image} onChange={e => setForm(f => ({ ...f, image: e.target.value }))}
                                     placeholder="https://..."
-                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#FBBF24]" />
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#FACC15]" />
                             </div>
                             <label className="flex items-center gap-2 cursor-pointer">
-                                <input type="checkbox" checked={form.published} onChange={e => setForm(f => ({ ...f, published: e.target.checked }))} className="accent-[#FBBF24] w-4 h-4" />
+                                <input type="checkbox" checked={form.published} onChange={e => setForm(f => ({ ...f, published: e.target.checked }))} className="accent-[#FACC15] w-4 h-4" />
                                 <span className="text-sm font-semibold text-[#0A192F]/60">Publish immediately</span>
                             </label>
                         </div>
                         <div className="flex gap-3 mt-6">
                             <button onClick={handleSave} disabled={isPending || !form.title || !form.excerpt || !form.content}
-                                className="flex-1 py-3 bg-[#0A192F] text-white font-black text-sm rounded-xl hover:bg-[#FBBF24] hover:text-[#0A192F] transition-all disabled:opacity-50 flex items-center justify-center gap-2">
+                                className="flex-1 py-3 bg-[#0A192F] text-white font-black text-sm rounded-xl hover:bg-[#FACC15] hover:text-[#0A192F] transition-all disabled:opacity-50 flex items-center justify-center gap-2">
                                 <Check size={16} /> {isPending ? "Saving..." : "Save Post"}
                             </button>
                             <button onClick={() => setShowForm(false)} className="px-5 py-3 border border-gray-200 font-bold text-sm rounded-xl hover:bg-gray-50">Cancel</button>

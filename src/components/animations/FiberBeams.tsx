@@ -10,7 +10,7 @@ interface FiberBeamsProps {
 }
 
 const FiberBeams: React.FC<FiberBeamsProps> = ({
-    beamColor = "#FBBF24",
+    beamColor = "#FACC15",
     beamCount = 6,
     speed = 0.05,
     opacity = 0.25

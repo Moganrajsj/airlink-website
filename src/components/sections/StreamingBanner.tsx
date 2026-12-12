@@ -19,7 +19,7 @@ const StreamingBanner = () => {
                 >
                     <div className="relative z-10 space-y-2.5 md:space-y-6">
                         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-[#0A192F] tracking-tighter leading-[1.08]">
-                            Seamless <span className="text-[#FBBF24] italic">4K</span> Streaming
+                            Seamless <span className="text-[#FACC15] italic">4K</span> Streaming
                         </h2>
                         <p className="text-[#0A192F]/65 text-sm sm:text-base md:text-lg font-medium max-w-lg leading-relaxed">
                             Buffering is ancient history. Watch your favorite epics on multiple devices simultaneously without a single hitch.
@@ -29,8 +29,8 @@ const StreamingBanner = () => {
                     {/* Device Status Row */}
                     <div className="relative z-10 grid grid-cols-2 sm:flex gap-3 sm:gap-4 pb-1">
                         <div className="bg-white p-3 md:p-5 rounded-2xl md:rounded-3xl shadow-sm border border-[#0A192F]/10 flex items-center gap-2.5 md:gap-4">
-                            <div className="bg-[#FBBF24]/15 p-2 md:p-3 rounded-xl md:rounded-2xl text-[#FBBF24] shrink-0">
-                                <Tv size={18} className="fill-[#FBBF24]/20 md:w-6 md:h-6" />
+                            <div className="bg-[#FACC15]/15 p-2 md:p-3 rounded-xl md:rounded-2xl text-[#FACC15] shrink-0">
+                                <Tv size={18} className="fill-[#FACC15]/20 md:w-6 md:h-6" />
                             </div>
                             <div className="min-w-0">
                                 <p className="font-black text-[#0A192F] text-xs md:text-base truncate">Living Room</p>
@@ -54,12 +54,12 @@ const StreamingBanner = () => {
                             className="w-full sm:w-auto inline-flex justify-center bg-[#0A192F] text-white px-6 py-3.5 md:px-8 md:py-4 rounded-xl md:rounded-2xl font-black text-sm md:text-base hover:bg-[#112240] transition-all items-center gap-2.5 md:gap-3 shadow-xl shadow-[#0A192F]/20 hover:scale-[1.02] active:scale-[0.98]"
                         >
                             Explore Entertainment Plans
-                            <ArrowRight size={17} className="text-[#FBBF24]" />
+                            <ArrowRight size={17} className="text-[#FACC15]" />
                         </Link>
                     </div>
 
                     {/* Abstract Decorative Element */}
-                    <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-[#FBBF24]/10 rounded-full blur-[100px] pointer-events-none" />
+                    <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-[#FACC15]/10 rounded-full blur-[100px] pointer-events-none" />
                 </motion.div>
 
                 {/* Visual Image Area */}
@@ -78,7 +78,7 @@ const StreamingBanner = () => {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-[#0A192F]/25 to-transparent flex items-end p-5 md:p-10">
                         <div className="space-y-1.5 md:space-y-3">
-                            <Video className="text-[#FBBF24] w-6 h-6 md:w-9 md:h-9" />
+                            <Video className="text-[#FACC15] w-6 h-6 md:w-9 md:h-9" />
                             <p className="text-white text-lg md:text-2xl font-black italic tracking-tight leading-tight">
                                 &ldquo;The theater, <br className="hidden md:block" /> finally at home.&rdquo;
                             </p>

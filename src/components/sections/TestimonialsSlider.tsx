@@ -10,7 +10,7 @@ const testimonials = [
         content: "Switched to Airlink for the low latency. My ping in Valorant dropped from 40ms to 9ms. Absolutely stable and perfect for gaming.",
         rating: 5,
         initials: "RK",
-        color: "#FBBF24",
+        color: "#FACC15",
     },
     {
         name: "Sneha Reddy",
@@ -109,7 +109,7 @@ const TestimonialsSlider = () => {
                     initial={{ opacity: 0, scale: 0.9 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    className="inline-block bg-[#FBBF24]/10 border border-[#FBBF24]/20 text-[#FBBF24] px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.3em] mb-8"
+                    className="inline-block bg-[#FACC15]/10 border border-[#FACC15]/20 text-[#FACC15] px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.3em] mb-8"
                 >
                     Community Trust
                 </motion.div>
@@ -119,7 +119,7 @@ const TestimonialsSlider = () => {
                     viewport={{ once: true }}
                     className="text-5xl md:text-7xl font-black text-[#0A192F] mb-6 tracking-tighter"
                 >
-                    Voices of <span className="text-[#FBBF24]">Airlink.</span>
+                    Voices of <span className="text-[#FACC15]">Airlink.</span>
                 </motion.h2>
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}

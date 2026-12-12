@@ -19,7 +19,7 @@ const BotpressChat: React.FC = () => {
           "botName": "Airlink Assistant",
           "showPoweredBy": false,
           "theme": "prism",
-          "primaryColor": "#FBBF24",
+          "primaryColor": "#FACC15",
           "showWidget": true,
           "showCloseButton": true,
           "layoutWidth": "360px",

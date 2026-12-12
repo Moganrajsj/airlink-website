@@ -8,8 +8,9 @@ module.exports = {
     theme: {
         extend: {
             colors: {
-                primary: "#FBBF24", // Gold/Yellow
-                "primary-dark": "#D97706",
+                primary: "#FACC15", // Airlink Bright Yellow (matches chat support logo)
+                "primary-dark": "#EAB308",
+                "primary-light": "#FDE047",
                 secondary: "#0A192F", // Deep Blue
                 "secondary-light": "#112240",
                 accent: "#F3F4F6", // Light Grey

@@ -136,13 +136,13 @@ export default function LeadCapturePopup() {
                             exit={{ rotateX: 90, opacity: 0, y: -50 }}
                             transition={{ type: "spring", stiffness: 120, damping: 15, mass: 1 }}
                             style={{ transformStyle: 'preserve-3d' }}
-                            className="w-full max-w-[420px] max-h-[92dvh] pointer-events-auto flex flex-col"
+                            className="w-full max-w-[385px] max-h-[92dvh] pointer-events-auto flex flex-col"
                         >
-                            <div className="bg-[#FBBF24] relative overflow-y-auto max-h-[92dvh] rounded-3xl border border-white/30 shadow-[0_30px_60px_rgba(0,0,0,0.4),0_0_40px_rgba(251,191,36,0.3)]">
+                            <div className="bg-[#FACC15] relative overflow-y-auto overflow-x-hidden max-h-[92dvh] rounded-3xl border border-white/30 shadow-[0_30px_60px_rgba(0,0,0,0.4),0_0_40px_rgba(250,204,21,0.3)]">
 
                                 {/* Background Aesthetic Patterns */}
                                 <div className="absolute inset-0 z-0 pointer-events-none opacity-40 mix-blend-overlay">
-                                    <Aurora colorStops={["#ffffff", "#FEE12B", "#ffffff"]} speed={0.8} />
+                                    <Aurora colorStops={["#ffffff", "#FDE047", "#ffffff"]} speed={0.8} />
                                 </div>
 
                                 {/* Close Button */}
@@ -150,32 +150,32 @@ export default function LeadCapturePopup() {
                                     type="button"
                                     onClick={closePopup}
                                     suppressHydrationWarning
-                                    className="absolute top-3 right-3 w-10 h-10 flex items-center justify-center rounded-full bg-black/10 hover:bg-black/20 transition-colors text-[#0A192F]/80 hover:text-[#0A192F] z-50 cursor-pointer"
+                                    className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-black/10 hover:bg-black/20 transition-colors text-[#0A192F]/80 hover:text-[#0A192F] z-50 cursor-pointer"
                                     aria-label="Close"
                                 >
-                                    <X size={20} strokeWidth={3} />
+                                    <X size={17} strokeWidth={3} />
                                 </button>
 
                                 {/* Header Area */}
-                                <div className="px-5 md:px-8 pt-6 md:pt-10 pb-4 md:pb-6 text-center relative z-10">
-                                    <div className="w-10 h-10 md:w-12 md:h-12 bg-[#FEF08A] rounded-full flex items-center justify-center mx-auto mb-3 md:mb-5 border border-white/60 shadow-sm relative overflow-hidden">
+                                <div className="px-5 sm:px-6 pt-5 sm:pt-6 pb-3 sm:pb-3.5 text-center relative z-10">
+                                    <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#FEF08A] rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-2.5 border border-white/60 shadow-sm relative overflow-hidden">
                                         <div className="absolute inset-0 bg-white/40 pointer-events-none" />
-                                        <RadioTower className="text-[#0A192F] relative z-10 w-5 h-5 md:w-6 md:h-6" />
+                                        <RadioTower className="text-[#0A192F] relative z-10 w-4 h-4 sm:w-5 sm:h-5" />
                                     </div>
-                                    <h2 className="text-xl sm:text-3xl font-black text-[#0A192F] mb-2 sm:mb-3 tracking-tight">Check Fiber / Wireless <br className="hidden sm:inline" /> Availability</h2>
-                                    <p className="text-xs sm:text-sm text-[#0A192F]/80 leading-relaxed max-w-[280px] mx-auto font-medium">
+                                    <h2 className="text-xl sm:text-2xl font-black text-[#0A192F] mb-1.5 tracking-tight leading-tight">Check Fiber / Wireless <br className="hidden sm:inline" /> Availability</h2>
+                                    <p className="text-xs text-[#0A192F]/80 leading-snug max-w-[270px] mx-auto font-medium">
                                         Enter your details to check if high-speed internet is available in your area.
                                     </p>
-                                    <div className="mt-2.5 md:mt-4 flex justify-center">
-                                        <div className="bg-green-100/90 border border-green-500/30 text-green-800 px-3 py-1 rounded-full text-[10px] md:text-xs font-bold inline-flex items-center gap-2 shadow-sm">
-                                            <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-green-500 animate-pulse border border-green-200"></span>
+                                    <div className="mt-2 sm:mt-2.5 flex justify-center">
+                                        <div className="bg-green-100/90 border border-green-500/30 text-green-800 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold inline-flex items-center gap-1.5 shadow-sm">
+                                            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse border border-green-200"></span>
                                             <BlurText text="Free Installation Available ." animateBy="word" delay={200} className="m-0 leading-none" />
                                         </div>
                                     </div>
                                 </div>
 
                                 {/* Form Body */}
-                                <div className="px-5 md:px-8 pb-6 md:pb-10 relative z-10">
+                                <div className="px-5 sm:px-6 pb-5 sm:pb-6 relative z-10">
                                     {success ? (
                                         <motion.div
                                             initial={{ opacity: 0, scale: 0.9 }}
@@ -191,7 +191,7 @@ export default function LeadCapturePopup() {
                                             <p className="text-[#0A192F]/80 text-sm font-medium">We'll check availability and contact you shortly.</p>
                                         </motion.div>
                                     ) : (
-                                        <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+                                        <form onSubmit={handleSubmit} className="space-y-2.5">
                                             <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', top: 'auto', width: 1, height: 1, overflow: 'hidden' }}>
                                                 <label htmlFor="popup-company-website">Company website</label>
                                                 <input
@@ -211,7 +211,7 @@ export default function LeadCapturePopup() {
                                                     placeholder="Name *"
                                                     value={form.name}
                                                     onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                                                    className="w-full bg-white/50 border border-white/40 focus:border-[#0A192F] focus:bg-white text-[#0A192F] placeholder-[#0A192F]/50 rounded-xl px-5 py-3.5 text-sm outline-none transition-all font-semibold"
+                                                    className="w-full bg-white/55 border border-white/40 focus:border-[#0A192F] focus:bg-white text-[#0A192F] placeholder-[#0A192F]/50 rounded-xl px-4 py-2.5 text-sm outline-none transition-all font-semibold"
                                                 />
                                             </div>
                                             <div>
@@ -226,7 +226,7 @@ export default function LeadCapturePopup() {
                                                         setForm(f => ({ ...f, mobile: val }));
                                                         if (mobileError) setMobileError('');
                                                     }}
-                                                    className={`w-full bg-white/50 border ${mobileError ? 'border-red-600' : 'border-white/40 focus:border-[#0A192F] focus:bg-white'} text-[#0A192F] placeholder-[#0A192F]/50 rounded-xl px-5 py-3.5 text-sm outline-none transition-all font-semibold`}
+                                                    className={`w-full bg-white/55 border ${mobileError ? 'border-red-600' : 'border-white/40 focus:border-[#0A192F] focus:bg-white'} text-[#0A192F] placeholder-[#0A192F]/50 rounded-xl px-4 py-2.5 text-sm outline-none transition-all font-semibold`}
                                                 />
                                                 {mobileError && <p className="text-red-600 font-bold text-xs mt-1 px-2">{mobileError}</p>}
                                             </div>
@@ -236,7 +236,7 @@ export default function LeadCapturePopup() {
                                                     placeholder="Email"
                                                     value={form.email}
                                                     onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                                                    className="w-full bg-white/50 border border-white/40 focus:border-[#0A192F] focus:bg-white text-[#0A192F] placeholder-[#0A192F]/50 rounded-xl px-5 py-3.5 text-sm outline-none transition-all font-semibold"
+                                                    className="w-full bg-white/55 border border-white/40 focus:border-[#0A192F] focus:bg-white text-[#0A192F] placeholder-[#0A192F]/50 rounded-xl px-4 py-2.5 text-sm outline-none transition-all font-semibold"
                                                 />
                                             </div>
                                             <div>
@@ -245,7 +245,7 @@ export default function LeadCapturePopup() {
                                                     placeholder="Area / PIN code"
                                                     value={form.locality}
                                                     onChange={e => setForm(f => ({ ...f, locality: e.target.value }))}
-                                                    className="w-full bg-white/50 border border-white/40 focus:border-[#0A192F] focus:bg-white text-[#0A192F] placeholder-[#0A192F]/50 rounded-xl px-5 py-3.5 text-sm outline-none transition-all font-semibold"
+                                                    className="w-full bg-white/55 border border-white/40 focus:border-[#0A192F] focus:bg-white text-[#0A192F] placeholder-[#0A192F]/50 rounded-xl px-4 py-2.5 text-sm outline-none transition-all font-semibold"
                                                 />
                                             </div>
                                             <div className="relative">
@@ -253,7 +253,7 @@ export default function LeadCapturePopup() {
                                                     required
                                                     value={form.interest}
                                                     onChange={e => setForm(f => ({ ...f, interest: e.target.value }))}
-                                                    className="w-full bg-white/50 border border-white/40 focus:border-[#0A192F] focus:bg-white text-[#0A192F] rounded-xl px-5 py-3.5 text-sm outline-none transition-all appearance-none font-semibold"
+                                                    className="w-full bg-white/55 border border-white/40 focus:border-[#0A192F] focus:bg-white text-[#0A192F] rounded-xl px-4 py-2.5 text-sm outline-none transition-all appearance-none font-semibold"
                                                 >
                                                     {INTEREST_OPTIONS.map(opt => (
                                                         <option key={opt} value={opt} className="bg-white text-[#0A192F]">
@@ -266,7 +266,7 @@ export default function LeadCapturePopup() {
                                                 </div>
                                             </div>
                                             {formError && (
-                                                <p className="text-red-700 bg-white/70 border border-red-500/30 rounded-xl px-4 py-2.5 text-xs font-bold">
+                                                <p className="text-red-700 bg-white/70 border border-red-500/30 rounded-xl px-3.5 py-2 text-xs font-bold">
                                                     {formError}
                                                 </p>
                                             )}
@@ -274,7 +274,7 @@ export default function LeadCapturePopup() {
                                                 type="submit"
                                                 disabled={!form.name.trim() || !form.mobile || loading}
                                                 suppressHydrationWarning
-                                                className="w-full mt-4 py-4 rounded-xl bg-[#0A192F] hover:bg-black text-white font-black text-[13px] uppercase tracking-widest transition-all disabled:opacity-40 disabled:grayscale flex items-center justify-center gap-2 group shadow-[0_10px_20px_rgba(10,25,47,0.2)] hover:shadow-[0_10px_25px_rgba(10,25,47,0.3)] hover:-translate-y-0.5"
+                                                className="w-full mt-2 py-3 rounded-xl bg-[#0A192F] hover:bg-black text-white font-black text-xs uppercase tracking-widest transition-all disabled:opacity-40 disabled:grayscale flex items-center justify-center gap-2 group shadow-[0_10px_20px_rgba(10,25,47,0.2)] hover:shadow-[0_10px_25px_rgba(10,25,47,0.3)] hover:-translate-y-0.5"
                                             >
                                                 {loading ? 'Processing...' : 'Check Availability'}
                                                 {!loading && <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform stroke-[2.5px]" />}
