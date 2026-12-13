@@ -19,9 +19,6 @@ const CTA = () => {
                     viewport={{ once: true }}
                     className="max-w-4xl mx-auto"
                 >
-                    <div className="inline-flex items-center gap-2 bg-[#0A192F]/10 border border-[#0A192F]/15 text-[#0A192F] px-4 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-[0.16em] sm:tracking-[0.3em] mb-6 md:mb-8">
-                        🚀 Join 10,000+ Tamil Nadu Families
-                    </div>
                     <div className="text-3xl sm:text-5xl md:text-7xl font-black text-[#0A192F] leading-tight mb-5 md:mb-6 tracking-tight flex justify-center">
                         <TrueFocus
                             sentence="Ready to Experience Speed Beyond Thinking?"

@@ -2,11 +2,18 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { openCookiePreferences } from '@/lib/cookie-consent';
 import Image from 'next/image';
-import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin, ArrowUpRight, Wifi, Share2, Youtube, Globe, X as TwitterX, MessageCircle, Send, Music2, Ghost } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin, ArrowUpRight, Wifi, Share2, Youtube, Globe, X as TwitterX, MessageCircle, Send, Music2, Ghost, SlidersHorizontal, type LucideIcon } from 'lucide-react';
 import { LightSectionBg } from '@/components/ui/AnimatedBackground';
 
-const platformIcons: Record<string, any> = {
+interface SocialLinkItem {
+    id: string;
+    platform: string;
+    url?: string | null;
+}
+
+const platformIcons: Record<string, LucideIcon> = {
     'Facebook': Facebook,
     'Instagram': Instagram,
     'LinkedIn': Linkedin,
@@ -22,7 +29,7 @@ const platformIcons: Record<string, any> = {
 
 const Footer = () => {
     const year = new Date().getFullYear();
-    const [socialLinks, setSocialLinks] = React.useState<any[]>([]);
+    const [socialLinks, setSocialLinks] = React.useState<SocialLinkItem[]>([]);
 
     React.useEffect(() => {
         fetch('/api/social')
@@ -32,7 +39,7 @@ const Footer = () => {
     }, []);
 
     return (
-        <footer className="relative bg-[#F7F8FA] text-[#0A192F] pt-16 pb-28 md:pt-28 md:pb-10 overflow-hidden border-t border-[#0A192F]/10">
+        <footer className="relative bg-[#F7F8FA] text-[#0A192F] pt-16 pb-36 md:pt-28 md:pb-24 overflow-hidden border-t border-[#0A192F]/10">
             <LightSectionBg variant="particles" />
 
             {/* Top accent line */}
@@ -201,37 +208,67 @@ const Footer = () => {
                     </div>
                 </div>
 
-                {/* Bottom bar */}
-                <div className="pt-8 border-t border-[#0A192F]/10 flex flex-col md:flex-row justify-between items-center gap-5">
-                    <div className="flex flex-col md:flex-row items-center gap-2.5 md:gap-6">
-                        <div className="w-7 h-7 rounded-lg bg-[#FACC15]/15 border border-[#FACC15]/25 flex items-center justify-center">
-                            <Wifi size={12} className="text-[#FACC15]" />
+                {/* Redesigned Colophon Card */}
+                <div className="relative rounded-2xl bg-[#0A192F] text-white border border-[#0A192F] shadow-[0_14px_38px_rgba(10,25,47,0.12)] overflow-hidden">
+                    {/* Crisp Airlink Yellow top hairline */}
+                    <div className="h-[2px] w-full bg-gradient-to-r from-[#FACC15] via-[#FACC15]/70 to-transparent" />
+
+                    <div className="px-5 py-5 sm:px-7 sm:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                        {/* Identity, copyright & craft credit */}
+                        <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+                            <div className="w-10 h-10 rounded-xl bg-[#FACC15]/15 border border-[#FACC15]/30 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                                <Wifi size={17} className="text-[#FACC15]" />
+                            </div>
+                            <div className="min-w-0 space-y-1">
+                                <p className="text-[13px] sm:text-sm font-semibold text-white leading-snug">
+                                    © {year} Sriram Broadband Services Pvt. Ltd.
+                                </p>
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/60">
+                                    <span>All rights reserved</span>
+                                    <span aria-hidden="true" className="hidden sm:inline-block h-3 w-px bg-white/20" />
+                                    <a
+                                        href="https://mjwebdesign.in"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 text-white/75 hover:text-[#FACC15] transition-colors group"
+                                    >
+                                        <span>Crafted by</span>
+                                        <span className="font-semibold text-[#FACC15] group-hover:underline underline-offset-4">
+                                            MJ Web Designs
+                                        </span>
+                                        <ArrowUpRight size={12} className="text-[#FACC15] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                                    </a>
+                                </div>
+                            </div>
                         </div>
-                        <p className="text-[10px] font-black text-[#0A192F]/45 uppercase tracking-[0.14em] md:tracking-[0.25em] text-center md:text-left">
-                            © {year} Sriram Broadband Services Pvt. Ltd. All Rights Reserved.
-                        </p>
-                        <a
-                            href="https://mjwebdesign.in"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-0.5 md:mt-0 text-[10px] font-black text-[#B45309] md:text-[#FACC15] uppercase tracking-[0.16em] md:tracking-[0.25em] hover:text-[#0A192F] transition-colors text-center md:text-left"
-                        >
-                            Crafted by MJ Web Designs
-                        </a>
-                    </div>
-                    <div className="flex flex-wrap justify-center gap-6 sm:gap-8">
-                        {[
-                            { label: 'Privacy', href: '/privacy' },
-                            { label: 'Terms', href: '/terms' },
-                            { label: 'Cookies', href: '/cookies' },
-                        ].map((item) => (
-                            <Link
-                                key={item.label}
-                                href={item.href}
-                                className="text-[11px] font-black text-[#0A192F]/45 uppercase tracking-[0.18em] hover:text-[#0A192F] transition-colors py-1">
-                                {item.label}
-                            </Link>
-                        ))}
+
+                        {/* Legal navigation + interactive Cookie Settings control */}
+                        <div className="pt-4 border-t border-white/10 lg:pt-0 lg:border-t-0 flex flex-wrap items-center justify-between sm:justify-start lg:justify-end gap-x-5 gap-y-3 shrink-0">
+                            <nav aria-label="Legal links" className="flex items-center gap-5">
+                                {[
+                                    { label: 'Privacy', href: '/privacy' },
+                                    { label: 'Terms', href: '/terms' },
+                                    { label: 'Cookies', href: '/cookies' },
+                                ].map((item) => (
+                                    <Link
+                                        key={item.label}
+                                        href={item.href}
+                                        className="text-[13px] font-medium text-white/75 hover:text-white transition-colors py-1 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15] rounded"
+                                    >
+                                        {item.label}
+                                    </Link>
+                                ))}
+                            </nav>
+
+                            <button
+                                type="button"
+                                onClick={openCookiePreferences}
+                                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-[#FACC15] text-white hover:text-[#0A192F] border border-white/15 hover:border-[#FACC15] text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]"
+                            >
+                                <SlidersHorizontal size={13} />
+                                Cookie settings
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, ChevronLeft, ChevronRight, MonitorPlay, Sparkles } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, MonitorPlay } from "lucide-react";
 import {
     ALL_OTTS,
     OTT_GENRE_CARDS,
@@ -143,9 +143,6 @@ export default function OTTShowcaseHome({ plans }: OTTShowcaseHomeProps) {
                         viewport={{ once: true }}
                         className="max-w-2xl"
                     >
-                        <span className="inline-flex items-center gap-2 rounded-full bg-[#FACC15]/10 border border-[#FACC15]/25 text-[#FACC15] px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.25em] mb-5">
-                            <Sparkles size={12} /> Power up your screen · {totalApps} OTT apps
-                        </span>
                         <h2 id="ott-showcase-title" className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-[-0.03em] leading-[1.05] mb-4">
                             Stream More with <br className="hidden sm:block" />
                             <span className="text-[#FACC15]">Airlink Fiber OTT Pack</span>

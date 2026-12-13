@@ -43,7 +43,7 @@ export const HERO_IMAGE_PRESETS: HeroImagePreset[] = [
         defaultTitle: "Fast Home Wi-Fi For Every Moment",
         defaultSubtitle:
             "Keep the whole family connected at once — online classes, video calls, and HD streaming across every room without slowdowns.",
-        defaultHighlight: "Unlimited Family Fiber • Zero Data Caps",
+        defaultHighlight: "",
         defaultCtaText: "Explore Family Plans",
         defaultCtaLink: "/plans",
     },
@@ -54,7 +54,7 @@ export const HERO_IMAGE_PRESETS: HeroImagePreset[] = [
         defaultTitle: "Plug & Play High-Speed Fiber",
         defaultSubtitle:
             "Get quick doorstep fiber installation with a pre-configured dual-band Wi-Fi router across Dharmapuri, Chennai & Tamil Nadu.",
-        defaultHighlight: "Free Dual-Band Router • ₹0 Installation",
+        defaultHighlight: "",
         defaultCtaText: "Book Free Installation",
         defaultCtaLink: "/coverage",
     },
@@ -65,7 +65,7 @@ export const HERO_IMAGE_PRESETS: HeroImagePreset[] = [
         defaultTitle: "Non-Stop 4K TV Entertainment",
         defaultSubtitle:
             "Turn your living room into a smart cinema with Disney+ Hotstar, SonyLIV, Zee5, Sun NXT, and 4K OTT streaming on your TV.",
-        defaultHighlight: "20+ OTT Apps • 4K Smart Box Ready",
+        defaultHighlight: "",
         defaultCtaText: "View OTT Bundles",
         defaultCtaLink: "/plans",
     },
@@ -76,7 +76,7 @@ export const HERO_IMAGE_PRESETS: HeroImagePreset[] = [
         defaultTitle: "Work, Stream & Browse Seamlessly",
         defaultSubtitle:
             "Move in and get connected fast — crystal-clear video meetings by day and buffer-free movies by evening on rock-solid fiber.",
-        defaultHighlight: "99.9% Reliable Uptime • Symmetric Speeds",
+        defaultHighlight: "",
         defaultCtaText: "Check Availability",
         defaultCtaLink: "/coverage",
     },
@@ -86,7 +86,7 @@ export const staticHeroBanners: Banner[] = HERO_IMAGE_PRESETS.map((preset) => ({
     id: preset.id,
     title: preset.defaultTitle,
     subtitle: preset.defaultSubtitle,
-    offerHighlight: preset.defaultHighlight,
+    offerHighlight: preset.defaultHighlight || null,
     imageUrl: preset.imageUrl,
     ctaText: preset.defaultCtaText,
     ctaLink: preset.defaultCtaLink,

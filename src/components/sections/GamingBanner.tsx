@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Bolt, Rocket, Activity } from 'lucide-react';
+import { Rocket, Activity } from 'lucide-react';
 
 const GamingBanner = () => {
     return (
@@ -24,17 +24,6 @@ const GamingBanner = () => {
                 <div className="flex flex-row items-center justify-between gap-4 md:gap-0">
                     {/* Left content */}
                     <div className="flex-1 space-y-3.5 md:space-y-6">
-                        {/* Badge */}
-                        <motion.div 
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#FACC15]/20 border border-[#FACC15]/30 px-3 py-1.5 md:px-4 md:py-2 rounded-full text-[#FACC15] text-[10px] md:text-xs font-black uppercase tracking-widest shadow-lg shadow-[#FACC15]/10"
-                        >
-                            <Bolt size={14} className="fill-[#FACC15] shrink-0" />
-                            Zero Latency Guaranteed
-                        </motion.div>
-
                         {/* Title */}
                         <motion.h2 
                             initial={{ opacity: 0, y: 24 }}
