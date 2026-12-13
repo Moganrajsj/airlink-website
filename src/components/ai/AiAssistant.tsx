@@ -23,6 +23,7 @@ import {
     lookupSupportTicket,
     type PublicTicketView,
 } from "@/app/actions/tickets";
+import { markLeadCaptured } from "@/lib/lead-popup-state";
 import {
     TICKET_CATEGORIES,
     getCategoryMeta,
@@ -737,6 +738,7 @@ function LeadForm({
         });
 
         if (result.success) {
+            markLeadCaptured();
             setStatus("done");
         } else {
             setStatus("error");
@@ -918,6 +920,7 @@ function ComplaintForm({
                 existingTicketNumber: result.existingTicketNumber,
             });
             setStatus("done");
+            markLeadCaptured();
             onCreated(result.ticketNumber, result.categoryLabel, mobile.trim());
         } else {
             setStatus("error");
@@ -1424,6 +1427,17 @@ export default function AiAssistant() {
         window.addEventListener("airlink:open-assistant", handleOpenAssistant);
         return () => window.removeEventListener("airlink:open-assistant", handleOpenAssistant);
     }, [selectDepartment]);
+
+    useEffect(() => {
+        if (isOpen) {
+            document.documentElement.dataset.airlinkChatOpen = "true";
+        } else {
+            delete document.documentElement.dataset.airlinkChatOpen;
+        }
+        return () => {
+            delete document.documentElement.dataset.airlinkChatOpen;
+        };
+    }, [isOpen]);
 
     useEffect(() => {
         if (!isOpen) return;

@@ -1,9 +1,10 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { COOKIE_CONSENT_NAME, LEAD_DONE_COOKIE_NAME, parseConsentValue } from "@/lib/cookie-consent";
 import { requireAdminAction } from "@/lib/auth/admin-session";
 import { normalizeIndianMobile } from "@/lib/validation/phone";
 import { getClientIpFromHeaders, hashIp, hashUserAgent } from "@/lib/anti-abuse/ip";
@@ -283,6 +284,23 @@ export async function createSupportTicket(
         if (honeypotTriggered) {
             await logSecurityEvent("ticket_honeypot", ipHash, { ticketId: created.id });
         } else {
+            try {
+                const cookieStore = await cookies();
+                const consent = parseConsentValue(cookieStore.get(COOKIE_CONSENT_NAME)?.value);
+                const isLocalhost = (requestHeaders.get("host") || "").includes("localhost");
+                if (!consent || consent.functional) {
+                    cookieStore.set(LEAD_DONE_COOKIE_NAME, "1", {
+                        maxAge: 60 * 60 * 24 * 90,
+                        sameSite: "lax",
+                        secure: process.env.NODE_ENV === "production" && !isLocalhost,
+                        path: "/",
+                        httpOnly: false,
+                    });
+                }
+            } catch {
+                // Non-request context
+            }
+
             after(async () => {
                 try {
                     await processNewTicket(created.id);

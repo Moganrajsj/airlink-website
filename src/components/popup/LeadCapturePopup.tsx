@@ -1,11 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronRight, RadioTower } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { createLead } from '@/app/actions/leads';
 import { getLeadFormToken } from '@/app/actions/lead-token';
+import {
+    LEAD_CAPTURED_EVENT,
+    OPEN_LEAD_POPUP_EVENT,
+    isPopupExcludedPath,
+    markLeadCaptured,
+    markPopupDismissed,
+    markPopupOptedOut,
+    shouldAutoShowLeadPopup,
+} from '@/lib/lead-popup-state';
 import Aurora from '@/components/animations/Aurora';
 import BlurText from '@/components/animations/BlurText';
 
@@ -17,6 +26,10 @@ const INTEREST_OPTIONS = [
     'CCTV Security',
 ];
 
+const INITIAL_DELAY_MS = 12_000;
+const DEFER_RETRY_MS = 5_000;
+const SCROLL_TRIGGER_RATIO = 0.35;
+
 interface FormData {
     name: string;
     mobile: string;
@@ -25,15 +38,28 @@ interface FormData {
     locality: string;
 }
 
+function isVisitorBusy(): boolean {
+    if (typeof document === 'undefined') return true;
+    const root = document.documentElement;
+    if (root.dataset.airlinkCookieBannerOpen === 'true') return true;
+    if (root.dataset.airlinkChatOpen === 'true') return true;
+
+    const activeTag = document.activeElement?.tagName;
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') {
+        return true;
+    }
+    return false;
+}
+
 export default function LeadCapturePopup() {
     const pathname = usePathname();
     const [isVisible, setIsVisible] = useState(false);
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
-    
-    // Do NOT render or trigger logic if on admin or auth pages
-    const hidePopup = pathname.startsWith("/admin") || pathname.startsWith("/auth");
-    
+
+    const isHardRestricted = pathname.startsWith('/admin') || pathname.startsWith('/auth') || pathname.startsWith('/portal');
+    const isAutoSuppressedRoute = isPopupExcludedPath(pathname);
+
     const [mobileError, setMobileError] = useState('');
     const [formError, setFormError] = useState('');
     const [form, setForm] = useState<FormData>({
@@ -42,37 +68,106 @@ export default function LeadCapturePopup() {
     // Hidden honeypot: only scripts fill this. Never shown to real visitors.
     const [honeypot, setHoneypot] = useState('');
     const [formToken, setFormToken] = useState('');
-    const hasShownOnce = React.useRef(false);
+    const hasAutoTriggeredRef = useRef(false);
 
     useEffect(() => {
+        if (isHardRestricted) return;
         let cancelled = false;
         getLeadFormToken()
             .then((token) => { if (!cancelled) setFormToken(token); })
             .catch(() => { /* timing is a signal, not a requirement */ });
         return () => { cancelled = true; };
+    }, [isHardRestricted]);
+
+    const closePopup = useCallback(() => {
+        setIsVisible(false);
+        if (!success) {
+            markPopupDismissed();
+        }
+    }, [success]);
+
+    const optOutPopup = useCallback(() => {
+        setIsVisible(false);
+        markPopupOptedOut();
     }, []);
 
+    // Keyboard Escape to close cleanly
     useEffect(() => {
-        if (hidePopup || success) return;
+        if (!isVisible) return;
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') closePopup();
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [isVisible, closePopup]);
 
-        let timer: NodeJS.Timeout;
+    // Listen for cross-form lead capture & manual on-demand open triggers
+    useEffect(() => {
+        if (isHardRestricted) return;
 
-        // 1st popup after 10s, subsequent popups after 30s
-        if (!isVisible) {
-            const delay = hasShownOnce.current ? 30000 : 10000;
-            timer = setTimeout(() => {
-                hasShownOnce.current = true;
-                setIsVisible(true);
-            }, delay);
+        const handleLeadCaptured = () => {
+            hasAutoTriggeredRef.current = true;
+            setIsVisible(false);
+        };
+        const handleManualOpen = () => {
+            setSuccess(false);
+            setFormError('');
+            setMobileError('');
+            setIsVisible(true);
+        };
+
+        window.addEventListener(LEAD_CAPTURED_EVENT, handleLeadCaptured);
+        window.addEventListener(OPEN_LEAD_POPUP_EVENT, handleManualOpen);
+        return () => {
+            window.removeEventListener(LEAD_CAPTURED_EVENT, handleLeadCaptured);
+            window.removeEventListener(OPEN_LEAD_POPUP_EVENT, handleManualOpen);
+        };
+    }, [isHardRestricted]);
+
+    // Smart once-per-eligible-visit auto-trigger (12s or 35% scroll, zero repeat nag)
+    useEffect(() => {
+        if (isAutoSuppressedRoute || success || isVisible || hasAutoTriggeredRef.current) return;
+        if (!shouldAutoShowLeadPopup()) {
+            hasAutoTriggeredRef.current = true;
+            return;
         }
 
-        return () => clearTimeout(timer);
-    }, [isVisible, success]);
+        let cancelled = false;
+        let timer: ReturnType<typeof setTimeout> | null = null;
 
-    const closePopup = () => {
-        // Closes the popup, which triggers the useEffect — next one shows in 30s
-        setIsVisible(false);
-    };
+        const tryOpen = () => {
+            if (cancelled || hasAutoTriggeredRef.current) return;
+            if (!shouldAutoShowLeadPopup()) {
+                hasAutoTriggeredRef.current = true;
+                return;
+            }
+            if (isVisitorBusy()) {
+                // Visitor is interacting with Cookie Bar, AI Chat, or another input — retry quietly later
+                timer = setTimeout(tryOpen, DEFER_RETRY_MS);
+                return;
+            }
+            hasAutoTriggeredRef.current = true;
+            setIsVisible(true);
+        };
+
+        timer = setTimeout(tryOpen, INITIAL_DELAY_MS);
+
+        const onScroll = () => {
+            if (cancelled || hasAutoTriggeredRef.current) return;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (docHeight > 300 && window.scrollY / docHeight >= SCROLL_TRIGGER_RATIO) {
+                if (timer) clearTimeout(timer);
+                tryOpen();
+            }
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => {
+            cancelled = true;
+            if (timer) clearTimeout(timer);
+            window.removeEventListener('scroll', onScroll);
+        };
+    }, [isAutoSuppressedRoute, success, isVisible]);
 
     const validateMobile = (val: string) => {
         if (!/^[6-9]\d{9}$/.test(val)) {
@@ -103,17 +198,17 @@ export default function LeadCapturePopup() {
 
         if (result.success) {
             setSuccess(true);
-            sessionStorage.setItem('airlink_popup_success', '1');
+            markLeadCaptured();
             setTimeout(() => {
                 setIsVisible(false);
-            }, 500);
+            }, 2200);
         } else {
             setFormError(result.error);
             if (result.field === 'phone') setMobileError(result.error);
         }
     };
 
-    if (hidePopup) return null;
+    if (isHardRestricted) return null;
 
     return (
         <AnimatePresence>
@@ -188,7 +283,7 @@ export default function LeadCapturePopup() {
                                                 </div>
                                             </div>
                                             <h3 className="text-xl font-bold text-[#0A192F] mb-2">Thank You!</h3>
-                                            <p className="text-[#0A192F]/80 text-sm font-medium">We'll check availability and contact you shortly.</p>
+                                            <p className="text-[#0A192F]/80 text-sm font-medium">We&apos;ll check availability and contact you shortly.</p>
                                         </motion.div>
                                     ) : (
                                         <form onSubmit={handleSubmit} className="space-y-2.5">
@@ -278,6 +373,13 @@ export default function LeadCapturePopup() {
                                             >
                                                 {loading ? 'Processing...' : 'Check Availability'}
                                                 {!loading && <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform stroke-[2.5px]" />}
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={optOutPopup}
+                                                className="w-full pt-1 text-[11px] font-bold text-[#0A192F]/70 hover:text-[#0A192F] underline underline-offset-2 transition-colors cursor-pointer"
+                                            >
+                                                No thanks, don&apos;t show this again
                                             </button>
                                         </form>
                                     )}

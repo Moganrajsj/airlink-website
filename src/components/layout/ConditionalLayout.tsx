@@ -9,6 +9,8 @@ const FloatingWhatsApp = dynamic(() => import("@/components/ui/FloatingWhatsApp"
 const StickyCallBar = dynamic(() => import("@/components/ui/StickyCallBar"), { ssr: false });
 const LeadCapturePopup = dynamic(() => import("@/components/popup/LeadCapturePopup"), { ssr: false });
 const AiAssistant = dynamic(() => import("@/components/ai/AiAssistant"), { ssr: false });
+const CookieConsentBanner = dynamic(() => import("@/components/cookies/CookieConsentBanner"), { ssr: false });
+const ConsentGatedScripts = dynamic(() => import("@/components/cookies/ConsentGatedScripts"), { ssr: false });
 
 export default function ConditionalLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
@@ -25,6 +27,8 @@ export default function ConditionalLayout({ children }: { children: React.ReactN
             {!isRestricted && <StickyCallBar />}
             {!isRestricted && <LeadCapturePopup />}
             {!isRestricted && <AiAssistant />}
+            {!isRestricted && <CookieConsentBanner />}
+            {!isRestricted && <ConsentGatedScripts />}
         </>
     );
 }
